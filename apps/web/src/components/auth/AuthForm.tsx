@@ -51,11 +51,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     const supabase = createClient();
 
     if (mode === "signup") {
+      const emailRedirectTo =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/callback?next=${encodeURIComponent(next ?? "/dashboard")}`
+          : undefined;
+
       const { error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: { full_name: name, phone },
+          emailRedirectTo,
         },
       });
       setLoading(false);
@@ -86,11 +92,23 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setLoading(true);
 
     const supabase = createClient();
-    const { error: verifyError } = await supabase.auth.verifyOtp({
+    const cleanOtp = otp.trim();
+    let { error: verifyError } = await supabase.auth.verifyOtp({
       email,
-      token: otp,
+      token: cleanOtp,
       type: "signup",
     });
+
+    if (verifyError) {
+      const fallback = await supabase.auth.verifyOtp({
+        email,
+        token: cleanOtp,
+        type: "email",
+      });
+      if (!fallback.error) {
+        verifyError = null;
+      }
+    }
     setLoading(false);
     if (verifyError) {
       setError(verifyError.message);
