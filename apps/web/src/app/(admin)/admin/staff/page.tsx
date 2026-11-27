@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@repo/ui/Badge";
 import { Card } from "@repo/ui/Card";
 import { useAdminRole, Restricted } from "../layout";
@@ -54,14 +54,14 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const loadApplications = async () => {
+  const loadApplications = useCallback(async () => {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/technician-applications`, {
       headers,
     });
     if (res.ok) setApplications(await res.json());
-  };
+  }, [headers]);
 
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     const params = new URLSearchParams();
     if (roleFilter) params.set("role", roleFilter);
     if (q) params.set("q", q);
@@ -70,20 +70,15 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
       { headers },
     );
     if (res.ok) setUsers(await res.json());
-  };
+  }, [headers, roleFilter, q]);
 
   useEffect(() => {
-    (async () => {
-      await loadApplications();
-      await loadUsers();
-    })();
-  }, [headers]);
+    loadApplications();
+  }, [loadApplications]);
 
   useEffect(() => {
-    (async () => {
-      await loadUsers();
-    })();
-  }, [roleFilter, q]);
+    loadUsers();
+  }, [loadUsers]);
 
   const handleReviewApplication = async (id: string, status: "APPROVED" | "REJECTED") => {
     setError(null);

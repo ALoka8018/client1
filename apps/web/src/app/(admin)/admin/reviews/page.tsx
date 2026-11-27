@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge, type BadgeProps } from "@repo/ui/Badge";
 import { Card } from "@repo/ui/Card";
 import { useAdminRole } from "../layout";
@@ -62,16 +62,14 @@ export default function AdminReviewsPage() {
   const [error, setError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
-  const loadReviews = async () => {
+  const loadReviews = useCallback(async () => {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/reviews`, { headers });
     if (res.ok) setReviews(await res.json());
-  };
+  }, [headers]);
 
   useEffect(() => {
-    (async () => {
-      await loadReviews();
-    })();
-  }, [headers]);
+    loadReviews();
+  }, [loadReviews]);
 
   const handleStatusChange = async (id: string, status: Review["status"]) => {
     setError(null);

@@ -146,10 +146,10 @@ export function BookingsTabs() {
     if (tab !== "invoices" || invoicesFetched) return;
 
     let cancelled = false;
-    setInvoicesLoading(true);
-    setInvoicesError(null);
 
     (async () => {
+      setInvoicesLoading(true);
+      setInvoicesError(null);
       try {
         const supabase = createClient();
         const {

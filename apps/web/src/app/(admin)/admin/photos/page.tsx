@@ -140,7 +140,7 @@ export default function AdminPhotosPage() {
           Job Photos
         </h1>
         <p className="mt-1 font-sans text-body-sm text-on-surface-variant">
-          Upload before/after photos and manage what's featured in the public gallery.
+          Upload before/after photos and manage what&apos;s featured in the public gallery.
         </p>
       </div>
 
