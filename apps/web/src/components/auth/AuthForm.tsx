@@ -217,11 +217,13 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <div className="rounded-3xl bg-surface-container-lowest p-8 shadow-level-2 md:p-10 motion-safe:animate-[card-rise_0.7s_0.1s_cubic-bezier(0.16,1,0.3,1)_both]">
         <div className="mb-8 text-center">
           <h1 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
-            {isBookingIntent
-              ? "Sign in to book"
-              : mode === "login"
-                ? "Welcome back"
-                : "Create your account"}
+            {mode === "signup"
+              ? isBookingIntent
+                ? "Sign up to book"
+                : "Create your account"
+              : isBookingIntent
+                ? "Sign in to book"
+                : "Welcome back"}
           </h1>
           <p className="mt-2 font-sans text-body-md text-on-surface-variant">
             {isBookingIntent
