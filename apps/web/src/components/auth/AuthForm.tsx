@@ -66,7 +66,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       });
       setLoading(false);
       if (signUpError) {
-        setError(signUpError.message);
+        const errorMsg =
+          signUpError.message && signUpError.message !== "{}"
+            ? signUpError.message
+            : "Error sending verification email. Please ensure Custom SMTP is enabled in your Supabase dashboard or toggle 'Confirm email' off.";
+        setError(errorMsg);
         return;
       }
       setSignupDone(true);
@@ -111,7 +115,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     }
     setLoading(false);
     if (verifyError) {
-      setError(verifyError.message);
+      const errorMsg =
+        verifyError.message && verifyError.message !== "{}"
+          ? verifyError.message
+          : "Invalid or expired verification code. Please try again.";
+      setError(errorMsg);
       return;
     }
     router.push(next ?? "/dashboard");
@@ -127,7 +135,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       email,
     });
     if (resendError) {
-      setError(resendError.message);
+      const errorMsg =
+        resendError.message && resendError.message !== "{}"
+          ? resendError.message
+          : "Could not resend verification code. Please check your Supabase SMTP settings.";
+      setError(errorMsg);
       return;
     }
     setResendMessage("Code resent.");
