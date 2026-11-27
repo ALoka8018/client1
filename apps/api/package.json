@@ -9,6 +9,7 @@
     "dev": "tsx watch src/index.ts",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
     "promote:user": "tsx src/scripts/promoteUser.ts",
+    "clean:db": "tsx src/scripts/cleanDatabase.ts",
     "build": "tsup",
     "start": "node dist/index.js",
     "check-types": "tsc --noEmit",
