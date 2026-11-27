@@ -469,9 +469,34 @@ function AdminBookingsAndAssignContent() {
                   </h4>
 
                   <div className="space-y-2">
-                    <label className="font-sans text-xs font-semibold text-outline">
-                      Select Available Technician
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="font-sans text-xs font-semibold text-outline">
+                        Select Available Technician
+                      </label>
+                      <Link
+                        href="/admin/staff"
+                        className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-primary hover:underline"
+                      >
+                        <span className="material-icon text-xs">person_add</span>
+                        + Add Technician
+                      </Link>
+                    </div>
+
+                    {technicians.length === 0 && (
+                      <div className="flex items-center justify-between rounded-xl bg-amber-500/10 p-3 text-xs text-amber-800">
+                        <span className="flex items-center gap-1.5">
+                          <span className="material-icon text-base text-amber-600">warning</span>
+                          No active technicians in fleet yet.
+                        </span>
+                        <Link
+                          href="/admin/staff"
+                          className="font-bold text-primary underline hover:opacity-80 inline-flex items-center gap-1"
+                        >
+                          Add Technician Now →
+                        </Link>
+                      </div>
+                    )}
+
                     <select
                       value={selectedTechnicianId}
                       onChange={(e) => setSelectedTechnicianId(e.target.value)}

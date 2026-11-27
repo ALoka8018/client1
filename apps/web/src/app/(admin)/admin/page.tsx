@@ -631,10 +631,10 @@ export default function AdminOverviewPage() {
                       <span className="material-icon text-2xl">manage_accounts</span>
                     </div>
                     <h4 className="font-display text-title-md text-primary mb-1">
-                      Staff & User Roles
+                      Staff & Technicians
                     </h4>
                     <p className="font-sans text-body-sm text-on-surface-variant mb-4">
-                      Review incoming technician applications and promote accounts to TECHNICIAN, ADMIN, or SUPER_ADMIN.
+                      Directly add and manage certified field technicians, review applications, and configure staff roles.
                     </p>
                     <div className="flex items-center gap-2 text-xs font-semibold text-rose-600 mb-6">
                       <span className="inline-block h-2 w-2 rounded-full bg-rose-500" />
@@ -645,7 +645,7 @@ export default function AdminOverviewPage() {
                     href="/admin/staff"
                     className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
                   >
-                    <span>Manage Staff</span>
+                    <span>Manage & Add Technicians</span>
                     <span className="material-icon text-base">arrow_forward</span>
                   </Link>
                 </Card>
