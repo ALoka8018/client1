@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Badge } from "@repo/ui/Badge";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Card } from "@repo/ui/Card";
 import { Button } from "@repo/ui/Button";
+import { Badge } from "@repo/ui/Badge";
 import { useAdminRole } from "../layout";
 
 type AdminBooking = {
@@ -56,15 +57,33 @@ function formatDateTime(iso?: string) {
   });
 }
 
-export default function AdminBookingsAndAssignPage() {
+function isTodayDate(iso?: string) {
+  if (!iso) return false;
+  const d = new Date(iso);
+  const now = new Date();
+  return (
+    d.getDate() === now.getDate() &&
+    d.getMonth() === now.getMonth() &&
+    d.getFullYear() === now.getFullYear()
+  );
+}
+
+function AdminBookingsAndAssignContent() {
   const { headers } = useAdminRole();
+  const searchParams = useSearchParams();
+
+  const urlStatus = searchParams.get("status");
+  const urlFilter = searchParams.get("filter");
+  const urlBookingId = searchParams.get("bookingId");
 
   const [bookings, setBookings] = useState<AdminBooking[]>([]);
   const [technicians, setTechnicians] = useState<TechnicianOption[]>([]);
-  const [selectedBookingId, setSelectedBookingId] = useState<string>("");
+  const [selectedBookingId, setSelectedBookingId] = useState<string>(urlBookingId || "");
   const [selectedTechnicianId, setSelectedTechnicianId] = useState<string>("");
 
-  const [statusFilter, setStatusFilter] = useState<string>("ALL");
+  const [statusFilter, setStatusFilter] = useState<string>(
+    urlStatus ? urlStatus : urlFilter === "today" ? "TODAY" : "ALL",
+  );
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const [loading, setLoading] = useState(true);
@@ -79,9 +98,11 @@ export default function AdminBookingsAndAssignPage() {
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/technicians`, { headers }),
       ]);
       if (bookingsRes.ok) {
-        const data = await bookingsRes.json();
+        const data = (await bookingsRes.json()) as AdminBooking[];
         setBookings(data);
-        if (data.length > 0 && !selectedBookingId) {
+        if (urlBookingId) {
+          setSelectedBookingId(urlBookingId);
+        } else if (data.length > 0 && !selectedBookingId) {
           setSelectedBookingId(data[0].id);
         }
       }
@@ -99,6 +120,14 @@ export default function AdminBookingsAndAssignPage() {
     loadData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [headers]);
+
+  // Synchronize when searchParams change in the URL
+  useEffect(() => {
+    if (urlStatus) setStatusFilter(urlStatus);
+    else if (urlFilter === "today") setStatusFilter("TODAY");
+
+    if (urlBookingId) setSelectedBookingId(urlBookingId);
+  }, [urlStatus, urlFilter, urlBookingId]);
 
   const selectedBooking = bookings.find((b) => b.id === selectedBookingId) || bookings[0];
   const selectedTechnician = technicians.find((t) => t.id === selectedTechnicianId);
@@ -143,10 +172,18 @@ export default function AdminBookingsAndAssignPage() {
 
   // Filter bookings based on status and search query
   const filteredBookings = bookings.filter((b) => {
-    const matchesStatus =
-      statusFilter === "ALL" ||
-      (statusFilter === "NEEDS_ASSIGNMENT" && b.status === "REQUESTED") ||
-      b.status === statusFilter;
+    let matchesStatus = true;
+    if (statusFilter === "ALL") {
+      matchesStatus = true;
+    } else if (statusFilter === "NEEDS_ASSIGNMENT") {
+      matchesStatus = b.status === "REQUESTED";
+    } else if (statusFilter === "ACTIVE_IN_FIELD") {
+      matchesStatus = b.status === "EN_ROUTE" || b.status === "IN_PROGRESS";
+    } else if (statusFilter === "TODAY") {
+      matchesStatus = isTodayDate(b.scheduledAt);
+    } else {
+      matchesStatus = b.status === statusFilter;
+    }
 
     const q = searchQuery.toLowerCase().trim();
     const matchesSearch =
@@ -183,26 +220,31 @@ export default function AdminBookingsAndAssignPage() {
           </div>
           <div className="flex items-center gap-2">
             <span className="font-sans text-xs font-semibold text-outline">
-              Total Requests: <strong>{bookings.length}</strong>
+              Showing: <strong>{filteredBookings.length}</strong> of {bookings.length} requests
             </span>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-xs">
+      <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
           {[
             { key: "ALL", label: "All Requests" },
             { key: "NEEDS_ASSIGNMENT", label: "Needs Assignment (Requested)" },
+            { key: "TODAY", label: "Today's Bookings" },
+            { key: "ACTIVE_IN_FIELD", label: "Active in Field" },
             { key: "ASSIGNED", label: "Assigned" },
-            { key: "IN_PROGRESS", label: "In Progress" },
             { key: "COMPLETED", label: "Completed" },
           ].map((tab) => (
             <button
               key={tab.key}
               type="button"
-              onClick={() => setStatusFilter(tab.key)}
+              onClick={() => {
+                setStatusFilter(tab.key);
+                setError(null);
+                setSuccess(null);
+              }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 statusFilter === tab.key
                   ? "bg-primary text-white shadow-xs"
@@ -247,7 +289,7 @@ export default function AdminBookingsAndAssignPage() {
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between px-1">
               <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
-                Requests ({filteredBookings.length})
+                Filtered Requests ({filteredBookings.length})
               </span>
               <span className="font-sans text-[11px] text-outline">Click an item to inspect</span>
             </div>
@@ -490,5 +532,20 @@ export default function AdminBookingsAndAssignPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AdminBookingsAndAssignPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-20 text-center font-sans text-sm text-on-surface-variant">
+          <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          Loading Bookings & Dispatch Hub…
+        </div>
+      }
+    >
+      <AdminBookingsAndAssignContent />
+    </Suspense>
   );
 }
