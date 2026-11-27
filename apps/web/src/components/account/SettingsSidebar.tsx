@@ -1,14 +1,21 @@
-﻿"use client";
+"use client";
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
-const SETTINGS_LINKS = [
-  { href: "/account/documents", icon: "folder_open", label: "Documents" },
+type SettingsLink = {
+  href: string;
+  icon: string;
+  label: string;
+  badge?: string;
+};
+
+const SETTINGS_LINKS: SettingsLink[] = [
+  { href: "/bookings", icon: "receipt_long", label: "My Bookings & Invoices" },
+  { href: "/account/documents", icon: "folder_open", label: "Documents & Warranties" },
   { href: "/support", icon: "support_agent", label: "Support Center" },
   { href: "/privacy", icon: "security", label: "Privacy & Security" },
-  { href: "/admin", icon: "admin_panel_settings", label: "Admin Panel", badge: "Limited" },
 ];
 
 export function SettingsSidebar() {
