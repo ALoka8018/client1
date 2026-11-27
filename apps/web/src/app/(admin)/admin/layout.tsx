@@ -1,13 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { getAuthHeader } from "@/lib/supabase/authHeader";
+import { AdminShell, type AdminUser } from "@/components/admin/AdminShell";
+import { createClient } from "@/lib/supabase/client";
 
 export type AdminRole = "ADMIN" | "SUPER_ADMIN";
 
 type AdminRoleContextValue = {
   role: AdminRole;
   headers: { Authorization: string };
+  user?: AdminUser;
 };
 
 const AdminRoleContext = createContext<AdminRoleContextValue | null>(null);
@@ -21,16 +25,43 @@ export function useAdminRole(): AdminRoleContextValue {
 }
 
 export function Restricted() {
+  const handleLogout = async () => {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    } finally {
+      window.location.href = "/login";
+    }
+  };
+
   return (
-    <div className="container-max flex flex-col items-center py-section-mobile text-center md:py-section-desktop">
-      <span className="material-icon mb-6 text-6xl text-outline">lock</span>
-      <h1 className="mb-4 font-display text-headline-md text-primary">
-        Admin Panel — Restricted
-      </h1>
-      <p className="max-w-md font-sans text-body-md text-on-surface-variant">
-        This area is limited to Seepage Doctor staff accounts with administrative
-        permissions. If you believe you should have access, contact your account manager.
-      </p>
+    <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 border border-outline-variant/30 shadow-sm space-y-4">
+        <div className="h-16 w-16 mx-auto rounded-2xl bg-error-container/20 flex items-center justify-center text-error">
+          <span className="material-icon text-3xl">lock</span>
+        </div>
+        <h1 className="font-display text-headline-sm text-primary">
+          Admin Console Restricted
+        </h1>
+        <p className="font-sans text-body-sm text-on-surface-variant">
+          This area is strictly limited to authorized Seepage Doctor operations and management accounts.
+        </p>
+        <div className="pt-2 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full py-2.5 px-4 rounded-xl bg-primary text-white font-sans text-sm font-semibold hover:opacity-90 transition-opacity"
+          >
+            Sign In with Another Account
+          </button>
+          <Link
+            href="/"
+            className="w-full py-2.5 px-4 rounded-xl border border-outline-variant/30 text-on-surface-variant font-sans text-sm font-medium hover:bg-surface-container transition-colors"
+          >
+            Return to Public Website
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
@@ -55,7 +86,19 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       if (res.ok) {
         const me = await res.json();
         if (me.role === "ADMIN" || me.role === "SUPER_ADMIN") {
-          setState({ status: "ok", value: { role: me.role, headers } });
+          setState({
+            status: "ok",
+            value: {
+              role: me.role,
+              headers,
+              user: {
+                id: me.id,
+                name: me.name,
+                email: me.email,
+                role: me.role,
+              },
+            },
+          });
           return;
         }
       }
@@ -65,8 +108,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   if (state.status === "loading") {
     return (
-      <div className="container-max py-section-mobile text-center md:py-section-desktop">
-        <p className="text-on-surface-variant">Checking access…</p>
+      <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-6 text-center">
+        <div className="h-10 w-10 border-3 border-primary border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="font-sans text-sm text-on-surface-variant">Verifying admin credentials…</p>
       </div>
     );
   }
@@ -76,6 +120,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AdminRoleContext.Provider value={state.value}>{children}</AdminRoleContext.Provider>
+    <AdminRoleContext.Provider value={state.value}>
+      <AdminShell role={state.value.role} user={state.value.user}>
+        {children}
+      </AdminShell>
+    </AdminRoleContext.Provider>
   );
 }

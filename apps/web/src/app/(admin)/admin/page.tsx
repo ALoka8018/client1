@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Badge } from "@repo/ui/Badge";
 import { Card } from "@repo/ui/Card";
-import { buttonClasses } from "@repo/ui/Button";
+import { Badge } from "@repo/ui/Badge";
 import { useAdminRole } from "./layout";
 
 type Dashboard = {
@@ -14,215 +13,351 @@ type Dashboard = {
   latestReviews: { id: string; rating: number; body: string; userName: string; createdAt: string }[];
 };
 
-const STATUS_META: Record<string, { label: string; icon: string }> = {
-  REQUESTED: { label: "Requested", icon: "inbox" },
-  CONFIRMED: { label: "Confirmed", icon: "check_circle" },
-  ASSIGNED: { label: "Assigned", icon: "person_pin" },
-  EN_ROUTE: { label: "En Route", icon: "directions_car" },
-  IN_PROGRESS: { label: "In Progress", icon: "engineering" },
-  COMPLETED: { label: "Completed", icon: "task_alt" },
-  CANCELLED: { label: "Cancelled", icon: "cancel" },
-};
-
-const QUICK_LINKS = [
-  { href: "/admin/assign", label: "Assign Technician", icon: "assignment_ind" },
-  { href: "/admin/services", label: "Manage Services", icon: "home_repair_service" },
-  { href: "/admin/reviews", label: "Moderate Reviews", icon: "reviews" },
-  { href: "/admin/photos", label: "Job Photos", icon: "photo_library" },
+const STATUS_PIPELINE = [
+  { key: "REQUESTED", label: "Requested", icon: "inbox", color: "text-amber-600 bg-amber-500/10" },
+  { key: "CONFIRMED", label: "Confirmed", icon: "check_circle", color: "text-blue-600 bg-blue-500/10" },
+  { key: "ASSIGNED", label: "Assigned", icon: "person_pin", color: "text-indigo-600 bg-indigo-500/10" },
+  { key: "EN_ROUTE", label: "En Route", icon: "directions_car", color: "text-purple-600 bg-purple-500/10" },
+  { key: "IN_PROGRESS", label: "In Progress", icon: "engineering", color: "text-orange-600 bg-orange-500/10" },
+  { key: "COMPLETED", label: "Completed", icon: "task_alt", color: "text-emerald-600 bg-emerald-500/10" },
+  { key: "CANCELLED", label: "Cancelled", icon: "cancel", color: "text-rose-600 bg-rose-500/10" },
 ];
 
-const SUPER_ADMIN_QUICK_LINKS = [
-  { href: "/admin/staff", label: "Manage Staff & Users", icon: "manage_accounts" },
-];
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-function timeAgo(iso: string) {
-  const diffMs = Date.now() - new Date(iso).getTime();
-  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  if (days <= 0) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 30) return `${days} days ago`;
-  const months = Math.floor(days / 30);
-  return `${months} month${months === 1 ? "" : "s"} ago`;
-}
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <span
-          key={i}
-          className="material-icon text-base text-secondary"
-          style={{ fontVariationSettings: i < rating ? "'FILL' 1" : "'FILL' 0" }}
-        >
-          star
-        </span>
-      ))}
-    </div>
-  );
-}
-
-export default function AdminPage() {
-  const { role, headers } = useAdminRole();
+export default function AdminOverviewPage() {
+  const { role, headers, user } = useAdminRole();
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
-      const dashboardRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/dashboard`, {
-        headers,
-      });
-      if (dashboardRes.ok) setDashboard(await dashboardRes.json());
+      try {
+        const dashboardRes = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/v1/admin/dashboard`,
+          { headers },
+        );
+        if (dashboardRes.ok) {
+          setDashboard(await dashboardRes.json());
+        }
+      } catch (e) {
+        console.error("Failed to load dashboard data", e);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, [headers]);
 
+  const requestedCount = dashboard?.statusCounts["REQUESTED"] || 0;
+  const activeCount =
+    (dashboard?.statusCounts["EN_ROUTE"] || 0) +
+    (dashboard?.statusCounts["IN_PROGRESS"] || 0);
+  const completedCount = dashboard?.statusCounts["COMPLETED"] || 0;
+  const availableTechCount = dashboard?.availableTechnicians?.length || 0;
+
   return (
-    <div className="container-max py-section-mobile md:py-section-desktop">
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div className="space-y-8">
+      {/* Welcome Banner */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between bg-surface-container-lowest p-6 rounded-3xl border border-outline-variant/20 shadow-xs">
         <div>
-          <h1 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
-            Admin Dashboard
-          </h1>
+          <h2 className="font-display text-headline-md text-primary tracking-tight">
+            Welcome back, {user?.name || "Administrator"}
+          </h2>
           <p className="mt-1 font-sans text-body-sm text-on-surface-variant">
-            Seepage Doctor · Central Management
+            Platform Operations & Service Health · Central Administration
           </p>
         </div>
-        <Badge variant="primary" className="w-fit normal-case">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-          Operations Active
-        </Badge>
-      </div>
-
-      <div className="mb-8 flex flex-wrap gap-3">
-        {[...QUICK_LINKS, ...(role === "SUPER_ADMIN" ? SUPER_ADMIN_QUICK_LINKS : [])].map(
-          (link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={buttonClasses({ variant: "outline", size: "sm", pill: true })}
-            >
-              <span className="material-icon text-lg">{link.icon}</span>
-              {link.label}
-            </Link>
-          ),
-        )}
-      </div>
-
-      {!dashboard ? (
-        <p className="text-on-surface-variant">Loading dashboard…</p>
-      ) : (
-        <div className="space-y-8">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
-            <Card className="p-5">
-              <span className="material-icon text-primary">calendar_today</span>
-              <p className="mt-3 font-display text-headline-md text-primary tabular-nums">
-                {dashboard.todayBookingsCount}
-              </p>
-              <p className="font-sans text-label-md text-on-surface-variant">
-                Today&apos;s Bookings
-              </p>
-            </Card>
-            {Object.entries(dashboard.statusCounts).map(([status, count]) => {
-              const meta = STATUS_META[status] ?? { label: status, icon: "help" };
-              return (
-                <Card key={status} className="p-5">
-                  <span className="material-icon text-on-surface-variant">
-                    {meta.icon}
-                  </span>
-                  <p className="mt-3 font-display text-headline-md text-primary tabular-nums">
-                    {count}
-                  </p>
-                  <p className="font-sans text-label-md text-on-surface-variant">{meta.label}</p>
-                </Card>
-              );
+        <div className="flex items-center gap-2">
+          <Badge variant="primary" className="py-1 px-3 normal-case">
+            Role: {role}
+          </Badge>
+          <span className="font-sans text-xs text-on-surface-variant">
+            {new Date().toLocaleDateString("en-IN", {
+              weekday: "short",
+              month: "short",
+              day: "numeric",
             })}
+          </span>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="py-16 text-center text-on-surface-variant font-sans text-sm">
+          <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          Loading system metrics…
+        </div>
+      ) : !dashboard ? (
+        <div className="p-8 text-center text-error bg-error-container/10 rounded-2xl border border-error/20">
+          Failed to load operations metrics. Please verify the API connection.
+        </div>
+      ) : (
+        <>
+          {/* Top 4 KPI Stat Cards */}
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <Card className="p-5 border-outline-variant/20 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
+                  Today&apos;s Bookings
+                </span>
+                <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <span className="material-icon text-lg">calendar_today</span>
+                </div>
+              </div>
+              <div className="mt-4">
+                <span className="font-display text-3xl font-bold text-primary tabular-nums">
+                  {dashboard.todayBookingsCount}
+                </span>
+                <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
+                  Scheduled for today
+                </p>
+              </div>
+            </Card>
+
+            <Card className="p-5 border-outline-variant/20 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
+                  Action Required
+                </span>
+                <div className="h-9 w-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+                  <span className="material-icon text-lg">inbox</span>
+                </div>
+              </div>
+              <div className="mt-4">
+                <span className="font-display text-3xl font-bold text-amber-600 tabular-nums">
+                  {requestedCount}
+                </span>
+                <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
+                  Pending assignment
+                </p>
+              </div>
+            </Card>
+
+            <Card className="p-5 border-outline-variant/20 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
+                  Active in Field
+                </span>
+                <div className="h-9 w-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center">
+                  <span className="material-icon text-lg">engineering</span>
+                </div>
+              </div>
+              <div className="mt-4">
+                <span className="font-display text-3xl font-bold text-orange-600 tabular-nums">
+                  {activeCount}
+                </span>
+                <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
+                  En route or in progress
+                </p>
+              </div>
+            </Card>
+
+            <Card className="p-5 border-outline-variant/20 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
+                  Resolved Jobs
+                </span>
+                <div className="h-9 w-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                  <span className="material-icon text-lg">task_alt</span>
+                </div>
+              </div>
+              <div className="mt-4">
+                <span className="font-display text-3xl font-bold text-emerald-600 tabular-nums">
+                  {completedCount}
+                </span>
+                <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
+                  Completed inspections
+                </p>
+              </div>
+            </Card>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <Card className="p-6">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-display text-headline-sm text-primary">
-                  Available Technicians
-                </h2>
+          {/* Operational Modules Hub */}
+          <div>
+            <div className="mb-4">
+              <h3 className="font-display text-headline-sm text-primary">
+                Operational Modules
+              </h3>
+              <p className="font-sans text-xs text-on-surface-variant">
+                Select a dedicated workspace to manage dispatch, catalog, feedback, or personnel.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {/* Dispatch & Assign */}
+              <Card className="p-6 border-outline-variant/20 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                <div>
+                  <div className="h-11 w-11 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-4">
+                    <span className="material-icon text-2xl">assignment_ind</span>
+                  </div>
+                  <h4 className="font-display text-title-md text-primary mb-1">
+                    Assign & Dispatch
+                  </h4>
+                  <p className="font-sans text-body-sm text-on-surface-variant mb-4">
+                    Match unassigned customer bookings with available field technicians based on rating and schedule.
+                  </p>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-on-surface mb-6">
+                    <span className="inline-block h-2 w-2 rounded-full bg-indigo-500" />
+                    {availableTechCount} Technicians Available
+                  </div>
+                </div>
                 <Link
                   href="/admin/assign"
-                  className="font-sans text-label-md font-semibold text-primary hover:underline"
+                  className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
                 >
-                  Assign
+                  <span>Open Dispatcher</span>
+                  <span className="material-icon text-base">arrow_forward</span>
                 </Link>
-              </div>
-              {dashboard.availableTechnicians.length === 0 ? (
-                <p className="font-sans text-body-sm text-on-surface-variant">
-                  No active technicians.
-                </p>
-              ) : (
-                <ul className="space-y-2">
-                  {dashboard.availableTechnicians.map((t) => (
-                    <li
-                      key={t.id}
-                      className="flex items-center gap-3 rounded-2xl p-3 transition-colors hover:bg-surface-container-low"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-container/10 font-sans text-sm font-bold text-primary">
-                        {initials(t.name)}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate font-sans text-sm font-bold text-on-surface">
-                          {t.name}
-                        </p>
-                        <p className="truncate text-xs text-on-surface-variant">{t.email}</p>
-                      </div>
-                      <Badge variant="primary" className="shrink-0">
-                        Ready
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
+              </Card>
 
-            <Card className="p-6">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-display text-headline-sm text-primary">Latest Reviews</h2>
+              {/* Services Catalog */}
+              <Card className="p-6 border-outline-variant/20 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                <div>
+                  <div className="h-11 w-11 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-4">
+                    <span className="material-icon text-2xl">home_repair_service</span>
+                  </div>
+                  <h4 className="font-display text-title-md text-primary mb-1">
+                    Services Catalog
+                  </h4>
+                  <p className="font-sans text-body-sm text-on-surface-variant mb-4">
+                    Configure service offerings, base pricing, descriptions, and customer visibility toggles.
+                  </p>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-on-surface mb-6">
+                    <span className="inline-block h-2 w-2 rounded-full bg-blue-500" />
+                    Live Catalog Management
+                  </div>
+                </div>
+                <Link
+                  href="/admin/services"
+                  className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
+                >
+                  <span>Manage Catalog</span>
+                  <span className="material-icon text-base">arrow_forward</span>
+                </Link>
+              </Card>
+
+              {/* Moderate Reviews */}
+              <Card className="p-6 border-outline-variant/20 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                <div>
+                  <div className="h-11 w-11 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-4">
+                    <span className="material-icon text-2xl">rate_review</span>
+                  </div>
+                  <h4 className="font-display text-title-md text-primary mb-1">
+                    Review Moderation
+                  </h4>
+                  <p className="font-sans text-body-sm text-on-surface-variant mb-4">
+                    Approve, hide, or audit customer reviews and star ratings before they appear on the public website.
+                  </p>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-on-surface mb-6">
+                    <span className="inline-block h-2 w-2 rounded-full bg-amber-500" />
+                    Customer Feedback Queue
+                  </div>
+                </div>
                 <Link
                   href="/admin/reviews"
-                  className="font-sans text-label-md font-semibold text-primary hover:underline"
+                  className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
                 >
-                  Moderate All
+                  <span>Moderate Reviews</span>
+                  <span className="material-icon text-base">arrow_forward</span>
                 </Link>
-              </div>
-              {dashboard.latestReviews.length === 0 ? (
-                <p className="font-sans text-body-sm text-on-surface-variant">No reviews yet.</p>
-              ) : (
-                <ul className="space-y-2">
-                  {dashboard.latestReviews.map((r) => (
-                    <li key={r.id} className="rounded-2xl p-3 hover:bg-surface-container-low">
-                      <div className="mb-1 flex items-center justify-between gap-3">
-                        <p className="truncate font-sans text-sm font-bold text-on-surface">
-                          {r.userName}
-                        </p>
-                        <span className="shrink-0 text-xs text-on-surface-variant">
-                          {timeAgo(r.createdAt)}
-                        </span>
-                      </div>
-                      <StarRating rating={r.rating} />
-                      <p className="mt-1 line-clamp-2 font-sans text-body-sm text-on-surface-variant">
-                        {r.body}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+              </Card>
+
+              {/* Job Photos */}
+              <Card className="p-6 border-outline-variant/20 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                <div>
+                  <div className="h-11 w-11 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center mb-4">
+                    <span className="material-icon text-2xl">photo_library</span>
+                  </div>
+                  <h4 className="font-display text-title-md text-primary mb-1">
+                    Job Photos & Media
+                  </h4>
+                  <p className="font-sans text-body-sm text-on-surface-variant mb-4">
+                    Inspect before/after evidence photos, audit client consent, and feature visual results on the portfolio.
+                  </p>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-on-surface mb-6">
+                    <span className="inline-block h-2 w-2 rounded-full bg-purple-500" />
+                    Field Proof Gallery
+                  </div>
+                </div>
+                <Link
+                  href="/admin/photos"
+                  className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
+                >
+                  <span>View Photos</span>
+                  <span className="material-icon text-base">arrow_forward</span>
+                </Link>
+              </Card>
+
+              {/* Staff Management (Super Admin) */}
+              {role === "SUPER_ADMIN" && (
+                <Card className="p-6 border-outline-variant/20 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                  <div>
+                    <div className="h-11 w-11 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center mb-4">
+                      <span className="material-icon text-2xl">manage_accounts</span>
+                    </div>
+                    <h4 className="font-display text-title-md text-primary mb-1">
+                      Staff & User Roles
+                    </h4>
+                    <p className="font-sans text-body-sm text-on-surface-variant mb-4">
+                      Review incoming technician applications and promote accounts to TECHNICIAN, ADMIN, or SUPER_ADMIN.
+                    </p>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-rose-600 mb-6">
+                      <span className="inline-block h-2 w-2 rounded-full bg-rose-500" />
+                      Super Admin Access
+                    </div>
+                  </div>
+                  <Link
+                    href="/admin/staff"
+                    className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary hover:text-white font-sans text-xs font-bold text-primary flex items-center justify-between transition-colors"
+                  >
+                    <span>Manage Staff</span>
+                    <span className="material-icon text-base">arrow_forward</span>
+                  </Link>
+                </Card>
               )}
-            </Card>
+            </div>
           </div>
-        </div>
+
+          {/* Booking Pipeline Distribution */}
+          <Card className="p-6 border-outline-variant/20">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <h3 className="font-display text-headline-sm text-primary">
+                  Booking Status Pipeline
+                </h3>
+                <p className="font-sans text-xs text-on-surface-variant">
+                  Distribution of all bookings across their lifecycle stages.
+                </p>
+              </div>
+              <Link
+                href="/admin/assign"
+                className="font-sans text-xs font-semibold text-primary hover:underline flex items-center gap-1"
+              >
+                <span>View all bookings</span>
+                <span className="material-icon text-sm">arrow_forward</span>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+              {STATUS_PIPELINE.map((status) => {
+                const count = dashboard.statusCounts[status.key] ?? 0;
+                return (
+                  <div
+                    key={status.key}
+                    className="p-4 rounded-2xl bg-surface-container-low/60 border border-outline-variant/10 flex flex-col items-center text-center"
+                  >
+                    <div className={`h-8 w-8 rounded-xl ${status.color} flex items-center justify-center mb-2`}>
+                      <span className="material-icon text-base">{status.icon}</span>
+                    </div>
+                    <span className="font-display text-2xl font-bold text-on-surface tabular-nums">
+                      {count}
+                    </span>
+                    <span className="font-sans text-[11px] font-semibold text-on-surface-variant mt-0.5">
+                      {status.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
+        </>
       )}
     </div>
   );

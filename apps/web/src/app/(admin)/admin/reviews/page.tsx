@@ -95,13 +95,13 @@ export default function AdminReviewsPage() {
   const pendingCount = reviews.filter((r) => r.status === "PENDING").length;
 
   return (
-    <div className="container-max py-section-mobile md:py-section-desktop">
+    <div className="space-y-6">
       <Link
         href="/admin"
-        className="mb-4 inline-flex items-center gap-1 font-sans text-label-md text-on-surface-variant hover:text-primary"
+        className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
       >
         <span className="material-icon text-base">arrow_back</span>
-        Dashboard
+        Back to Overview
       </Link>
 
       <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
