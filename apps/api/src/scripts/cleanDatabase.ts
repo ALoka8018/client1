@@ -94,15 +94,9 @@ async function clean() {
   const deletedNotifications = await prisma.notification.deleteMany({});
   console.log(`✓ Deleted ${deletedNotifications.count} notifications.`);
 
-  // 9. Delete properties for non-superadmin users
-  const deletedProperties = await prisma.property.deleteMany({
-    where: {
-      userId: {
-        notIn: Array.from(superAdminIds),
-      },
-    },
-  });
-  console.log(`✓ Deleted ${deletedProperties.count} dummy user properties.`);
+  // 9. Delete dummy properties
+  const deletedProperties = await prisma.property.deleteMany({});
+  console.log(`✓ Deleted ${deletedProperties.count} dummy properties.`);
 
   // 10. Delete dummy users from Prisma
   const usersToDelete = allUsers.filter((u) => !superAdminIds.has(u.id));

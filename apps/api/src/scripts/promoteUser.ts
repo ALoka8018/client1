@@ -12,7 +12,7 @@ if (!email) {
 
 async function main() {
   const user = await prisma.user.findFirst({
-    where: { email: { equals: email.trim(), mode: "insensitive" } },
+    where: { email: { equals: email!.trim(), mode: "insensitive" } },
   });
 
   if (!user) {

@@ -89,10 +89,13 @@ export function SavedProperties() {
       ) : error ? (
         <p className="py-8 text-center font-sans text-body-md text-error">{error}</p>
       ) : properties.length === 0 ? (
-        <p className="py-8 text-center font-sans text-body-md text-on-surface-variant">
-          No properties yet — a property is added automatically the first time you book a
-          service.
-        </p>
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-outline-variant/50 p-8 text-center">
+          <span className="material-icon mb-2 text-4xl text-outline">home_work</span>
+          <h4 className="font-display text-headline-sm text-primary">No Properties Registered Yet</h4>
+          <p className="mt-1 max-w-sm font-sans text-body-md text-on-surface-variant">
+            Properties and site addresses are automatically saved to your profile when you book an inspection or waterproofing service.
+          </p>
+        </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {properties.map((property) => (
