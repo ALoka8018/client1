@@ -75,15 +75,43 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       return;
     }
 
-    const { error: signInError } = await supabase.auth.signInWithPassword({
+    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
-    setLoading(false);
     if (signInError) {
+      setLoading(false);
       setError(signInError.message);
       return;
     }
+
+    // Role-aware isolation: route admins to /admin, technicians to /technician, customers to /dashboard
+    try {
+      if (signInData.session) {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+        const meRes = await fetch(`${apiUrl}/v1/me`, {
+          headers: { Authorization: `Bearer ${signInData.session.access_token}` },
+        });
+        if (meRes.ok) {
+          const me = await meRes.json();
+          setLoading(false);
+          if (me.role === "ADMIN" || me.role === "SUPER_ADMIN") {
+            router.push(next && next.startsWith("/admin") ? next : "/admin");
+            router.refresh();
+            return;
+          }
+          if (me.role === "TECHNICIAN") {
+            router.push(next && next.startsWith("/technician") ? next : "/technician");
+            router.refresh();
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fallback to default redirect
+    }
+
+    setLoading(false);
     router.push(next ?? "/dashboard");
     router.refresh();
   };
@@ -410,29 +438,43 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </button>
         </form>
 
-        <p className="mt-3 text-center font-sans text-body-xs text-on-surface-variant">
-          {mode === "login" ? (
-            <>
-              Don&apos;t have an account?{" "}
+        <div className="mt-3 text-center font-sans text-body-xs text-on-surface-variant space-y-2">
+          <p>
+            {mode === "login" ? (
+              <>
+                Don&apos;t have an account?{" "}
+                <Link
+                  href={`${switchModeHref}${switchModeQuery}`}
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Sign up
+                </Link>
+              </>
+            ) : (
+              <>
+                Already have an account?{" "}
+                <Link
+                  href={`${switchModeHref}${switchModeQuery}`}
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Sign in
+                </Link>
+              </>
+            )}
+          </p>
+
+          {mode === "login" && (
+            <p className="pt-2 border-t border-outline-variant/20 text-outline text-[11px]">
+              Authorized operations staff?{" "}
               <Link
-                href={`${switchModeHref}${switchModeQuery}`}
+                href="/admin/login"
                 className="font-semibold text-primary hover:underline"
               >
-                Sign up
+                Admin Console Login →
               </Link>
-            </>
-          ) : (
-            <>
-              Already have an account?{" "}
-              <Link
-                href={`${switchModeHref}${switchModeQuery}`}
-                className="font-semibold text-primary hover:underline"
-              >
-                Sign in
-              </Link>
-            </>
+            </p>
           )}
-        </p>
+        </div>
       </div>
 
       <div className="mt-2.5 flex flex-wrap justify-center gap-2 motion-safe:animate-[fade-up-blur_0.6s_0.3s_cubic-bezier(0.16,1,0.3,1)_both]">

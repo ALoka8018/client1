@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { getAuthHeader } from "@/lib/supabase/authHeader";
 import { AdminShell, type AdminUser } from "@/components/admin/AdminShell";
 import { createClient } from "@/lib/supabase/client";
@@ -30,7 +31,7 @@ export function Restricted() {
       const supabase = createClient();
       await supabase.auth.signOut();
     } finally {
-      window.location.href = "/login";
+      window.location.href = "/admin/login";
     }
   };
 
@@ -44,7 +45,7 @@ export function Restricted() {
           Admin Console Restricted
         </h1>
         <p className="font-sans text-body-sm text-on-surface-variant">
-          This area is strictly limited to authorized Seepage Doctor operations and management accounts.
+          This area is strictly limited to authorized Seepage Doctor operations and management accounts. Customer accounts cannot access the admin console.
         </p>
         <div className="pt-2 flex flex-col gap-2">
           <button
@@ -52,13 +53,13 @@ export function Restricted() {
             onClick={handleLogout}
             className="w-full py-2.5 px-4 rounded-xl bg-primary text-white font-sans text-sm font-semibold hover:opacity-90 transition-opacity"
           >
-            Sign In with Another Account
+            Sign In with Staff Account
           </button>
           <Link
-            href="/"
+            href="/dashboard"
             className="w-full py-2.5 px-4 rounded-xl border border-outline-variant/30 text-on-surface-variant font-sans text-sm font-medium hover:bg-surface-container transition-colors"
           >
-            Return to Public Website
+            Return to Customer Dashboard
           </Link>
         </div>
       </div>
@@ -72,9 +73,15 @@ type State =
   | { status: "ok"; value: AdminRoleContextValue };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
+    // Dedicated login page does not require auth check in layout
+    if (pathname === "/admin/login") {
+      return;
+    }
+
     (async () => {
       const headers = await getAuthHeader();
       if (!headers) {
@@ -104,7 +111,12 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       }
       setState({ status: "restricted" });
     })();
-  }, []);
+  }, [pathname]);
+
+  // Bypass shell and protection for the admin login route itself
+  if (pathname === "/admin/login") {
+    return <>{children}</>;
+  }
 
   if (state.status === "loading") {
     return (
