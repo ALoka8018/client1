@@ -81,6 +81,7 @@ type PendingAction = { bookingId: string; type: "reschedule" | "cancel" };
 
 export function BookingsTabs() {
   const [tab, setTab] = useState<Tab>("active");
+  const [expandedBookingId, setExpandedBookingId] = useState<string | null>(null);
 
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [bookingsLoading, setBookingsLoading] = useState(true);
@@ -433,11 +434,69 @@ export function BookingsTabs() {
                         </div>
                         <button
                           type="button"
+                          onClick={() =>
+                            setExpandedBookingId(
+                              expandedBookingId === booking.id ? null : booking.id,
+                            )
+                          }
                           className="flex items-center gap-1 text-sm font-bold text-primary transition-all hover:gap-2"
                         >
-                          View Details
-                          <span className="material-icon text-sm">arrow_forward</span>
+                          {expandedBookingId === booking.id ? "Hide Details" : "View Details"}
+                          <span
+                            className={cn(
+                              "material-icon text-sm transition-transform",
+                              expandedBookingId === booking.id ? "-rotate-90" : "rotate-0",
+                            )}
+                          >
+                            arrow_forward
+                          </span>
                         </button>
+                      </div>
+                    )}
+
+                    {expandedBookingId === booking.id && (
+                      <div className="mt-4 pt-4 border-t border-outline-variant/20 space-y-3 bg-surface-container-low/40 p-4 rounded-xl">
+                        <div>
+                          <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-outline block">
+                            Reported Problem & Leakage Symptoms
+                          </span>
+                          <p className="font-sans text-sm text-on-surface mt-1">
+                            {booking.problemDescription || "No detailed notes submitted."}
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-outline-variant/15 text-xs text-on-surface-variant">
+                          <div>
+                            <span className="font-bold text-outline block">Service Location</span>
+                            <span>
+                              {booking.property.addressLine}, {booking.property.city}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="font-bold text-outline block">Scheduled Inspection</span>
+                            <span>{formatDateTime(booking.scheduledAt)}</span>
+                          </div>
+                        </div>
+
+                        {booking.invoice && (
+                          <div className="pt-2 border-t border-outline-variant/15 flex items-center justify-between">
+                            <div>
+                              <span className="font-bold text-xs text-outline block">
+                                Invoice #{booking.invoice.number}
+                              </span>
+                              <span className="font-sans text-sm font-bold text-primary">
+                                ₹{booking.invoice.amount} ({booking.invoice.status})
+                              </span>
+                            </div>
+                            {booking.invoice.status === "PENDING" && (
+                              <PayNowButton
+                                invoiceId={booking.invoice.id}
+                                amount={booking.invoice.amount}
+                                size="sm"
+                              />
+                            )}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { buttonClasses, type ButtonVariant } from "@repo/ui/Button";
 import { cn } from "@repo/ui/cn";
 import { NotificationBell } from "@/components/NotificationBell";
 import { AdminModeBanner } from "@/components/shared/AdminModeBanner";
+import { createClient } from "@/lib/supabase/client";
 
 const DEFAULT_NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -35,6 +36,34 @@ export function Header({
 }: HeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{ name?: string; email?: string } | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        setCurrentUser({
+          email: session.user.email,
+          name: session.user.user_metadata?.full_name || session.user.email?.split("@")[0],
+        });
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setCurrentUser({
+          email: session.user.email,
+          name: session.user.user_metadata?.full_name || session.user.email?.split("@")[0],
+        });
+      } else {
+        setCurrentUser(null);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   return (
     <header className="glass fixed top-0 z-50 w-full">
@@ -82,12 +111,22 @@ export function Header({
 
         <div className="flex items-center gap-2">
           {showNotifications && <NotificationBell />}
-          <Link
-            href="/login"
-            className="hidden font-sans text-label-md font-semibold text-primary hover:opacity-80 transition-opacity md:inline-flex px-3 py-2"
-          >
-            Sign In
-          </Link>
+          {currentUser ? (
+            <Link
+              href="/account"
+              className="hidden font-sans text-label-md font-semibold text-primary hover:opacity-80 transition-opacity md:inline-flex items-center gap-1.5 px-3 py-2"
+            >
+              <span className="material-icon text-lg">account_circle</span>
+              <span className="truncate max-w-[120px]">{currentUser.name || "Account"}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden font-sans text-label-md font-semibold text-primary hover:opacity-80 transition-opacity md:inline-flex px-3 py-2"
+            >
+              Sign In
+            </Link>
+          )}
           <Link
             href={ctaHref}
             className={buttonClasses({ variant: ctaVariant, size: "sm", pill: true })}
@@ -117,13 +156,39 @@ export function Header({
               </Link>
             );
           })}
-          <Link
-            href="/login"
-            onClick={() => setMenuOpen(false)}
-            className="mt-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
-          >
-            Sign In / Account
-          </Link>
+          {currentUser ? (
+            <>
+              <Link
+                href="/account"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 flex items-center gap-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
+              >
+                <span className="material-icon text-lg">account_circle</span>
+                My Profile ({currentUser.name || "Account"})
+              </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  setMenuOpen(false);
+                  const supabase = createClient();
+                  await supabase.auth.signOut();
+                  window.location.href = "/login";
+                }}
+                className="flex items-center gap-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-error hover:bg-error-container/20 text-left transition-colors"
+              >
+                <span className="material-icon text-lg">logout</span>
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
+            >
+              Sign In / Account
+            </Link>
+          )}
         </nav>
       )}
     </header>
