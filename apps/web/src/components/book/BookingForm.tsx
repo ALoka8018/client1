@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { PayNowButton } from "@/components/payments/PayNowButton";
@@ -42,6 +43,7 @@ const fieldClasses =
 
 export function BookingForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [createdBookingCode, setCreatedBookingCode] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [phone, setPhone] = useState("");
   const [propertyType, setPropertyType] = useState<(typeof PROPERTY_TYPES)[number]>(
@@ -119,6 +121,9 @@ export function BookingForm() {
       }
 
       const data = await res.json();
+      if (data?.code) {
+        setCreatedBookingCode(data.code);
+      }
       if (data?.invoice && data.invoice.status === "PENDING") {
         setPendingInvoice(data.invoice as Invoice);
       } else {
@@ -148,17 +153,36 @@ export function BookingForm() {
       </div>
 
       {submitted ? (
-        <div className="flex flex-col items-center gap-4 rounded-2xl bg-primary/5 py-16 text-center">
-          <span className="material-icon text-5xl text-secondary">
-            check_circle
-          </span>
-          <h3 className="font-display text-headline-md text-primary-container">
-            Appointment Requested
+        <div className="flex flex-col items-center gap-4 rounded-2xl bg-primary/5 p-8 sm:p-12 text-center">
+          <div className="h-16 w-16 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <span className="material-icon text-4xl">check_circle</span>
+          </div>
+          <h3 className="font-display text-headline-md text-primary">
+            Inspection Booked Successfully!
           </h3>
-          <p className="max-w-sm font-sans text-body-md text-on-surface-variant">
-            Our team will confirm your visit shortly by phone or email. Check your
-            inbox for a confirmation.
+          {createdBookingCode && (
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-xs font-mono font-bold text-primary">
+              <span>Booking Code:</span>
+              <span className="text-secondary">{createdBookingCode}</span>
+            </div>
+          )}
+          <p className="max-w-md font-sans text-body-sm text-on-surface-variant">
+            Your inspection request has been logged. Our dispatch team is reviewing your reported seepage issue and assigning a certified field technician.
           </p>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm">
+            <Link
+              href="/bookings"
+              className="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-primary text-white font-sans text-xs font-bold text-center hover:opacity-90 transition-opacity shadow-xs"
+            >
+              View in My Bookings →
+            </Link>
+            <Link
+              href="/dashboard"
+              className="w-full sm:w-auto py-2.5 px-5 rounded-xl border border-outline-variant/30 text-on-surface-variant font-sans text-xs font-semibold text-center hover:bg-surface-container transition-colors"
+            >
+              Go to Dashboard
+            </Link>
+          </div>
         </div>
       ) : pendingInvoice ? (
         <div className="flex flex-col items-center gap-4 rounded-2xl bg-primary/5 py-16 text-center">
