@@ -37,8 +37,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     href: "/admin/assign",
-    label: "Assign & Dispatch",
-    icon: "assignment_ind",
+    label: "Bookings & Dispatch",
+    icon: "assignment",
   },
   {
     href: "/admin/services",

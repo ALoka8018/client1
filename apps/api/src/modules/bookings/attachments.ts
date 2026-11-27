@@ -49,14 +49,24 @@ export interface AdminBookingListItem {
   code: string;
   status: string;
   userEmail: string;
+  userName: string;
+  userPhone: string | null;
   serviceTitle: string | null;
+  problemDescription: string;
+  scheduledAt: string;
+  createdAt: string;
+  propertyAddress: string;
+  propertyCity: string;
+  technicianName: string | null;
 }
 
 export async function listAllBookingsForAdmin(): Promise<AdminBookingListItem[]> {
   const bookings = await prisma.booking.findMany({
     include: {
-      user: { select: { email: true } },
+      user: { select: { email: true, name: true, phone: true } },
       service: { select: { title: true } },
+      property: { select: { addressLine: true, city: true } },
+      technician: { include: { user: { select: { name: true } } } },
     },
     orderBy: { createdAt: "desc" },
     take: 100,
@@ -67,7 +77,15 @@ export async function listAllBookingsForAdmin(): Promise<AdminBookingListItem[]>
     code: b.code,
     status: b.status,
     userEmail: b.user.email,
+    userName: b.user.name,
+    userPhone: b.user.phone,
     serviceTitle: b.service?.title ?? null,
+    problemDescription: b.problemDescription,
+    scheduledAt: b.scheduledAt.toISOString(),
+    createdAt: b.createdAt.toISOString(),
+    propertyAddress: b.property.addressLine,
+    propertyCity: b.property.city,
+    technicianName: b.technician?.user?.name ?? null,
   }));
 }
 
