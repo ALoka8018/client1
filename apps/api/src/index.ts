@@ -7,6 +7,7 @@ import { logger } from "@repo/logger";
 import { requireAuth, type AuthEnv } from "./modules/common/auth.js";
 import { openApiSpec } from "./modules/common/openapi.js";
 import { closePdfBrowser } from "./modules/payments/invoice-pdf.js";
+import { authRoutes } from "./modules/auth/routes.js";
 import { bookingsRoutes } from "./modules/bookings/routes.js";
 import { paymentsRoutes } from "./modules/payments/routes.js";
 import { reviewsRoutes } from "./modules/reviews/routes.js";
@@ -66,6 +67,7 @@ app.get("/docs", (c) =>
 app.get("/v1/me", requireAuth, (c) => c.json(c.get("user")));
 
 app
+  .route("/", authRoutes)
   .route("/", bookingsRoutes)
   .route("/", paymentsRoutes)
   .route("/", reviewsRoutes)

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,7 @@ const DEFAULT_NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export interface HeaderProps {
@@ -80,6 +81,12 @@ export function Header({
         <div className="flex items-center gap-2">
           {showNotifications && <NotificationBell />}
           <Link
+            href="/login"
+            className="hidden font-sans text-label-md font-semibold text-primary hover:opacity-80 transition-opacity md:inline-flex px-3 py-2"
+          >
+            Sign In
+          </Link>
+          <Link
             href={ctaHref}
             className={buttonClasses({ variant: ctaVariant, size: "sm", pill: true })}
           >
@@ -108,6 +115,13 @@ export function Header({
               </Link>
             );
           })}
+          <Link
+            href="/login"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
+          >
+            Sign In / Account
+          </Link>
         </nav>
       )}
     </header>

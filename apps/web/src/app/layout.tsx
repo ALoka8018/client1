@@ -1,12 +1,16 @@
-﻿import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Sonsie_One, Archivo } from "next/font/google";
 import { buildMetadata } from "@repo/seo";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
 });
 
 const inter = Inter({
@@ -23,7 +27,6 @@ const sonsieOne = Sonsie_One({
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["800", "900"],
 });
 
 export const metadata: Metadata = buildMetadata("https://example.com", {

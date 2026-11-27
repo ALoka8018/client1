@@ -21,7 +21,7 @@ export function MaintenanceHistory() {
       <h3 className="mb-6 px-4 font-display text-headline-md text-primary-container">
         Maintenance History
       </h3>
-      <div className="glass overflow-x-auto rounded-3xl">
+      <div className="glass overflow-x-auto no-scrollbar rounded-3xl">
         <table className="w-full min-w-[640px] text-left">
           <thead className="bg-surface-container font-sans text-label-md text-on-surface-variant">
             <tr>

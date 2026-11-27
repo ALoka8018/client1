@@ -285,7 +285,7 @@ export function BookingsTabs() {
 
   return (
     <div>
-      <div className="mb-8 flex overflow-x-auto border-b border-outline-variant whitespace-nowrap">
+      <div className="mb-8 flex overflow-x-auto no-scrollbar border-b border-outline-variant whitespace-nowrap">
         {TABS.map((item) => (
           <button
             key={item.key}
@@ -503,7 +503,7 @@ export function BookingsTabs() {
       )}
 
       {tab === "invoices" && (
-        <div className="overflow-x-auto rounded-3xl border border-white/50 bg-surface-container-lowest shadow-level-1">
+        <div className="overflow-x-auto no-scrollbar rounded-3xl border border-white/50 bg-surface-container-lowest shadow-level-1">
           {invoicesLoading ? (
             <p className="px-6 py-10 text-center font-sans text-body-md text-on-surface-variant">
               Loading invoices…

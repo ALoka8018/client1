@@ -142,7 +142,7 @@ export function DocumentsList() {
             {downloadError}
           </p>
         )}
-        <div className="overflow-x-auto rounded-3xl border border-white/50 bg-surface-container-lowest shadow-level-1">
+        <div className="overflow-x-auto no-scrollbar rounded-3xl border border-white/50 bg-surface-container-lowest shadow-level-1">
           {invoices.length === 0 ? (
             <p className="px-6 py-10 text-center font-sans text-body-md text-on-surface-variant">
               No paid invoices yet — invoices appear here once payment is confirmed.

@@ -6,7 +6,7 @@ import { MaintenanceHistory } from "@/components/dashboard/MaintenanceHistory";
 
 export default function DashboardPage() {
   return (
-    <div className="container-max">
+    <div className="container-max py-8">
       <section className="mb-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>

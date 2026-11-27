@@ -67,7 +67,7 @@ export function Marketplace() {
 
   return (
     <>
-      <div className="mb-12 flex items-center gap-4 overflow-x-auto pb-4">
+      <div className="mb-12 flex items-center gap-4 overflow-x-auto no-scrollbar pb-4">
         {FILTERS.map((item) => (
           <button
             key={item.key}
