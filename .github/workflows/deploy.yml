@@ -36,6 +36,20 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
+            # If an all-in-one .env exists on the VPS, link it to each app/package if missing
+            if [ -f "$APP_DIR/.env" ]; then
+              [ -e packages/database/.env ] || ln -sf "$APP_DIR/.env" packages/database/.env
+              [ -e apps/api/.env ] || ln -sf "$APP_DIR/.env" apps/api/.env
+              [ -e apps/web/.env.local ] || ln -sf "$APP_DIR/.env" apps/web/.env.local
+            fi
+
+            for env_file in packages/database/.env apps/api/.env apps/web/.env.local; do
+              if [ ! -f "$env_file" ]; then
+                echo "::error::Missing $APP_DIR/$env_file on the VPS. Create it (or create an all-in-one $APP_DIR/.env) and re-run."
+                exit 1
+              fi
+            done
+
             # Clean up any accidental npm/pnpm-in-node_modules state from earlier runs
             rm -f package-lock.json
             if [ -e node_modules/.bin/pnpm ]; then
