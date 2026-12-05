@@ -64,7 +64,7 @@ jobs:
             pnpm --filter @repo/database db:migrate:deploy
 
             # Sequential Turbo build keeps peak RAM safe on KVM 1 (1 vCPU / 4 GB RAM)
-            pnpm build -- --concurrency=1
+            pnpm exec turbo run build --concurrency=1
 
             pm2 startOrRestart ecosystem.config.cjs --update-env
             pm2 save
