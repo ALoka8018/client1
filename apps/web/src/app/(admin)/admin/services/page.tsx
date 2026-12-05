@@ -30,7 +30,7 @@ const emptyForm = {
 };
 
 const fieldClasses =
-  "w-full rounded-2xl border-none bg-surface-container-low px-6 py-4 font-sans text-on-surface outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full rounded-2xl border-none bg-surface-container-low px-4 py-3 font-sans text-base text-on-surface outline-none focus:ring-2 focus:ring-primary/20 sm:px-6 sm:py-4";
 const labelClasses = "px-1 font-sans text-label-md text-on-surface-variant";
 
 export default function AdminServicesPage() {
@@ -205,7 +205,7 @@ export default function AdminServicesPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className={labelClasses}>Price label</label>
                 <input

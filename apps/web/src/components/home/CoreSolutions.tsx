@@ -5,18 +5,18 @@ export function CoreSolutions() {
   return (
     <section className="py-section-mobile md:py-section-desktop">
       <div className="container-max">
-        <div className="mb-10 text-center md:mb-16">
-          <h2 className="mb-4 font-display text-headline-md text-primary md:text-headline-lg">
+        <div className="mb-8 text-center md:mb-16">
+          <h2 className="mb-3 font-display text-headline-lg-mobile text-primary md:mb-4 md:text-headline-lg">
             Core Engineering Solutions
           </h2>
-          <p className="mx-auto max-w-2xl font-sans text-body-lg text-on-surface-variant">
+          <p className="mx-auto max-w-2xl font-sans text-body-md text-on-surface-variant sm:text-body-lg">
             Specialized diagnostic services designed to preserve structural
             integrity and prevent long-term damage.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          <div className="group relative flex min-h-[400px] items-end overflow-hidden rounded-3xl p-8 md:col-span-8">
+          <div className="group relative flex min-h-[320px] items-end overflow-hidden rounded-3xl p-6 sm:min-h-[400px] sm:p-8 md:col-span-8">
             <Image
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Pk4_IE8D4zycGD0es6UMkwBoO3SQc_Ou8807hDCQmbknoe10FiLMbDYU1XhGnidBwCxbm9f9MP2kljbZIQWgD00dsiBQOnCKbXeSA5nQkbL43TGtcK7_pGVG0PCybgfFEOyzPf2tYE_YVxaPqqOIpMMl_8dIG4Nn6hKZI23V-6uKttVtrUU7o_gFn-RXI4lv8loA8UqGkkqNMCJ4mBLxhCSi8ehP0MfHs6bD3LAEFNNoVEjfGVZ4U6ygT5zoEH1IOLJ9uqy2wgE"
             alt="Acoustic leak detector device in use on a modern kitchen floor"
@@ -43,7 +43,7 @@ export function CoreSolutions() {
           </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-surface-container-lowest p-8 md:col-span-4">
+          <div className="flex flex-col justify-between rounded-3xl bg-surface-container-lowest p-6 sm:p-8 md:col-span-4">
             <div>
               <span className="material-icon mb-4 text-4xl text-secondary">
                 foundation

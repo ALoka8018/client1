@@ -69,17 +69,17 @@ export function EstimateCalculator() {
   const high = estimate !== null ? estimate * 1.15 : null;
 
   const fieldClasses =
-    "w-full rounded-2xl border-none bg-surface-container-low px-6 py-4 font-sans text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none";
+    "w-full rounded-2xl border-none bg-surface-container-low px-4 py-3.5 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none sm:px-6 sm:py-4";
 
   return (
-    <section className="glass mb-12 rounded-3xl border border-white/50 p-8 md:p-10">
-      <div className="mb-8 flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+    <section className="glass mb-8 rounded-3xl border border-white/50 p-5 sm:mb-12 sm:p-8 md:p-10">
+      <div className="mb-6 flex items-center gap-4 sm:mb-8">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
           <span className="material-icon">calculate</span>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="font-display text-headline-md text-primary">Instant Estimate</h2>
-          <p className="font-sans text-body-md text-on-surface-variant">
+          <p className="font-sans text-body-sm text-on-surface-variant sm:text-body-md">
             Get a rough price range before booking a full inspection.
           </p>
         </div>
@@ -155,7 +155,10 @@ export function EstimateCalculator() {
               after inspection.
             </p>
           </div>
-          <Link href="/book" className={buttonClasses({ variant: "accent", className: "shrink-0" })}>
+          <Link
+            href="/book"
+            className={buttonClasses({ variant: "accent", className: "w-full shrink-0 md:w-auto" })}
+          >
             Book an Inspection
           </Link>
         </div>

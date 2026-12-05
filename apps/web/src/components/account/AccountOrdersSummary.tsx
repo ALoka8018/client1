@@ -69,37 +69,37 @@ export function AccountOrdersSummary() {
   const completed = bookings.filter((b) => b.status === "COMPLETED").length;
 
   return (
-    <div className="glass rounded-3xl p-8">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
+    <div className="glass rounded-3xl p-5 sm:p-8">
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h3 className="font-display text-headline-md text-primary-container">
             My Orders & Service Requests
           </h3>
-          <p className="font-sans text-body-md text-on-surface-variant">
+          <p className="font-sans text-body-sm text-on-surface-variant sm:text-body-md">
             Track your inspections, active field jobs, and billing records.
           </p>
         </div>
         <Link
           href="/bookings"
-          className="font-sans text-label-md text-primary hover:underline"
+          className="shrink-0 font-sans text-label-md text-primary hover:underline"
         >
           View All History →
         </Link>
       </div>
 
       {/* KPI Counters */}
-      <div className="mb-6 grid grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-4 text-center">
-          <p className="font-display text-2xl font-bold text-primary">{total}</p>
-          <p className="font-sans text-label-sm text-on-surface-variant">Total Orders</p>
+      <div className="mb-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-3 text-center sm:p-4">
+          <p className="font-display text-xl font-bold text-primary sm:text-2xl">{total}</p>
+          <p className="font-sans text-label-xs text-on-surface-variant sm:text-label-sm">Total Orders</p>
         </div>
-        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-4 text-center">
-          <p className="font-display text-2xl font-bold text-secondary">{active}</p>
-          <p className="font-sans text-label-sm text-on-surface-variant">In Progress</p>
+        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-3 text-center sm:p-4">
+          <p className="font-display text-xl font-bold text-secondary sm:text-2xl">{active}</p>
+          <p className="font-sans text-label-xs text-on-surface-variant sm:text-label-sm">In Progress</p>
         </div>
-        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-4 text-center">
-          <p className="font-display text-2xl font-bold text-primary">{completed}</p>
-          <p className="font-sans text-label-sm text-on-surface-variant">Completed</p>
+        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-3 text-center sm:p-4">
+          <p className="font-display text-xl font-bold text-primary sm:text-2xl">{completed}</p>
+          <p className="font-sans text-label-xs text-on-surface-variant sm:text-label-sm">Completed</p>
         </div>
       </div>
 

@@ -11,11 +11,11 @@ export function VisibleResults() {
     <section className="py-section-mobile md:py-section-desktop">
       <div className="container-max grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="mb-6 font-display text-headline-md text-primary md:text-headline-lg">
+          <h2 className="mb-4 font-display text-headline-lg-mobile text-primary sm:mb-6 md:text-headline-lg">
             Invisible Problems, <br />
             <span className="text-secondary">Visible Results.</span>
           </h2>
-          <p className="mb-8 font-sans text-body-lg text-on-surface-variant">
+          <p className="mb-6 font-sans text-body-md text-on-surface-variant sm:mb-8 sm:text-body-lg">
             Our thermal imaging cameras see what the human eye can&apos;t. We
             detect temperature anomalies that indicate moisture pooling
             before it even stains your paint.

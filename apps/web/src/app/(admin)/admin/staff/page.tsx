@@ -234,7 +234,7 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
       {/* Add Technician Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="glass w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div className="glass max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-8">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -436,7 +436,7 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
               {users.length} Total
             </span>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <input
               placeholder="Search name or email…"
               value={q}
@@ -446,7 +446,7 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as Role | "")}
-              className={fieldClasses}
+              className={`${fieldClasses} sm:w-auto`}
             >
               <option value="">All roles</option>
               {ROLES.map((r) => (

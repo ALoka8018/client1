@@ -46,9 +46,9 @@ export default function CareersPage() {
           {ROLES.map((role) => (
             <div
               key={role.title}
-              className="flex flex-col gap-4 rounded-2xl bg-surface-container-lowest p-8 shadow-level-1 md:flex-row md:items-center md:justify-between"
+              className="flex flex-col gap-4 rounded-2xl bg-surface-container-lowest p-6 shadow-level-1 sm:p-8 md:flex-row md:items-center md:justify-between"
             >
-              <div>
+              <div className="min-w-0">
                 <h3 className="mb-1 font-display text-headline-md text-primary-container">
                   {role.title}
                 </h3>
@@ -61,7 +61,7 @@ export default function CareersPage() {
               </div>
               <Link
                 href="/contact"
-                className={buttonClasses({ variant: "outline", pill: true })}
+                className={buttonClasses({ variant: "outline", pill: true, className: "w-full md:w-auto" })}
               >
                 Apply Now
               </Link>

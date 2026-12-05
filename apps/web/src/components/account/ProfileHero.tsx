@@ -57,24 +57,24 @@ export function ProfileHero() {
   }, []);
 
   return (
-    <section className="mb-12">
-      <div className="glass relative flex flex-col items-center gap-8 overflow-hidden rounded-3xl p-8 md:flex-row md:items-end">
+    <section className="mb-8 md:mb-12">
+      <div className="glass relative flex flex-col items-center gap-6 overflow-hidden rounded-3xl p-6 sm:gap-8 sm:p-8 md:flex-row md:items-end">
         <div className="pointer-events-none absolute top-0 right-0 p-8 opacity-10">
           <span className="material-icon text-9xl">water_damage</span>
         </div>
 
         <div className="group relative">
-          <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-white bg-primary text-4xl font-display font-bold text-white shadow-xl">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-primary text-3xl font-display font-bold text-white shadow-xl sm:h-32 sm:w-32 sm:text-4xl">
             {user.initial}
           </div>
         </div>
 
-        <div className="flex-grow text-center md:text-left">
+        <div className="min-w-0 flex-grow text-center md:text-left">
           <h1 className="mb-1 font-display text-headline-lg-mobile text-primary md:text-headline-lg capitalize">
             {user.name}
           </h1>
-          <p className="mb-4 flex items-center justify-center gap-2 font-sans text-body-lg text-on-surface-variant md:justify-start">
-            <span className="material-icon text-lg text-primary">verified</span>
+          <p className="mb-4 flex flex-wrap items-center justify-center gap-2 break-all font-sans text-body-md text-on-surface-variant sm:text-body-lg md:justify-start">
+            <span className="material-icon shrink-0 text-lg text-primary">verified</span>
             {user.email || "Verified Seepage Doctor Account"}
           </p>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
@@ -98,7 +98,7 @@ export function ProfileHero() {
           className={buttonClasses({
             variant: "primary",
             pill: true,
-            className: "shadow-lg",
+            className: "w-full shadow-lg md:w-auto",
           })}
         >
           My Orders & Invoices

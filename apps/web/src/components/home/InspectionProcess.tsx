@@ -1,4 +1,4 @@
-﻿import { cn } from "@repo/ui/cn";
+import { cn } from "@repo/ui/cn";
 
 const STEPS = [
   {
@@ -29,13 +29,13 @@ export function InspectionProcess() {
   return (
     <section className="bg-surface-container py-section-mobile md:py-section-desktop">
       <div className="container-max">
-        <div className="mb-12 text-center md:mb-20">
-          <h2 className="font-display text-headline-md text-primary md:text-headline-lg">
+        <div className="mb-10 text-center md:mb-20">
+          <h2 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
             The Seepage Doctor Inspection Process
           </h2>
         </div>
 
-        <div className="relative flex flex-col items-start justify-between gap-12 md:flex-row md:gap-4">
+        <div className="relative flex flex-col items-stretch justify-between gap-8 md:flex-row md:items-start md:gap-4">
           <div className="absolute top-10 left-0 hidden h-0.5 w-full bg-outline-variant md:block" />
           {STEPS.map((step) => (
             <div
@@ -44,7 +44,7 @@ export function InspectionProcess() {
             >
               <div
                 className={cn(
-                  "mb-6 flex h-20 w-20 items-center justify-center rounded-full border-8 border-surface-container font-display text-headline-md text-white",
+                  "mb-4 flex h-16 w-16 items-center justify-center rounded-full border-6 border-surface-container font-display text-headline-md text-white md:mb-6 md:h-20 md:w-20 md:border-8",
                   step.accent ? "bg-secondary" : "bg-primary",
                 )}
               >

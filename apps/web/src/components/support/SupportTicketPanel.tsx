@@ -128,7 +128,7 @@ export function SupportTicketPanel() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-10">
-      <div className="glass rounded-3xl p-8">
+      <div className="glass rounded-3xl p-5 sm:p-8">
         <h3 className="mb-6 font-display text-headline-md text-primary-container">
           Submit a Ticket
         </h3>

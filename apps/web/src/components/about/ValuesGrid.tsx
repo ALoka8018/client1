@@ -43,9 +43,9 @@ export function ValuesGrid() {
           {VALUES.map((value) => (
             <div
               key={value.title}
-              className="rounded-2xl bg-surface-container-lowest p-8 shadow-level-1"
+              className="rounded-2xl bg-surface-container-lowest p-6 shadow-level-1 sm:p-8"
             >
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-container">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-container sm:mb-6 sm:h-14 sm:w-14">
                 <span className="material-icon text-3xl text-on-primary-container">
                   {value.icon}
                 </span>

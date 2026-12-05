@@ -23,7 +23,7 @@ const CONTACTS = [
     value: "solutions@aiasengineering.com",
     href: "mailto:solutions@aiasengineering.com",
     accent: "primary" as const,
-    valueClassName: "font-sans text-body-lg text-on-surface",
+    valueClassName: "font-sans text-body-md sm:text-body-lg text-on-surface break-all",
   },
   {
     icon: "location_on",
@@ -46,14 +46,14 @@ export function ContactDetails() {
           const content = (
             <>
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-container-lowest shadow-sm ${
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-container-lowest shadow-sm sm:h-14 sm:w-14 ${
                   contact.accent === "secondary" ? "text-secondary" : "text-primary"
                 }`}
               >
                 <span className="material-icon">{contact.icon}</span>
               </div>
-              <div>
-                <p className="font-sans text-label-md uppercase tracking-widest text-outline">
+              <div className="min-w-0 flex-1">
+                <p className="font-sans text-label-sm uppercase tracking-widest text-outline sm:text-label-md">
                   {contact.label}
                 </p>
                 <p className={contact.valueClassName}>{contact.value}</p>
@@ -62,7 +62,7 @@ export function ContactDetails() {
           );
 
           const className =
-            "group flex items-center gap-6 rounded-3xl border border-transparent bg-surface-container p-6 transition-all hover:border-primary/20 hover:bg-surface-container-high";
+            "group flex items-center gap-4 rounded-3xl border border-transparent bg-surface-container p-4 transition-all hover:border-primary/20 hover:bg-surface-container-high sm:gap-6 sm:p-6";
 
           return contact.href ? (
             <a key={contact.label} href={contact.href} className={className}>

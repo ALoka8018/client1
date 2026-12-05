@@ -49,8 +49,8 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="rounded-3xl bg-surface-container-lowest p-8 shadow-level-2 md:p-10">
-        <div className="mb-8 text-center">
+      <div className="rounded-3xl bg-surface-container-lowest p-6 shadow-level-2 sm:p-8 md:p-10">
+        <div className="mb-6 text-center sm:mb-8">
           <h1 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
             Reset your password
           </h1>
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
           </p>
         </div>
 
-        <form className="space-y-6" onSubmit={handleSubmit}>
+        <form className="space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-2">
             <label className="px-1 font-sans text-label-md text-on-surface-variant">Email</label>
             <input
@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
               placeholder="name@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl border-none bg-surface-container-low px-6 py-4 font-sans text-on-surface outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full rounded-2xl border-none bg-surface-container-low px-4 py-3.5 font-sans text-base text-on-surface outline-none focus:ring-2 focus:ring-primary/20 sm:px-6 sm:py-4"
             />
           </div>
 
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary-container py-4 font-display text-headline-md text-on-secondary-container shadow-level-1 transition-all hover:brightness-95 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary-container py-3.5 font-display text-headline-sm text-on-secondary-container shadow-level-1 transition-all hover:brightness-95 disabled:opacity-50 sm:py-4 sm:text-headline-md"
           >
             {loading ? "Sending…" : "Send reset link"}
           </button>

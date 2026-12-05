@@ -116,7 +116,7 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
       {/* Sidebar (Desktop fixed / Mobile Drawer) */}
       <aside
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-50 w-72 bg-surface-container-lowest border-r border-outline-variant/30 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto",
+          "fixed top-0 bottom-0 left-0 z-50 w-[85vw] max-w-72 bg-surface-container-lowest border-r border-outline-variant/30 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-72",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -244,24 +244,24 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar */}
-        <header className="h-18 px-4 md:px-8 border-b border-outline-variant/20 bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-16 md:h-18 px-4 md:px-8 border-b border-outline-variant/20 bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-between gap-2 sticky top-0 z-30">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              className="p-2 -ml-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low lg:hidden"
+              className="flex h-11 w-11 -ml-2 shrink-0 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
               <span className="material-icon">menu</span>
             </button>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-sans text-xs font-semibold text-outline uppercase tracking-wider hidden sm:inline">
                   Admin
                 </span>
                 <span className="text-outline text-xs hidden sm:inline">/</span>
-                <h1 className="font-sans text-base md:text-lg font-bold text-on-surface">
+                <h1 className="truncate font-sans text-base md:text-lg font-bold text-on-surface">
                   {currentNav?.label || "Admin Console"}
                 </h1>
               </div>

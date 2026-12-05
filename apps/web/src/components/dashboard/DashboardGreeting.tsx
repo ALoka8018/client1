@@ -56,13 +56,13 @@ export function DashboardGreeting() {
   }, []);
 
   return (
-    <section className="mb-12">
+    <section className="mb-8 md:mb-12">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
+        <div className="min-w-0">
           <h1 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg capitalize">
             Welcome back, {userName}
           </h1>
-          <p className="mt-2 font-sans text-body-lg text-on-surface-variant">
+          <p className="mt-2 font-sans text-body-md text-on-surface-variant sm:text-body-lg">
             {propertyText ? (
               <>
                 Managing your property at{" "}
@@ -77,7 +77,7 @@ export function DashboardGreeting() {
             )}
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-full bg-surface-container px-4 py-2 font-sans text-label-md text-primary">
+        <div className="flex w-fit shrink-0 items-center gap-2 rounded-full bg-surface-container px-4 py-2 font-sans text-label-sm text-primary sm:text-label-md">
           <span className="material-icon text-[18px]">verified_user</span>
           Verified Account
         </div>

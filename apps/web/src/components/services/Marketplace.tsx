@@ -67,14 +67,14 @@ export function Marketplace() {
 
   return (
     <>
-      <div className="mb-12 flex items-center gap-4 overflow-x-auto no-scrollbar pb-4">
+      <div className="mb-8 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 sm:mb-12 sm:gap-4 sm:pb-4">
         {FILTERS.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-2xl border px-6 py-3 font-sans text-label-md transition-all",
+              "flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 font-sans text-label-md transition-all sm:px-6 sm:py-3",
               filter === item.key
                 ? "border-primary/10 bg-primary-container text-on-primary-container"
                 : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary",
@@ -93,11 +93,11 @@ export function Marketplace() {
       ) : error ? (
         <p className="py-16 text-center font-sans text-body-md text-error">{error}</p>
       ) : (
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {visible.map((item) => (
             <div
               key={item.id}
-              className="glass flex h-full flex-col rounded-3xl border border-white/50 p-6 transition-all hover:-translate-y-2 hover:shadow-2xl"
+              className="glass flex h-full flex-col rounded-3xl border border-white/50 p-5 transition-all sm:p-6 hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="relative mb-6 h-48 overflow-hidden rounded-2xl bg-primary-container/10">
                 {item.imageUrl ? (

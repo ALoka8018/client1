@@ -51,12 +51,12 @@ function formatScheduled(iso: string) {
 export function ActiveJobCard({ booking }: { booking?: ActiveJobBooking }) {
   if (!booking) {
     return (
-      <section className="glass flex flex-col items-center justify-center gap-3 rounded-3xl p-8 text-center">
+      <section className="glass flex flex-col items-center justify-center gap-3 rounded-3xl p-6 text-center sm:p-8">
         <span className="material-icon text-4xl text-on-surface-variant">
           task_alt
         </span>
         <h3 className="font-display text-headline-md text-primary-container">No active jobs</h3>
-        <p className="max-w-sm text-on-surface-variant">
+        <p className="max-w-sm text-body-md text-on-surface-variant">
           You don&apos;t have any bookings in progress right now. Schedule a service to get
           started.
         </p>
@@ -68,11 +68,26 @@ export function ActiveJobCard({ booking }: { booking?: ActiveJobBooking }) {
   const currentStep = BOOKING_PROGRESS_STEP[booking.status];
 
   return (
-    <section className="glass relative overflow-hidden rounded-3xl p-8">
-      <div className="absolute top-0 right-0 p-4">
+    <section className="glass relative overflow-hidden rounded-3xl p-5 sm:p-8">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3 sm:mb-8">
+        <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+          <div className="shrink-0 rounded-2xl bg-primary-container/10 p-2.5 sm:p-3">
+            <span className="material-icon text-2xl text-primary sm:text-3xl">
+              water_damage
+            </span>
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display text-headline-sm text-primary-container sm:text-headline-md">
+              {booking.service?.title ?? "Service Request"}
+            </h3>
+            <p className="mt-0.5 font-sans text-body-sm text-on-surface-variant sm:text-body-md">
+              {booking.code} • {formatScheduled(booking.scheduledAt)}
+            </p>
+          </div>
+        </div>
         <span
           className={cn(
-            "rounded-full px-3 py-1 font-sans text-label-md",
+            "shrink-0 rounded-full px-3 py-1 font-sans text-label-sm sm:text-label-md",
             meta.badgeClass,
           )}
         >
@@ -80,34 +95,18 @@ export function ActiveJobCard({ booking }: { booking?: ActiveJobBooking }) {
         </span>
       </div>
 
-      <div className="mb-8 flex items-start gap-4">
-        <div className="rounded-2xl bg-primary-container/10 p-3">
-          <span className="material-icon text-3xl text-primary">
-            water_damage
-          </span>
-        </div>
-        <div>
-          <h3 className="font-display text-headline-md text-primary-container">
-            {booking.service?.title ?? "Service Request"}
-          </h3>
-          <p className="text-on-surface-variant">
-            {booking.code} • {formatScheduled(booking.scheduledAt)}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8 mb-2 flex items-start justify-between">
+      <div className="mt-6 mb-2 flex items-start justify-between gap-1 sm:mt-8">
         {STEPS.map((step, index) => {
           const done = index <= currentStep;
           const current = index === currentStep;
           const timestamp = done ? timeForStep(booking.statusEvents, index) : null;
 
           return (
-            <div key={step.key} className="flex flex-1 items-center">
-              <div className="flex flex-col items-center gap-2">
+            <div key={step.key} className="flex flex-1 items-center min-w-0">
+              <div className="flex w-full flex-col items-center gap-1.5 sm:gap-2">
                 <div
                   className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full",
+                    "flex h-9 w-9 items-center justify-center rounded-full sm:h-10 sm:w-10",
                     current
                       ? "border-4 border-primary/20 bg-primary text-white shadow-lg shadow-primary/20"
                       : done
@@ -115,13 +114,13 @@ export function ActiveJobCard({ booking }: { booking?: ActiveJobBooking }) {
                         : "bg-surface-container-high text-outline",
                   )}
                 >
-                  <span className="material-icon text-[20px]">
+                  <span className="material-icon text-[18px] sm:text-[20px]">
                     {step.icon}
                   </span>
                 </div>
                 <span
                   className={cn(
-                    "text-center font-sans text-label-md",
+                    "text-center font-sans text-label-xs leading-tight sm:text-label-md",
                     done ? "text-primary" : "text-on-surface-variant",
                   )}
                 >

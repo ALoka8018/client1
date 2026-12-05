@@ -4,7 +4,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="relative flex h-screen max-h-screen w-full items-center justify-center overflow-hidden bg-surface-container-low px-margin-mobile py-2">
+    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden overflow-y-auto bg-surface-container-low px-margin-mobile py-6 sm:py-8">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/5 blur-[120px]"

@@ -4,8 +4,8 @@ export default function BecomeATechnicianPage() {
   return (
     <div className="container-max py-section-mobile md:py-section-desktop">
       <div className="mx-auto max-w-2xl">
-        <div className="mb-10 text-center">
-          <h1 className="mb-4 font-display text-headline-lg-mobile text-primary md:text-headline-lg">
+        <div className="mb-8 text-center sm:mb-10">
+          <h1 className="mb-3 font-display text-headline-lg-mobile text-primary sm:mb-4 md:text-headline-lg">
             Become a Technician
           </h1>
           <p className="font-sans text-body-md text-on-surface-variant">
@@ -13,7 +13,7 @@ export default function BecomeATechnicianPage() {
           </p>
         </div>
 
-        <div className="rounded-[32px] border border-white/40 bg-surface-container-lowest p-8 shadow-xl shadow-primary/5 md:p-12">
+        <div className="rounded-3xl border border-white/40 bg-surface-container-lowest p-5 shadow-xl shadow-primary/5 sm:p-8 md:rounded-[32px] md:p-12">
           <TechnicianApplicationForm />
         </div>
       </div>

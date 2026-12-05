@@ -31,22 +31,22 @@ const EQUIPMENT = [
 
 export function AdvancedEquipment() {
   return (
-    <section className="mt-section-mobile bg-surface-container-low py-24 md:mt-section-desktop">
+    <section className="mt-section-mobile bg-surface-container-low py-section-mobile md:mt-section-desktop md:py-24">
       <div className="container-max">
-        <div className="mb-10 text-center md:mb-16">
+        <div className="mb-8 text-center md:mb-16">
           <span className="font-sans text-label-md uppercase tracking-widest text-secondary">
             Engineering-Grade Tech
           </span>
-          <h2 className="mt-4 font-display text-headline-md text-primary md:text-headline-lg">
+          <h2 className="mt-3 font-display text-headline-lg-mobile text-primary md:mt-4 md:text-headline-lg">
             Advanced Equipment
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
           {EQUIPMENT.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col items-center gap-8 rounded-3xl bg-surface-container-lowest p-8 shadow-level-1 lg:flex-row"
+              className="flex flex-col items-center gap-6 rounded-3xl bg-surface-container-lowest p-6 shadow-level-1 sm:p-8 lg:flex-row lg:gap-8"
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl lg:w-1/2">
                 <Image

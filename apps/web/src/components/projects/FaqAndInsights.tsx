@@ -44,7 +44,7 @@ export function FaqAndInsights() {
     <section className="container-max py-section-mobile md:py-section-desktop">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="mb-8 font-display text-headline-md text-primary md:text-headline-lg">
+          <h2 className="mb-6 font-display text-headline-lg-mobile text-primary sm:mb-8 md:text-headline-lg">
             Frequently Asked Questions
           </h2>
           <div className="space-y-4">
@@ -54,13 +54,13 @@ export function FaqAndInsights() {
                 open={faq.defaultOpen}
                 className="group border-b border-outline-variant pb-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between font-display text-headline-md text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-1 font-display text-headline-sm text-primary sm:text-headline-md [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <span className="material-icon transition-transform group-open:rotate-180">
+                  <span className="material-icon shrink-0 transition-transform group-open:rotate-180">
                     expand_more
                   </span>
                 </summary>
-                <div className="mt-4 rounded-2xl bg-primary/5 p-6 font-sans text-body-md text-on-surface-variant">
+                <div className="mt-3 rounded-2xl bg-primary/5 p-5 font-sans text-body-md text-on-surface-variant sm:mt-4 sm:p-6">
                   {faq.answer}
                 </div>
               </details>
@@ -69,26 +69,26 @@ export function FaqAndInsights() {
         </div>
 
         <div>
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-display text-headline-md text-primary md:text-headline-lg">
+          <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+            <h2 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
               Engineering Insights
             </h2>
             <Link
               href="/blog"
-              className="flex items-center gap-2 font-sans text-label-md text-secondary hover:underline"
+              className="flex min-h-[44px] shrink-0 items-center gap-1.5 font-sans text-label-md text-secondary hover:underline sm:gap-2"
             >
               View All
               <span className="material-icon">arrow_forward</span>
             </Link>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {INSIGHTS.map((insight) => (
               <Link
                 key={insight.title}
                 href="/blog"
-                className="glass group flex gap-6 rounded-3xl p-4 transition-all hover:shadow-lg"
+                className="glass group flex items-center gap-4 rounded-3xl p-3.5 transition-all hover:shadow-lg sm:gap-6 sm:p-4"
               >
-                <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl sm:h-32 sm:w-32">
                   <Image
                     src={insight.image}
                     alt={insight.title}
@@ -96,14 +96,14 @@ export function FaqAndInsights() {
                     className="object-cover transition-transform group-hover:scale-110"
                   />
                 </div>
-                <div className="flex flex-col justify-center">
+                <div className="flex min-w-0 flex-1 flex-col justify-center">
                   <span className="mb-1 text-xs font-bold uppercase tracking-widest text-secondary">
                     {insight.tag}
                   </span>
-                  <h4 className="font-display leading-tight text-headline-md text-primary transition-colors group-hover:text-secondary">
+                  <h4 className="line-clamp-2 font-display leading-snug text-headline-sm text-primary transition-colors group-hover:text-secondary sm:text-headline-md">
                     {insight.title}
                   </h4>
-                  <p className="mt-2 line-clamp-1 text-sm text-on-surface-variant">
+                  <p className="mt-1.5 line-clamp-1 font-sans text-body-sm text-on-surface-variant sm:mt-2">
                     {insight.excerpt}
                   </p>
                 </div>

@@ -179,40 +179,40 @@ export default function AdminOverviewPage() {
         <>
           {/* Top 4 KPI Stat Cards — CLICKABLE TO FILTER & INSPECT LISTS */}
           <div>
-            <div className="flex items-center justify-between mb-3 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
               <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
-                Operational Overview (Click any card to inspect customer query list)
+                Operational Overview
               </span>
-              <span className="font-sans text-[11px] text-outline">Interactive filter</span>
+              <span className="font-sans text-xs text-outline">Tap card to filter</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {/* Card 1: Today's Bookings */}
               <div
                 onClick={() =>
                   setSelectedFilter(selectedFilter === "TODAY" ? "ALL" : "TODAY")
                 }
-                className={`cursor-pointer transition-all rounded-3xl p-5 border flex flex-col justify-between ${
+                className={`cursor-pointer transition-all rounded-2xl sm:rounded-3xl p-4 sm:p-5 border flex flex-col justify-between ${
                   selectedFilter === "TODAY"
                     ? "bg-primary/5 border-primary ring-2 ring-primary/20 shadow-sm"
                     : "bg-surface-container-lowest border-outline-variant/20 hover:border-primary/40 hover:shadow-xs"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline">
                     Today&apos;s Bookings
                   </span>
-                  <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                     <span className="material-icon text-lg">calendar_today</span>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-3xl font-bold text-primary tabular-nums">
+                <div className="mt-3 sm:mt-4">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums">
                       {dashboard.todayBookingsCount}
                     </span>
-                    <span className="text-[11px] font-semibold text-primary flex items-center gap-0.5">
-                      {selectedFilter === "TODAY" ? "Viewing list ↓" : "Click to view →"}
+                    <span className="hidden sm:flex text-xs font-semibold text-primary items-center gap-0.5">
+                      {selectedFilter === "TODAY" ? "Viewing ↓" : "View →"}
                     </span>
                   </div>
                   <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
@@ -228,27 +228,27 @@ export default function AdminOverviewPage() {
                     selectedFilter === "ACTION_REQUIRED" ? "ALL" : "ACTION_REQUIRED",
                   )
                 }
-                className={`cursor-pointer transition-all rounded-3xl p-5 border flex flex-col justify-between ${
+                className={`cursor-pointer transition-all rounded-2xl sm:rounded-3xl p-4 sm:p-5 border flex flex-col justify-between ${
                   selectedFilter === "ACTION_REQUIRED"
                     ? "bg-amber-500/10 border-amber-500 ring-2 ring-amber-500/30 shadow-sm"
                     : "bg-surface-container-lowest border-outline-variant/20 hover:border-amber-400 hover:shadow-xs"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-amber-700">
                     Action Required
                   </span>
-                  <div className="h-9 w-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+                  <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
                     <span className="material-icon text-lg">inbox</span>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-3xl font-bold text-amber-600 tabular-nums">
+                <div className="mt-3 sm:mt-4">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="font-display text-2xl sm:text-3xl font-bold text-amber-600 tabular-nums">
                       {requestedCount}
                     </span>
-                    <span className="text-[11px] font-semibold text-amber-700 flex items-center gap-0.5">
-                      {selectedFilter === "ACTION_REQUIRED" ? "Viewing list ↓" : "Click to view →"}
+                    <span className="hidden sm:flex text-xs font-semibold text-amber-700 items-center gap-0.5">
+                      {selectedFilter === "ACTION_REQUIRED" ? "Viewing ↓" : "View →"}
                     </span>
                   </div>
                   <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
@@ -264,27 +264,27 @@ export default function AdminOverviewPage() {
                     selectedFilter === "ACTIVE_IN_FIELD" ? "ALL" : "ACTIVE_IN_FIELD",
                   )
                 }
-                className={`cursor-pointer transition-all rounded-3xl p-5 border flex flex-col justify-between ${
+                className={`cursor-pointer transition-all rounded-2xl sm:rounded-3xl p-4 sm:p-5 border flex flex-col justify-between ${
                   selectedFilter === "ACTIVE_IN_FIELD"
                     ? "bg-orange-500/10 border-orange-500 ring-2 ring-orange-500/30 shadow-sm"
                     : "bg-surface-container-lowest border-outline-variant/20 hover:border-orange-400 hover:shadow-xs"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-orange-700">
                     Active in Field
                   </span>
-                  <div className="h-9 w-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center">
+                  <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center">
                     <span className="material-icon text-lg">engineering</span>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-3xl font-bold text-orange-600 tabular-nums">
+                <div className="mt-3 sm:mt-4">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="font-display text-2xl sm:text-3xl font-bold text-orange-600 tabular-nums">
                       {activeCount}
                     </span>
-                    <span className="text-[11px] font-semibold text-orange-700 flex items-center gap-0.5">
-                      {selectedFilter === "ACTIVE_IN_FIELD" ? "Viewing list ↓" : "Click to view →"}
+                    <span className="hidden sm:flex text-xs font-semibold text-orange-700 items-center gap-0.5">
+                      {selectedFilter === "ACTIVE_IN_FIELD" ? "Viewing ↓" : "View →"}
                     </span>
                   </div>
                   <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
@@ -300,27 +300,27 @@ export default function AdminOverviewPage() {
                     selectedFilter === "RESOLVED_JOBS" ? "ALL" : "RESOLVED_JOBS",
                   )
                 }
-                className={`cursor-pointer transition-all rounded-3xl p-5 border flex flex-col justify-between ${
+                className={`cursor-pointer transition-all rounded-2xl sm:rounded-3xl p-4 sm:p-5 border flex flex-col justify-between ${
                   selectedFilter === "RESOLVED_JOBS"
                     ? "bg-emerald-500/10 border-emerald-500 ring-2 ring-emerald-500/30 shadow-sm"
                     : "bg-surface-container-lowest border-outline-variant/20 hover:border-emerald-400 hover:shadow-xs"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-emerald-700">
                     Resolved Jobs
                   </span>
-                  <div className="h-9 w-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                  <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
                     <span className="material-icon text-lg">task_alt</span>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-3xl font-bold text-emerald-600 tabular-nums">
+                <div className="mt-3 sm:mt-4">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-600 tabular-nums">
                       {completedCount}
                     </span>
-                    <span className="text-[11px] font-semibold text-emerald-700 flex items-center gap-0.5">
-                      {selectedFilter === "RESOLVED_JOBS" ? "Viewing list ↓" : "Click to view →"}
+                    <span className="hidden sm:flex text-xs font-semibold text-emerald-700 items-center gap-0.5">
+                      {selectedFilter === "RESOLVED_JOBS" ? "Viewing ↓" : "View →"}
                     </span>
                   </div>
                   <p className="mt-0.5 font-sans text-xs text-on-surface-variant">
@@ -332,8 +332,8 @@ export default function AdminOverviewPage() {
           </div>
 
           {/* Booking Pipeline Distribution — CLICKABLE STATUS BADGES */}
-          <Card className="p-6 border-outline-variant/20">
-            <div className="mb-4 flex items-center justify-between">
+          <Card className="p-4 sm:p-6 border-outline-variant/20">
+            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-display text-headline-sm text-primary">
                   Booking Status Pipeline
@@ -344,7 +344,7 @@ export default function AdminOverviewPage() {
               </div>
               <Link
                 href="/admin/assign"
-                className="font-sans text-xs font-semibold text-primary hover:underline flex items-center gap-1"
+                className="font-sans text-xs font-semibold text-primary hover:underline flex items-center gap-1 shrink-0"
               >
                 <span>View full dispatcher</span>
                 <span className="material-icon text-sm">arrow_forward</span>
@@ -384,7 +384,7 @@ export default function AdminOverviewPage() {
           </Card>
 
           {/* DYNAMIC INTERACTIVE CUSTOMER QUERIES & ISSUES LIST */}
-          <Card className="p-6 border-outline-variant/20 space-y-4 shadow-xs">
+          <Card className="p-4 sm:p-6 border-outline-variant/20 space-y-4 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant/20">
               <div className="flex items-center gap-2.5">
                 <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -400,7 +400,7 @@ export default function AdminOverviewPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {selectedFilter !== "ALL" && (
                   <button
                     type="button"

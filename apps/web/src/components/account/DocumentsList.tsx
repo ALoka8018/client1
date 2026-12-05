@@ -148,7 +148,32 @@ export function DocumentsList() {
               No paid invoices yet — invoices appear here once payment is confirmed.
             </p>
           ) : (
-            <table className="w-full min-w-[640px] border-collapse text-left">
+            <>
+              <div className="divide-y divide-outline-variant/30 md:hidden">
+                {invoices.map((invoice) => (
+                  <div key={invoice.id} className="flex items-center justify-between gap-3 p-4">
+                    <div className="min-w-0">
+                      <p className="font-sans text-sm font-bold text-on-surface">{invoice.number}</p>
+                      <p className="text-xs text-on-surface-variant">
+                        {invoice.bookingCode} • {invoice.paidAt ? formatDate(invoice.paidAt) : "—"}
+                      </p>
+                      <p className="mt-1 font-sans text-sm font-bold text-primary">
+                        {currencyFormatter.format(Number(invoice.amount))}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={downloadingId === invoice.id}
+                      onClick={() => downloadInvoice(invoice)}
+                      className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition-opacity hover:opacity-80 disabled:opacity-50"
+                    >
+                      <span className="material-icon text-sm">download</span>
+                      {downloadingId === invoice.id ? "Preparing…" : "PDF"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <table className="hidden w-full min-w-[640px] border-collapse text-left md:table">
               <thead className="bg-surface-container-low">
                 <tr>
                   <th className="px-6 py-4 font-sans text-label-md text-primary">Invoice</th>
@@ -190,6 +215,7 @@ export function DocumentsList() {
                 ))}
               </tbody>
             </table>
+            </>
           )}
         </div>
       </section>

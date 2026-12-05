@@ -100,57 +100,95 @@ export function MaintenanceHistory() {
           </Link>
         </div>
       ) : (
-        <div className="glass overflow-x-auto no-scrollbar rounded-3xl">
-          <table className="w-full min-w-[640px] text-left">
-            <thead className="bg-surface-container font-sans text-label-md text-on-surface-variant">
-              <tr>
-                <th className="px-6 py-4">Service</th>
-                <th className="px-6 py-4">Date</th>
-                <th className="px-6 py-4">Amount</th>
-                <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-surface-container font-sans text-body-md">
-              {completedJobs.map((row) => (
-                <tr key={row.id} className="transition-colors hover:bg-surface-container-low">
-                  <td className="flex items-center gap-3 px-6 py-4">
-                    <span className="material-icon text-primary">
-                      verified
-                    </span>
-                    <div>
-                      <p className="font-semibold text-primary">{row.service?.title ?? "Service Visit"}</p>
-                      <p className="text-label-md text-on-surface-variant">{row.code}</p>
+        <>
+          <div className="space-y-3 md:hidden">
+            {completedJobs.map((row) => (
+              <div key={row.id} className="glass rounded-2xl p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="material-icon shrink-0 text-primary">verified</span>
+                    <div className="min-w-0">
+                      <p className="truncate font-sans text-body-md font-semibold text-primary">
+                        {row.service?.title ?? "Service Visit"}
+                      </p>
+                      <p className="font-sans text-label-sm text-on-surface-variant">{row.code}</p>
                     </div>
-                  </td>
-                  <td className="px-6 py-4 text-on-surface-variant">
+                  </div>
+                  <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 font-sans text-label-sm font-semibold text-primary">
+                    COMPLETED
+                  </span>
+                </div>
+                <div className="flex items-center justify-between border-t border-outline-variant/20 pt-2.5 text-body-sm">
+                  <span className="text-on-surface-variant">
                     {new Date(row.scheduledAt).toLocaleDateString("en-IN", {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
                     })}
-                  </td>
-                  <td className="px-6 py-4 font-semibold text-primary">
-                    {row.invoice?.amount ? currencyFormatter.format(Number(row.invoice.amount)) : "—"}
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className="rounded-full bg-primary/10 px-3 py-1 text-label-md font-semibold text-primary">
-                      COMPLETED
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <Link
-                      href="/bookings"
-                      className="text-label-md text-primary hover:underline"
-                    >
-                      View Details
-                    </Link>
-                  </td>
+                    {row.invoice?.amount
+                      ? ` • ${currencyFormatter.format(Number(row.invoice.amount))}`
+                      : ""}
+                  </span>
+                  <Link href="/bookings" className="font-sans text-label-md font-semibold text-primary hover:underline">
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="glass hidden overflow-x-auto no-scrollbar rounded-3xl md:block">
+            <table className="w-full min-w-[640px] text-left">
+              <thead className="bg-surface-container font-sans text-label-md text-on-surface-variant">
+                <tr>
+                  <th className="px-6 py-4">Service</th>
+                  <th className="px-6 py-4">Date</th>
+                  <th className="px-6 py-4">Amount</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4 text-right">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-surface-container font-sans text-body-md">
+                {completedJobs.map((row) => (
+                  <tr key={row.id} className="transition-colors hover:bg-surface-container-low">
+                    <td className="flex items-center gap-3 px-6 py-4">
+                      <span className="material-icon text-primary">
+                        verified
+                      </span>
+                      <div>
+                        <p className="font-semibold text-primary">{row.service?.title ?? "Service Visit"}</p>
+                        <p className="text-label-md text-on-surface-variant">{row.code}</p>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-on-surface-variant">
+                      {new Date(row.scheduledAt).toLocaleDateString("en-IN", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </td>
+                    <td className="px-6 py-4 font-semibold text-primary">
+                      {row.invoice?.amount ? currencyFormatter.format(Number(row.invoice.amount)) : "—"}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-label-md font-semibold text-primary">
+                        COMPLETED
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <Link
+                        href="/bookings"
+                        className="text-label-md text-primary hover:underline"
+                      >
+                        View Details
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

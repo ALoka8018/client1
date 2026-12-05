@@ -114,14 +114,14 @@ export function ServiceGrid() {
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-center gap-4">
+      <div className="mb-8 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 sm:flex-wrap sm:gap-4 sm:overflow-visible sm:pb-0">
         {FILTERS.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              "rounded-full border px-6 py-3 font-sans text-label-md transition-all",
+              "min-h-[44px] shrink-0 rounded-full border px-4 py-2.5 font-sans text-label-md transition-all sm:px-6 sm:py-3",
               filter === item.key
                 ? "border-transparent bg-primary text-on-primary"
                 : "border-outline/30 text-on-surface-variant hover:bg-surface-container",
@@ -137,22 +137,22 @@ export function ServiceGrid() {
           <Card
             key={service.title}
             elevation={2}
-            className="flex h-full flex-col p-8"
+            className="flex h-full flex-col p-6 sm:p-8"
           >
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-container">
+            <div className="mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-container sm:mb-6">
               <span className="material-icon text-3xl text-on-primary-container">
                 {service.icon}
               </span>
             </div>
-            <h3 className="mb-3 font-display text-headline-md text-primary-container">
+            <h3 className="mb-2.5 font-display text-headline-md text-primary-container sm:mb-3">
               {service.title}
             </h3>
-            <p className="mb-8 flex-grow font-sans text-body-md text-on-surface-variant">
+            <p className="mb-6 flex-grow font-sans text-body-md text-on-surface-variant sm:mb-8">
               {service.description}
             </p>
             <button
               type="button"
-              className="flex items-center font-sans text-label-md font-bold text-secondary transition-all hover:gap-2"
+              className="flex min-h-[44px] items-center py-2 font-sans text-label-md font-bold text-secondary transition-all hover:gap-2"
             >
               LEARN MORE
               <span className="material-icon ml-1">

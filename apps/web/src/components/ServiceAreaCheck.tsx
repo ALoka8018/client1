@@ -60,12 +60,12 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("glass rounded-3xl border border-white/50 p-6 md:p-8", className)}>
+    <div className={cn("glass rounded-3xl border border-white/50 p-5 sm:p-6 md:p-8", className)}>
       <div className="mb-4 flex items-center gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-container/10">
           <span className="material-icon text-primary">location_on</span>
         </div>
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-headline-sm text-primary-container">
             Check service coverage in your area
           </h3>
@@ -75,14 +75,14 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
         </div>
       </div>
 
-      <form className="flex gap-3" onSubmit={handleCheck}>
+      <form className="flex flex-col gap-3 sm:flex-row" onSubmit={handleCheck}>
         <input
           required
           inputMode="numeric"
           placeholder="e.g. 751001"
           value={pincode}
           onChange={(e) => setPincode(e.target.value)}
-          className="h-14 w-full min-w-0 rounded-2xl border-none bg-surface-container-low px-5 font-sans text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full min-w-0 rounded-2xl border-none bg-surface-container-low px-4 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 sm:h-14 sm:px-5"
         />
         <button
           type="submit"
@@ -90,7 +90,7 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
           className={buttonClasses({
             variant: "accent",
             size: "lg",
-            className: "shrink-0 rounded-2xl px-5",
+            className: "h-12 w-full shrink-0 rounded-2xl px-5 sm:h-14 sm:w-auto",
           })}
         >
           {checking ? "Checking…" : "Check"}
@@ -98,14 +98,14 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       </form>
 
       {result?.available && (
-        <div className="mt-5 flex items-center justify-between gap-4 rounded-2xl bg-primary/5 p-4">
+        <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary/5 p-4 sm:flex-row sm:items-center">
           <div>
             <Badge variant="primary">We&apos;re active here</Badge>
             <p className="mt-2 font-sans text-body-sm text-on-surface-variant">
               Serving {result.area ?? result.city}.
             </p>
           </div>
-          <Link href="/book" className={buttonClasses({ variant: "accent", size: "sm" })}>
+          <Link href="/book" className={buttonClasses({ variant: "accent", size: "sm", className: "w-full sm:w-auto min-h-[44px]" })}>
             Book Now
           </Link>
         </div>

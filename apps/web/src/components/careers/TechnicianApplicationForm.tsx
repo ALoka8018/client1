@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 const fieldClasses =
-  "w-full rounded-2xl border-none bg-surface-container-low px-6 py-4 font-sans text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20";
+  "w-full rounded-2xl border-none bg-surface-container-low px-4 py-3.5 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 sm:px-6 sm:py-4";
 
 export function TechnicianApplicationForm() {
   const [name, setName] = useState("");
@@ -176,7 +176,7 @@ export function TechnicianApplicationForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-2xl bg-secondary py-5 font-display text-headline-md text-on-secondary shadow-lg shadow-secondary/20 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+        className="w-full rounded-2xl bg-secondary py-4 font-display text-headline-sm text-on-secondary shadow-lg shadow-secondary/20 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 sm:py-5 sm:text-headline-md"
       >
         {submitting ? "Submitting…" : "Submit Application"}
       </button>

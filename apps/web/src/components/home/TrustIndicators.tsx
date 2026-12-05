@@ -6,24 +6,24 @@ const INDICATORS = [
 
 export function TrustIndicators() {
   return (
-    <section className="border-y border-outline-variant/30 bg-surface-container-low py-12">
-      <div className="container-max flex flex-wrap justify-center gap-8 md:justify-around">
+    <section className="border-y border-outline-variant/30 bg-surface-container-low py-10 md:py-12">
+      <div className="container-max grid grid-cols-1 gap-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-8 md:justify-around">
         {INDICATORS.map((item) => (
           <div
             key={item.stat}
-            className="flex items-center gap-4 rounded-full bg-surface-container-lowest px-8 py-4"
+            className="flex items-center gap-4 rounded-2xl bg-surface-container-lowest px-5 py-4 sm:rounded-full sm:px-8"
           >
             <span
-              className="material-icon scale-125 text-primary"
+              className="material-icon shrink-0 scale-110 text-primary sm:scale-125"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               {item.icon}
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="font-display text-headline-md text-primary">
                 {item.stat}
               </div>
-              <div className="font-sans text-label-md uppercase text-on-surface-variant">
+              <div className="font-sans text-label-sm uppercase text-on-surface-variant sm:text-label-md">
                 {item.label}
               </div>
             </div>

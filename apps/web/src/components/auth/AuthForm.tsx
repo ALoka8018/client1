@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const fieldClasses =
-  "w-full rounded-xl border-none bg-surface-container-low py-2.5 pl-11 pr-4 font-sans text-body-sm text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none";
+  "w-full rounded-xl border-none bg-surface-container-low py-3 sm:py-2.5 pl-11 pr-4 font-sans text-base sm:text-body-sm text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none";
 
 function safeRedirect(path: string | null): string | null {
   if (!path || !path.startsWith("/") || path.startsWith("//")) return null;
@@ -361,7 +361,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               {mode === "login" && (
                 <Link
                   href="/forgot-password"
-                  className="font-sans text-label-sm font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-[44px] items-center font-sans text-label-sm font-semibold text-primary hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -381,7 +381,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-outline transition-colors hover:text-primary"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-outline transition-colors hover:text-primary"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 <span className="material-icon text-[20px]">
@@ -464,7 +464,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </p>
 
           {mode === "login" && (
-            <p className="pt-2 border-t border-outline-variant/20 text-outline text-[11px]">
+            <p className="pt-2 border-t border-outline-variant/20 text-outline text-xs">
               Authorized operations staff?{" "}
               <Link
                 href="/admin/login"

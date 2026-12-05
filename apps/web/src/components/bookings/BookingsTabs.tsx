@@ -286,14 +286,14 @@ export function BookingsTabs() {
 
   return (
     <div>
-      <div className="mb-8 flex overflow-x-auto no-scrollbar border-b border-outline-variant whitespace-nowrap">
+      <div className="mb-6 flex overflow-x-auto no-scrollbar border-b border-outline-variant whitespace-nowrap sm:mb-8">
         {TABS.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setTab(item.key)}
             className={cn(
-              "px-6 py-3 font-sans text-label-md transition-all",
+              "min-h-[44px] px-4 py-3 font-sans text-label-md transition-all sm:px-6",
               tab === item.key
                 ? "border-b-2 border-primary text-primary"
                 : "text-on-surface-variant hover:text-primary",
@@ -327,14 +327,14 @@ export function BookingsTabs() {
                 return (
                   <div
                     key={booking.id}
-                    className="relative overflow-hidden rounded-3xl border border-white/50 bg-surface-container-lowest p-6 shadow-level-1"
+                    className="relative overflow-hidden rounded-3xl border border-white/50 bg-surface-container-lowest p-5 shadow-level-1 sm:p-6"
                   >
                     <div className={cn("absolute top-0 left-0 h-full w-1", meta.barClass)} />
-                    <div className="mb-6 flex items-start justify-between">
-                      <div>
+                    <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
                         <span
                           className={cn(
-                            "mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
+                            "mb-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold sm:mb-3",
                             meta.badgeClass,
                           )}
                         >
@@ -343,11 +343,11 @@ export function BookingsTabs() {
                         <h3 className="font-display text-headline-md text-primary-container">
                           {booking.service?.title ?? "Service Request"}
                         </h3>
-                        <p className="mt-1 text-sm text-on-surface-variant">
+                        <p className="mt-1 text-body-sm text-on-surface-variant">
                           {booking.code} • {booking.property.city}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="sm:text-right shrink-0">
                         <p className="font-sans text-label-md text-primary">
                           {formatDateTime(booking.scheduledAt)}
                         </p>
@@ -411,12 +411,12 @@ export function BookingsTabs() {
                         </div>
                       </div>
                     ) : (
-                      <div className="flex items-center justify-between border-t border-outline-variant/30 pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/30 pt-3">
                         <div className="flex gap-4">
                           {canCancel && (
                             <button
                               type="button"
-                              className="text-sm font-bold text-error transition-opacity hover:opacity-80"
+                              className="min-h-[40px] py-1.5 text-sm font-bold text-error transition-opacity hover:opacity-80"
                               onClick={() => openCancel(booking)}
                             >
                               Cancel
@@ -425,7 +425,7 @@ export function BookingsTabs() {
                           {canReschedule && (
                             <button
                               type="button"
-                              className="text-sm font-bold text-primary transition-opacity hover:opacity-80"
+                              className="min-h-[40px] py-1.5 text-sm font-bold text-primary transition-opacity hover:opacity-80"
                               onClick={() => openReschedule(booking)}
                             >
                               Reschedule
@@ -439,7 +439,7 @@ export function BookingsTabs() {
                               expandedBookingId === booking.id ? null : booking.id,
                             )
                           }
-                          className="flex items-center gap-1 text-sm font-bold text-primary transition-all hover:gap-2"
+                          className="flex min-h-[40px] items-center gap-1 py-1.5 text-sm font-bold text-primary transition-all hover:gap-2"
                         >
                           {expandedBookingId === booking.id ? "Hide Details" : "View Details"}
                           <span
@@ -576,7 +576,63 @@ export function BookingsTabs() {
               No invoices yet
             </p>
           ) : (
-            <table className="w-full min-w-[640px] border-collapse text-left">
+            <>
+              <div className="divide-y divide-outline-variant/30 md:hidden">
+                {invoices.map((invoice) => (
+                  <div key={invoice.id} className="space-y-3 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-sans text-sm font-bold text-on-surface">
+                          {invoice.number}
+                        </p>
+                        <p className="text-xs text-on-surface-variant">
+                          {formatDate(invoice.booking.scheduledAt)}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "rounded-full px-3 py-1 text-label-sm font-extrabold tracking-wider uppercase",
+                          invoice.status === "PAID"
+                            ? "bg-green-100 text-green-700"
+                            : invoice.status === "OVERDUE"
+                              ? "bg-red-100 text-red-700"
+                              : invoice.status === "VOID"
+                                ? "bg-gray-100 text-gray-500"
+                                : "bg-orange-100 text-orange-700",
+                        )}
+                      >
+                        {invoice.status === "PAID"
+                          ? "Paid"
+                          : invoice.status === "OVERDUE"
+                            ? "Overdue"
+                            : invoice.status === "VOID"
+                              ? "Void"
+                              : "Pending"}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-display text-headline-sm text-primary">
+                        {currencyFormatter.format(Number(invoice.amount))}
+                      </span>
+                      {invoice.status === "PENDING" || invoice.status === "OVERDUE" ? (
+                        <PayNowButton
+                          invoiceId={invoice.id}
+                          amount={invoice.amount}
+                          size="sm"
+                          onPaid={() => markInvoicePaid(invoice.id)}
+                        />
+                      ) : invoice.status === "PAID" ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-green-700">
+                          <span className="material-icon text-sm">check_circle</span>
+                          Paid
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <table className="hidden w-full min-w-[640px] border-collapse text-left md:table">
               <thead className="bg-surface-container-low">
                 <tr>
                   <th className="px-6 py-4 font-sans text-label-md text-primary">
@@ -655,6 +711,7 @@ export function BookingsTabs() {
                 ))}
               </tbody>
             </table>
+            </>
           )}
         </div>
       )}

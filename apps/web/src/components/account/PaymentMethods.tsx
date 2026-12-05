@@ -2,14 +2,14 @@ import Link from "next/link";
 
 export function PaymentMethods() {
   return (
-    <div className="glass rounded-3xl p-8">
+    <div className="glass rounded-3xl p-5 sm:p-8">
       <h3 className="mb-6 font-display text-headline-md text-primary-container">
         Payment & Billing
       </h3>
       <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-6">
+        <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-5 sm:p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <span className="material-icon text-2xl">shield_locked</span>
             </div>
             <div>

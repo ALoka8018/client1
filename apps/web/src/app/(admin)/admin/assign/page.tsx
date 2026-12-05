@@ -228,7 +228,7 @@ function AdminBookingsAndAssignContent() {
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-xs">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {[
             { key: "ALL", label: "All Requests" },
             { key: "NEEDS_ASSIGNMENT", label: "Needs Assignment (Requested)" },
@@ -245,7 +245,7 @@ function AdminBookingsAndAssignContent() {
                 setError(null);
                 setSuccess(null);
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`shrink-0 px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold transition-all ${
                 statusFilter === tab.key
                   ? "bg-primary text-white shadow-xs"
                   : "text-on-surface-variant hover:bg-surface-container-low"
@@ -256,7 +256,7 @@ function AdminBookingsAndAssignContent() {
           ))}
         </div>
 
-        <div className="relative min-w-[240px]">
+        <div className="relative w-full lg:w-64 shrink-0">
           <span className="material-icon pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-outline">
             search
           </span>
@@ -265,7 +265,7 @@ function AdminBookingsAndAssignContent() {
             placeholder="Search code, customer, issue…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl bg-surface-container-low pl-8 pr-3 py-1.5 font-sans text-xs text-on-surface outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl bg-surface-container-low pl-8 pr-3 py-2 font-sans text-base sm:text-xs text-on-surface outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
@@ -357,9 +357,9 @@ function AdminBookingsAndAssignContent() {
           {/* Right Column: Full Issue Inspection & Dispatch Panel (7 cols) */}
           <div className="lg:col-span-7">
             {selectedBooking ? (
-              <Card className="p-6 md:p-8 border-outline-variant/30 space-y-6 bg-surface-container-lowest shadow-xs sticky top-24">
+              <Card className="p-5 md:p-8 border-outline-variant/30 space-y-6 bg-surface-container-lowest shadow-xs lg:sticky lg:top-24">
                 {/* Top Bar of Card */}
-                <div className="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant/20">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-outline-variant/20">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="font-mono text-sm font-bold text-primary">
@@ -483,7 +483,7 @@ function AdminBookingsAndAssignContent() {
                     </div>
 
                     {technicians.length === 0 && (
-                      <div className="flex items-center justify-between rounded-xl bg-amber-500/10 p-3 text-xs text-amber-800">
+                      <div className="flex flex-col gap-2 rounded-xl bg-amber-500/10 p-3 text-xs text-amber-800 sm:flex-row sm:items-center sm:justify-between">
                         <span className="flex items-center gap-1.5">
                           <span className="material-icon text-base text-amber-600">warning</span>
                           No active technicians in fleet yet.

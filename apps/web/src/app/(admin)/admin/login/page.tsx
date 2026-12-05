@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Login Card */}
-        <Card className="p-8 border-outline-variant/30 shadow-sm bg-surface-container-lowest">
+        <Card className="p-5 sm:p-8 border-outline-variant/30 shadow-sm bg-surface-container-lowest">
           <form onSubmit={handleAdminLogin} className="space-y-5">
             <div className="space-y-1.5">
               <label className="font-sans text-xs font-bold uppercase tracking-wider text-outline px-1">
@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
                   placeholder="admin@seepagedoctor.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-low py-2.5 pl-10 pr-4 font-sans text-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-low py-3 sm:py-2.5 pl-10 pr-4 font-sans text-base sm:text-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
               </div>
             </div>
@@ -130,12 +130,12 @@ export default function AdminLoginPage() {
                   placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-low py-2.5 pl-10 pr-11 font-sans text-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-low py-3 sm:py-2.5 pl-10 pr-12 font-sans text-base sm:text-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface"
+                  className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-outline hover:text-on-surface"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   <span className="material-icon text-lg">
@@ -175,7 +175,7 @@ export default function AdminLoginPage() {
               Go to Customer Login
             </Link>
           </p>
-          <p className="font-sans text-[11px] text-outline">
+          <p className="font-sans text-xs text-outline">
             Accounts and privileges are granted by system administrators. Public signups are not permitted for this console.
           </p>
         </div>

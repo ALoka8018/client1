@@ -8,23 +8,25 @@ export default function TechnicianGroupLayout({
 }>) {
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      <header className="h-16 border-b border-outline-variant/30 bg-surface-container-lowest px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center text-white shadow-xs">
+      <header className="h-16 border-b border-outline-variant/30 bg-surface-container-lowest px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="h-9 w-9 shrink-0 rounded-xl bg-primary flex items-center justify-center text-white shadow-xs">
             <span className="material-icon text-lg">engineering</span>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-headline-sm text-primary">Seepage Doctor</span>
-            <span className="font-sans text-[11px] font-bold text-secondary uppercase tracking-wider">
+          <div className="flex min-w-0 flex-col leading-tight sm:flex-row sm:items-baseline sm:gap-2">
+            <span className="truncate font-display text-brand-sm text-primary sm:text-headline-sm">
+              Seepage Doctor
+            </span>
+            <span className="font-sans text-label-xs font-bold text-secondary uppercase tracking-wider">
               Technician Portal
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <NotificationBell />
           <Link
             href="/"
-            className="font-sans text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
+            className="inline-flex min-h-[40px] items-center px-2 font-sans text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
           >
             Public Site
           </Link>

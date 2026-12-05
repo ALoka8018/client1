@@ -39,7 +39,7 @@ const PROPERTY_TYPE_LABELS: Record<(typeof PROPERTY_TYPES)[number], string> = {
 const CITIES = [...SERVICE_AREA_CITIES, "Other"];
 
 const fieldClasses =
-  "w-full rounded-2xl border-none bg-surface-container-low px-6 py-4 font-sans text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none";
+  "w-full rounded-2xl border-none bg-surface-container-low px-4 py-3.5 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none sm:px-6 sm:py-4";
 
 export function BookingForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -137,16 +137,16 @@ export function BookingForm() {
   };
 
   return (
-    <div className="rounded-[32px] border border-white/40 bg-surface-container-lowest p-8 shadow-xl shadow-primary/5 md:p-12">
-      <div className="mb-10 flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+    <div className="rounded-3xl border border-white/40 bg-surface-container-lowest p-5 shadow-xl shadow-primary/5 sm:p-8 md:rounded-[32px] md:p-12">
+      <div className="mb-8 flex items-center gap-4 sm:mb-10">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
           <span className="material-icon">event_available</span>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="font-display text-headline-md text-primary">
             Schedule a Service
           </h2>
-          <p className="font-sans text-body-md text-on-surface-variant">
+          <p className="font-sans text-body-sm text-on-surface-variant sm:text-body-md">
             Fill in the details for a precision quote.
           </p>
         </div>
@@ -338,7 +338,7 @@ export function BookingForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-secondary py-5 font-display text-headline-md text-on-secondary shadow-lg shadow-secondary/20 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+            className="w-full rounded-2xl bg-secondary py-4 font-display text-headline-sm text-on-secondary shadow-lg shadow-secondary/20 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 sm:py-5 sm:text-headline-md"
           >
             {loading ? "Submitting…" : "Confirm Appointment"}
           </button>

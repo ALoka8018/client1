@@ -135,17 +135,17 @@ export function PersonalDetails() {
   }
 
   return (
-    <div className="glass rounded-3xl p-8">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
+    <div className="glass rounded-3xl p-5 sm:p-8">
+      <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="min-w-0">
           <h3 className="font-display text-headline-md text-primary-container">
             Personal Details
           </h3>
-          <p className="font-sans text-body-md text-on-surface-variant">
+          <p className="font-sans text-body-sm text-on-surface-variant sm:text-body-md">
             Manage your personal profile, contact information, and account settings.
           </p>
         </div>
-        <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-sans text-label-sm font-semibold text-primary">
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-sans text-label-sm font-semibold text-primary">
           <span className="material-icon text-sm">badge</span>
           {profile?.role === "SUPER_ADMIN"
             ? "Super Admin"
@@ -214,7 +214,7 @@ export function PersonalDetails() {
                 type="email"
                 disabled
                 value={profile?.email || ""}
-                className="w-full rounded-2xl border border-outline-variant/30 bg-surface-container px-4 py-3 font-sans text-body-md text-on-surface-variant opacity-80"
+                className="w-full rounded-2xl border border-outline-variant/30 bg-surface-container px-4 py-3 pr-24 font-sans text-body-md text-on-surface-variant opacity-80"
               />
               <span className="absolute top-3.5 right-4 flex items-center gap-1 text-label-sm font-semibold text-primary">
                 <span className="material-icon text-sm">verified</span>

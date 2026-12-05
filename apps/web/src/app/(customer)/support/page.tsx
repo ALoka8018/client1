@@ -31,11 +31,11 @@ export default function SupportPage() {
         </p>
       </div>
 
-      <div className="mb-12 grid grid-cols-1 gap-gutter sm:grid-cols-3">
+      <div className="mb-10 grid grid-cols-1 gap-gutter sm:mb-12 sm:grid-cols-3">
         {TOPICS.map((topic) => (
           <div
             key={topic.title}
-            className="glass rounded-3xl p-8 text-center"
+            className="glass rounded-3xl p-6 text-center sm:p-8"
           >
             <span className="material-icon mb-4 text-4xl text-primary">
               {topic.icon}
@@ -50,7 +50,7 @@ export default function SupportPage() {
         ))}
       </div>
 
-      <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
+      <div className="glass mx-auto max-w-xl rounded-3xl p-6 text-center sm:p-8">
         <h3 className="mb-2 font-display text-headline-md text-primary-container">
           Still stuck?
         </h3>
@@ -62,7 +62,7 @@ export default function SupportPage() {
           or email{" "}
           <a
             href="mailto:solutions@aiasengineering.com"
-            className="font-semibold text-primary"
+            className="break-all font-semibold text-primary"
           >
             solutions@aiasengineering.com
           </a>

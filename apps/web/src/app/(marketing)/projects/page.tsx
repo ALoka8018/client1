@@ -5,7 +5,7 @@ import { FaqAndInsights } from "@/components/projects/FaqAndInsights";
 export default function ProjectsPage() {
   return (
     <>
-      <header className="container-max pt-section-mobile mb-16 text-center md:pt-section-desktop">
+      <header className="container-max pt-section-mobile mb-10 text-center md:mb-16 md:pt-section-desktop">
         <h1 className="mb-4 font-display text-display-sm text-primary md:text-display-lg">
           Engineering Mastery.
         </h1>

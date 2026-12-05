@@ -2,8 +2,8 @@ import { DocumentsList } from "@/components/account/DocumentsList";
 
 export default function DocumentsPage() {
   return (
-    <div className="container-max">
-      <div className="mb-8">
+    <div className="container-max py-8">
+      <div className="mb-6 sm:mb-8">
         <h1 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
           Documents
         </h1>

@@ -39,10 +39,10 @@ export function Testimonials() {
   return (
     <section className="bg-surface-container-low py-section-mobile md:py-section-desktop">
       <div className="container-max">
-        <div className="mb-12 flex flex-col items-end justify-between gap-6 md:flex-row">
+        <div className="mb-10 flex flex-col items-start justify-between gap-4 md:mb-12 md:flex-row md:items-end md:gap-6">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <span className="rounded-full bg-secondary px-3 py-1 font-sans text-label-md text-white">
+              <span className="rounded-full bg-secondary px-3 py-1 font-sans text-label-sm text-white sm:text-label-md">
                 4.9/5 RATING
               </span>
               <div className="flex text-secondary-container">
@@ -57,7 +57,7 @@ export function Testimonials() {
                 ))}
               </div>
             </div>
-            <h2 className="font-display text-headline-md text-primary md:text-headline-lg">
+            <h2 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
               Trusted by 5000+ Clients
             </h2>
           </div>
@@ -71,7 +71,7 @@ export function Testimonials() {
           {TESTIMONIALS.map((testimonial) => (
             <div
               key={testimonial.name}
-              className="flex flex-col justify-between rounded-3xl border border-white/40 bg-surface-container-lowest p-8 shadow-level-1"
+              className="flex flex-col justify-between rounded-3xl border border-white/40 bg-surface-container-lowest p-6 shadow-level-1 sm:p-8"
             >
               <p className="mb-6 font-sans text-body-md italic text-on-surface-variant">
                 &ldquo;{testimonial.quote}&rdquo;

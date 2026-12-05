@@ -11,7 +11,7 @@ const scanSteps = [
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[600px] items-center overflow-hidden py-12 lg:min-h-[795px] lg:py-0">
+    <section className="relative flex min-h-[540px] items-center overflow-hidden py-8 sm:py-12 lg:min-h-[795px] lg:py-0">
       <div className="absolute inset-0 z-0">
         <Image
           src="/hero-diagnostics.jpg"
@@ -27,11 +27,11 @@ export function Hero() {
 
       <div className="container-max relative z-10 grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <span className="mb-6 inline-block rounded-full bg-primary/10 px-4 py-1 font-sans text-label-md uppercase tracking-widest text-primary motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards]">
+          <span className="mb-4 inline-block rounded-full bg-primary/10 px-3.5 py-1.5 font-sans text-label-sm uppercase tracking-widest text-primary sm:mb-6 sm:px-4 sm:text-label-md motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards]">
             Precision Engineering
           </span>
           <h1
-            className="mb-6 text-display-sm leading-[0.95] tracking-tight text-primary md:text-display-lg motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:90ms]"
+            className="mb-4 text-display-sm leading-[1.12] tracking-tight text-primary sm:mb-6 md:text-display-lg md:leading-[1.04] motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:90ms]"
             style={{ fontFamily: "var(--font-archivo)", fontWeight: 800 }}
           >
             Hidden Water Leakage? <br />
@@ -39,16 +39,16 @@ export function Hero() {
               We Find It Without Breaking Your Walls.
             </span>
           </h1>
-          <p className="mb-6 max-w-xl font-sans text-body-lg text-on-surface-variant motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:180ms]">
+          <p className="mb-5 max-w-xl font-sans text-body-md text-on-surface-variant sm:mb-6 sm:text-body-lg motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:180ms]">
             Advanced Leak Detection using Acoustic Sensors, Thermal Imaging,
             and Moisture Mapping. Non-invasive, accurate, and cost-effective
             solutions for your infrastructure.
           </p>
-          <div className="mb-10 grid grid-cols-1 border-t border-outline-variant sm:grid-cols-2 motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:220ms]">
+          <div className="mb-6 grid grid-cols-1 border-t border-outline-variant sm:mb-10 sm:grid-cols-2 motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:220ms]">
             {scanSteps.map((step, i) => (
               <div
                 key={step.n}
-                className={`flex gap-3 border-b border-outline-variant py-3 ${
+                className={`flex items-center gap-3 border-b border-outline-variant py-2.5 sm:py-3 ${
                   i % 2 === 0
                     ? "sm:pr-4"
                     : "sm:border-l sm:border-outline-variant sm:pl-4"
@@ -63,7 +63,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <div className="flex flex-col gap-4 sm:flex-row motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:270ms]">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 motion-safe:animate-[fade-up-blur_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards] motion-safe:[animation-delay:270ms]">
             <Link
               href="/book"
               className={buttonClasses({ variant: "accent", size: "lg" })}

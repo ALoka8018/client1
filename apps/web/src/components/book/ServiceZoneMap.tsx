@@ -32,18 +32,18 @@ export function ServiceZoneMap() {
           <div className="h-3 w-3 rounded-full border-2 border-white bg-primary shadow-lg" />
         </div>
 
-        <div className="glass absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-2xl p-4">
-          <div className="flex items-center gap-3">
+        <div className="glass absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl p-3 sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             <span className="material-icon text-primary">
               distance
             </span>
-            <span className="font-sans text-label-md text-primary">
+            <span className="font-sans text-label-sm text-primary sm:text-label-md">
               Covering 50km radius
             </span>
           </div>
           <button
             type="button"
-            className="text-sm font-bold text-secondary hover:underline"
+            className="min-h-[44px] px-1 text-xs font-bold text-secondary hover:underline sm:text-sm"
           >
             View All Locations
           </button>

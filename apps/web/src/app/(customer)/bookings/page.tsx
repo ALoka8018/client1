@@ -2,8 +2,8 @@ import { BookingsTabs } from "@/components/bookings/BookingsTabs";
 
 export default function BookingsPage() {
   return (
-    <div className="container-max">
-      <div className="mb-8">
+    <div className="container-max py-8">
+      <div className="mb-6 sm:mb-8">
         <h1 className="mb-2 font-display text-headline-lg-mobile text-primary md:text-headline-lg">
           My History
         </h1>

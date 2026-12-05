@@ -46,9 +46,9 @@ export default function SafetyStandardsPage() {
           {STANDARDS.map((standard) => (
             <div
               key={standard.title}
-              className="flex gap-6 rounded-2xl bg-surface-container-lowest p-8 shadow-level-1"
+              className="flex flex-col gap-4 rounded-2xl bg-surface-container-lowest p-6 shadow-level-1 sm:flex-row sm:gap-6 sm:p-8"
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-container">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-container sm:h-14 sm:w-14">
                 <span className="material-icon text-3xl text-on-primary-container">
                   {standard.icon}
                 </span>

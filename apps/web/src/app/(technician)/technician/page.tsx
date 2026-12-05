@@ -236,22 +236,22 @@ export default function TechnicianPage() {
       </div>
 
       {!jobsLoading && jobs.length > 0 && (
-        <div className="mb-6 grid grid-cols-3 gap-3">
-          <Card className="p-4 text-center">
+        <div className="mb-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+          <Card className="p-3 text-center sm:p-4">
             <p className="font-display text-headline-md text-primary tabular-nums">
               {pendingCount}
             </p>
-            <p className="font-sans text-label-md text-on-surface-variant">Pending</p>
+            <p className="font-sans text-label-sm text-on-surface-variant sm:text-label-md">Pending</p>
           </Card>
-          <Card className="p-4 text-center">
+          <Card className="p-3 text-center sm:p-4">
             <p className="font-display text-headline-md text-secondary tabular-nums">
               {activeCount}
             </p>
-            <p className="font-sans text-label-md text-on-surface-variant">Ongoing</p>
+            <p className="font-sans text-label-sm text-on-surface-variant sm:text-label-md">Ongoing</p>
           </Card>
-          <Card className="p-4 text-center">
+          <Card className="p-3 text-center sm:p-4">
             <p className="font-display text-headline-md text-primary tabular-nums">{doneCount}</p>
-            <p className="font-sans text-label-md text-on-surface-variant">Done</p>
+            <p className="font-sans text-label-sm text-on-surface-variant sm:text-label-md">Done</p>
           </Card>
         </div>
       )}
@@ -390,7 +390,7 @@ export default function TechnicianPage() {
                     <span className="material-icon text-base">add_a_photo</span>
                     Upload a photo
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <input
                       type="file"
                       accept="image/*"
@@ -401,7 +401,7 @@ export default function TechnicianPage() {
                         }))
                       }
                       className={cn(
-                        "flex-1 font-sans text-xs",
+                        "w-full min-w-0 flex-1 font-sans text-xs",
                         isActive ? "text-on-primary/70" : "text-on-surface-variant",
                       )}
                     />
@@ -413,7 +413,7 @@ export default function TechnicianPage() {
                           [job.id]: e.target.value as "BEFORE" | "AFTER",
                         }))
                       }
-                      className="rounded-xl border-none bg-surface-container-low px-3 py-2 font-sans text-xs text-on-surface outline-none"
+                      className="w-full rounded-xl border-none bg-surface-container-low px-3 py-2.5 font-sans text-sm text-on-surface outline-none sm:w-auto sm:py-2 sm:text-xs"
                     >
                       <option value="BEFORE">Before</option>
                       <option value="AFTER">After</option>

@@ -83,7 +83,7 @@ export function Header({
           </button>
           <Link
             href={logoHref}
-            className="font-display text-brand-sm text-primary lg:text-headline-md"
+            className="inline-flex min-h-[40px] min-w-0 items-center truncate font-display text-brand-sm text-primary sm:text-[18px] lg:text-headline-md"
           >
             Seepage Doctor
           </Link>
@@ -109,7 +109,7 @@ export function Header({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {showNotifications && <NotificationBell />}
           {currentUser ? (
             <Link
@@ -129,7 +129,12 @@ export function Header({
           )}
           <Link
             href={ctaHref}
-            className={buttonClasses({ variant: ctaVariant, size: "sm", pill: true })}
+            className={buttonClasses({
+              variant: ctaVariant,
+              size: "sm",
+              pill: true,
+              className: "h-10 px-3.5 text-xs sm:px-4 sm:text-sm",
+            })}
           >
             {ctaLabel}
           </Link>
@@ -137,7 +142,7 @@ export function Header({
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-outline-variant bg-surface-container-lowest px-margin-mobile py-4 lg:hidden">
+        <nav className="flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto border-t border-outline-variant bg-surface-container-lowest px-margin-mobile py-4 shadow-level-2 lg:hidden">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -146,7 +151,7 @@ export function Header({
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className={cn(
-                  "rounded px-3 py-2 font-sans text-body-md",
+                  "flex min-h-11 items-center rounded-xl px-3 py-2 font-sans text-body-md",
                   active
                     ? "font-bold text-primary bg-surface-container"
                     : "text-on-surface-variant",
@@ -161,7 +166,7 @@ export function Header({
               <Link
                 href="/account"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 flex items-center gap-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
+                className="mt-2 flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 font-sans text-body-md font-semibold text-primary"
               >
                 <span className="material-icon text-lg">account_circle</span>
                 My Profile ({currentUser.name || "Account"})
@@ -174,7 +179,7 @@ export function Header({
                   await supabase.auth.signOut();
                   window.location.href = "/login";
                 }}
-                className="flex items-center gap-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-error hover:bg-error-container/20 text-left transition-colors"
+                className="flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 font-sans text-body-md font-semibold text-error hover:bg-error-container/20 text-left transition-colors"
               >
                 <span className="material-icon text-lg">logout</span>
                 Sign Out
@@ -184,7 +189,7 @@ export function Header({
             <Link
               href="/login"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded px-3 py-2 font-sans text-body-md font-semibold text-primary"
+              className="mt-2 flex min-h-11 items-center rounded-xl px-3 py-2 font-sans text-body-md font-semibold text-primary"
             >
               Sign In / Account
             </Link>
