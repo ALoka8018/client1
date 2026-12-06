@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getAuthHeader } from "@/lib/supabase/authHeader";
 import { AdminShell, type AdminUser } from "@/components/admin/AdminShell";
-import { createClient } from "@/lib/supabase/client";
 
 export type AdminRole = "ADMIN" | "SUPER_ADMIN";
 
@@ -26,42 +25,42 @@ export function useAdminRole(): AdminRoleContextValue {
 }
 
 export function Restricted() {
-  const handleLogout = async () => {
-    try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-    } finally {
-      window.location.href = "/admin/login";
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-6 text-center">
+    <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
       <div className="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 border border-outline-variant/30 shadow-sm space-y-4">
         <div className="h-16 w-16 mx-auto rounded-2xl bg-error-container/20 flex items-center justify-center text-error">
           <span className="material-icon text-3xl">lock</span>
         </div>
         <h1 className="font-display text-headline-sm text-primary">
-          Admin Console Restricted
+          Super Admin Access Required
         </h1>
         <p className="font-sans text-body-sm text-on-surface-variant">
-          This area is strictly limited to authorized Seepage Doctor operations and management accounts. Customer accounts cannot access the admin console.
+          This section requires Super Admin privileges.
         </p>
-        <div className="pt-2 flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full py-2.5 px-4 rounded-xl bg-primary text-white font-sans text-sm font-semibold hover:opacity-90 transition-opacity"
-          >
-            Sign In with Staff Account
-          </button>
+        <div className="pt-2">
           <Link
-            href="/dashboard"
-            className="w-full py-2.5 px-4 rounded-xl border border-outline-variant/30 text-on-surface-variant font-sans text-sm font-medium hover:bg-surface-container transition-colors"
+            href="/admin"
+            className="inline-block w-full py-2.5 px-4 rounded-xl bg-primary text-white font-sans text-sm font-semibold hover:opacity-90 transition-opacity"
           >
-            Return to Customer Dashboard
+            Back to Overview
           </Link>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function StealthNotFound() {
+  return (
+    <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-6 text-center">
+      <div className="space-y-3 max-w-sm">
+        <p className="font-display text-5xl font-bold text-primary">404</p>
+        <h1 className="font-display text-headline-sm text-on-surface">
+          Page Not Found
+        </h1>
+        <p className="font-sans text-body-sm text-on-surface-variant">
+          The page you are looking for does not exist or has been moved.
+        </p>
       </div>
     </div>
   );
@@ -128,7 +127,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   if (state.status === "restricted") {
-    return <Restricted />;
+    return <StealthNotFound />;
   }
 
   return (

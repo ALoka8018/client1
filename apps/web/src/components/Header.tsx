@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { buttonClasses, type ButtonVariant } from "@repo/ui/Button";
 import { cn } from "@repo/ui/cn";
 import { NotificationBell } from "@/components/NotificationBell";
-import { AdminModeBanner } from "@/components/shared/AdminModeBanner";
 import { createClient } from "@/lib/supabase/client";
 
 const DEFAULT_NAV_LINKS = [
@@ -67,7 +66,6 @@ export function Header({
 
   return (
     <header className="glass fixed top-0 z-50 w-full">
-      <AdminModeBanner />
       <div className="container-max grid h-16 grid-cols-[auto_1fr_auto] items-center gap-2">
         <div className="flex min-w-0 items-center gap-1 lg:gap-4">
           <button

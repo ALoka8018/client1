@@ -89,7 +89,7 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
     } catch (e) {
       console.error("Sign out error", e);
     } finally {
-      window.location.href = "/login";
+      window.location.href = "/admin/login";
     }
   };
 
@@ -186,26 +186,6 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
                   </Link>
                 );
               })}
-            </nav>
-          </div>
-
-          <div>
-            <p className="px-3 mb-2 font-sans text-[11px] font-bold uppercase tracking-wider text-outline">
-              Quick Portals
-            </p>
-            <nav className="space-y-1">
-              <Link
-                href="/"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-sans text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="material-icon text-xl text-outline">public</span>
-                  <span>View Public Website</span>
-                </div>
-                <span className="material-icon text-base text-outline">open_in_new</span>
-              </Link>
             </nav>
           </div>
         </div>

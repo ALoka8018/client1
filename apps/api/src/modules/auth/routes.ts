@@ -7,6 +7,10 @@ import type { AuthEnv } from "../common/auth.js";
 export const authRoutes = new Hono<AuthEnv>();
 
 authRoutes.post("/v1/auth/dev-verify-otp", async (c) => {
+  if (process.env.NODE_ENV === "production") {
+    return c.json({ error: "Not found" }, 404);
+  }
+
   try {
     const body = await c.req.json().catch(() => ({}));
     const { email, password, name, phone, otp } = body as {
@@ -33,6 +37,14 @@ authRoutes.post("/v1/auth/dev-verify-otp", async (c) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+    const existingDbUser = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+      select: { role: true },
+    });
+    if (existingDbUser && existingDbUser.role !== UserRole.CUSTOMER) {
+      return c.json({ error: "Dev OTP cannot modify staff or admin accounts" }, 403);
+    }
+
     const displayName = (name ?? "").trim() || normalizedEmail.split("@")[0] || "User";
     const userPhone = (phone ?? "").trim() || null;
     const userPassword = password || "Test@123456";
@@ -142,6 +154,9 @@ authRoutes.post("/v1/auth/dev-verify-otp", async (c) => {
 });
 
 authRoutes.post("/v1/auth/dev-send-otp", async (c) => {
+  if (process.env.NODE_ENV === "production") {
+    return c.json({ error: "Not found" }, 404);
+  }
   return c.json({
     ok: true,
     message: "Test verification code is 123456",

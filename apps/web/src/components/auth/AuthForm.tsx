@@ -85,7 +85,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       return;
     }
 
-    // Role-aware isolation: route admins to /admin, technicians to /technician, customers to /dashboard
+    const safeNext = next && !next.startsWith("/admin") ? next : null;
+
+    // Customer / technician login isolation: never redirect to or expose /admin from user login
     try {
       if (signInData.session) {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
@@ -94,14 +96,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         });
         if (meRes.ok) {
           const me = await meRes.json();
-          setLoading(false);
           if (me.role === "ADMIN" || me.role === "SUPER_ADMIN") {
-            router.push(next && next.startsWith("/admin") ? next : "/admin");
-            router.refresh();
+            await supabase.auth.signOut();
+            setLoading(false);
+            setError("Please sign in with a customer or technician account.");
             return;
           }
           if (me.role === "TECHNICIAN") {
-            router.push(next && next.startsWith("/technician") ? next : "/technician");
+            setLoading(false);
+            router.push(safeNext && safeNext.startsWith("/technician") ? safeNext : "/technician");
             router.refresh();
             return;
           }
@@ -112,7 +115,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     }
 
     setLoading(false);
-    router.push(next ?? "/dashboard");
+    router.push(safeNext ?? "/dashboard");
     router.refresh();
   };
 
@@ -150,7 +153,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         }
 
         setLoading(false);
-        router.push(next ?? "/dashboard");
+        router.push(next && !next.startsWith("/admin") ? next : "/dashboard");
         router.refresh();
         return;
       } catch (err) {
@@ -183,7 +186,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       );
       return;
     }
-    router.push(next ?? "/dashboard");
+    router.push(next && !next.startsWith("/admin") ? next : "/dashboard");
     router.refresh();
   };
 
@@ -462,18 +465,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               </>
             )}
           </p>
-
-          {mode === "login" && (
-            <p className="pt-2 border-t border-outline-variant/20 text-outline text-xs">
-              Authorized operations staff?{" "}
-              <Link
-                href="/admin/login"
-                className="font-semibold text-primary hover:underline"
-              >
-                Admin Console Login →
-              </Link>
-            </p>
-          )}
         </div>
       </div>
 

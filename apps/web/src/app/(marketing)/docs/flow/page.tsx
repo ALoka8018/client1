@@ -97,9 +97,9 @@ const FEATURES = [
     status: "planned",
   },
   {
-    title: "Admin control panel",
+    title: "Operations dispatch",
     description:
-      "A placeholder page is reserved for staff to manage bookings, technicians, and content.",
+      "Streamlined scheduling and technician dispatch workflow for faster site visits.",
     status: "planned",
   },
 ] as const;
@@ -123,7 +123,7 @@ const SITEMAP = [
   },
   {
     heading: "Customer account — sign-in required",
-    pages: ["Book a Survey", "Dashboard", "My Bookings", "My Account", "Support", "Admin (staff only)"],
+    pages: ["Book a Survey", "Dashboard", "My Bookings", "My Account", "Support"],
   },
 ] as const;
 
@@ -146,7 +146,7 @@ const FOUNDATION = [
   {
     icon: "extension",
     title: "Built to extend",
-    description: "Payments, technician assignment, and admin tools are scoped additions, not rebuilds.",
+    description: "Payments and field scheduling are modular additions, not rebuilds.",
   },
 ] as const;
 
@@ -165,11 +165,6 @@ const ROADMAP = [
     order: "Later",
     title: "Technician workflow",
     description: "Assigning jobs, status updates from the field, and a technician-facing view.",
-  },
-  {
-    order: "Later",
-    title: "Admin control panel",
-    description: "A staff dashboard for managing bookings, technicians, and site content.",
   },
 ] as const;
 

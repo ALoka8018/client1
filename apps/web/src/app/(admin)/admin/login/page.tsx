@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Card } from "@repo/ui/Card";
@@ -54,9 +53,7 @@ export default function AdminLoginPage() {
 
       if (me.role !== "ADMIN" && me.role !== "SUPER_ADMIN") {
         await supabase.auth.signOut();
-        setError(
-          "Access Denied: This account is registered as a Customer and does not have administrative privileges. Please use the customer portal.",
-        );
+        setError("Access Denied: This account does not have administrative permissions.");
         setLoading(false);
         return;
       }
@@ -106,7 +103,7 @@ export default function AdminLoginPage() {
                   type="email"
                   required
                   autoFocus
-                  placeholder="admin@seepagedoctor.com"
+                  placeholder="staff@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-low py-3 sm:py-2.5 pl-10 pr-4 font-sans text-base sm:text-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
@@ -164,17 +161,8 @@ export default function AdminLoginPage() {
           </form>
         </Card>
 
-        {/* Isolation Nav Links */}
-        <div className="text-center space-y-2 pt-2">
-          <p className="font-sans text-xs text-on-surface-variant">
-            Not an administrator?{" "}
-            <Link
-              href="/login"
-              className="font-semibold text-primary hover:underline"
-            >
-              Go to Customer Login
-            </Link>
-          </p>
+        {/* Isolation Note */}
+        <div className="text-center pt-2">
           <p className="font-sans text-xs text-outline">
             Accounts and privileges are granted by system administrators. Public signups are not permitted for this console.
           </p>
