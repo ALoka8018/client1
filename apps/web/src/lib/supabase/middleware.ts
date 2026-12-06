@@ -11,8 +11,14 @@ const PROTECTED_PREFIXES = [
   "/technician",
 ];
 
-function notFoundRewrite(request: NextRequest) {
-  return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
+function notFoundResponse() {
+  return new NextResponse(
+    `<!doctype html><html><head><title>404: This page could not be found</title><meta name="viewport" content="width=device-width,initial-scale=1"/></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f7f9fb;color:#181c1e;"><div style="text-align:center;padding:24px;"><h1 style="font-size:24px;margin:0 0 8px;">404</h1><p style="margin:0;color:#41484d;font-size:14px;">This page could not be found.</p></div></body></html>`,
+    {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    },
+  );
 }
 
 export async function updateSession(request: NextRequest) {
@@ -27,7 +33,7 @@ export async function updateSession(request: NextRequest) {
   // When a dedicated admin subdomain is configured, strictly separate hosts:
   // 1. User domain must return 404 for all /admin* routes (including /admin/login).
   if (adminHost && !isAdminSubdomain && (pathname === "/admin" || pathname.startsWith("/admin/"))) {
-    return notFoundRewrite(request);
+    return notFoundResponse();
   }
 
   // 2. Admin subdomain only exposes /admin* and /auth/* routes.
@@ -39,7 +45,7 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
     if (!pathname.startsWith("/admin") && !pathname.startsWith("/auth")) {
-      return notFoundRewrite(request);
+      return notFoundResponse();
     }
   }
 
@@ -55,7 +61,7 @@ export async function updateSession(request: NextRequest) {
     if (isProtected) {
       const isTryingAdmin = pathname.startsWith("/admin");
       if (isTryingAdmin && !isAdminSubdomain) {
-        return notFoundRewrite(request);
+        return notFoundResponse();
       }
       const redirectUrl = new URL(isTryingAdmin ? "/admin/login" : "/login", request.url);
       redirectUrl.searchParams.set("next", pathname);
@@ -88,7 +94,7 @@ export async function updateSession(request: NextRequest) {
   if (!user && isProtected) {
     const isTryingAdmin = pathname.startsWith("/admin");
     if (isTryingAdmin && !isAdminSubdomain) {
-      return notFoundRewrite(request);
+      return notFoundResponse();
     }
     const redirectUrl = new URL(isTryingAdmin ? "/admin/login" : "/login", request.url);
     if (!isTryingAdmin || pathname !== "/admin") {
