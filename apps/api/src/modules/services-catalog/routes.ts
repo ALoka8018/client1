@@ -1,13 +1,32 @@
 import { Hono } from "hono";
 import { prisma } from "@repo/database";
-import { createServiceSchema, updateServiceSchema, createLeadSchema } from "@repo/validation";
+import {
+  createServiceSchema,
+  updateServiceSchema,
+  createLeadSchema,
+  createServiceAreaSchema,
+  updateServiceAreaSchema,
+} from "@repo/validation";
 import { requireAuth, requireRole, ADMIN_ROLES, type AuthEnv } from "../common/auth.js";
 import { rateLimit } from "../common/rateLimit.js";
 import { serviceReviewAggregates } from "../reviews/reviews.js";
 import { listServicesForAdmin, createService, updateService, deleteService } from "./services.js";
-import { checkServiceAreaByPincode, createLead } from "./serviceAreas.js";
+import {
+  checkServiceAreaByPincode,
+  createLead,
+  createServiceArea,
+  deleteServiceArea,
+  listPublicServiceAreas,
+  listServiceAreasForAdmin,
+  updateServiceArea,
+} from "./serviceAreas.js";
 
 export const servicesCatalogRoutes = new Hono<AuthEnv>();
+
+servicesCatalogRoutes.get("/v1/service-areas", async (c) => {
+  const data = await listPublicServiceAreas();
+  return c.json(data);
+});
 
 servicesCatalogRoutes.get("/v1/service-areas/check", async (c) => {
   const pincode = c.req.query("pincode");
@@ -99,6 +118,69 @@ servicesCatalogRoutes.delete(
       return c.json({ success: true });
     } catch (err) {
       return c.json({ error: err instanceof Error ? err.message : "Unable to delete service" }, 404);
+    }
+  },
+);
+
+servicesCatalogRoutes.get("/v1/admin/service-areas", requireAuth, requireRole(...ADMIN_ROLES), async (c) => {
+  const areas = await listServiceAreasForAdmin();
+  return c.json(areas);
+});
+
+servicesCatalogRoutes.post("/v1/admin/service-areas", requireAuth, requireRole(...ADMIN_ROLES), async (c) => {
+  const parsed = createServiceAreaSchema.safeParse(await c.req.json());
+
+  if (!parsed.success) {
+    return c.json({ error: "Invalid service area payload", issues: parsed.error.issues }, 400);
+  }
+
+  try {
+    const area = await createServiceArea(parsed.data);
+    return c.json(area, 201);
+  } catch (err) {
+    return c.json(
+      { error: err instanceof Error ? err.message : "Unable to create service area" },
+      400,
+    );
+  }
+});
+
+servicesCatalogRoutes.patch(
+  "/v1/admin/service-areas/:id",
+  requireAuth,
+  requireRole(...ADMIN_ROLES),
+  async (c) => {
+    const parsed = updateServiceAreaSchema.safeParse(await c.req.json());
+
+    if (!parsed.success) {
+      return c.json({ error: "Invalid service area payload", issues: parsed.error.issues }, 400);
+    }
+
+    try {
+      const area = await updateServiceArea(c.req.param("id")!, parsed.data);
+      return c.json(area);
+    } catch (err) {
+      return c.json(
+        { error: err instanceof Error ? err.message : "Unable to update service area" },
+        404,
+      );
+    }
+  },
+);
+
+servicesCatalogRoutes.delete(
+  "/v1/admin/service-areas/:id",
+  requireAuth,
+  requireRole(...ADMIN_ROLES),
+  async (c) => {
+    try {
+      await deleteServiceArea(c.req.param("id")!);
+      return c.json({ success: true });
+    } catch (err) {
+      return c.json(
+        { error: err instanceof Error ? err.message : "Unable to delete service area" },
+        404,
+      );
     }
   },
 );

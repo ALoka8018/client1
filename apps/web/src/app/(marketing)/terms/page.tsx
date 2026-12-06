@@ -1,15 +1,28 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@repo/seo";
 import { LegalDocument } from "@/components/legal/LegalDocument";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Terms of Service | ${COMPANY.brandName}`,
+  description: `Terms of Service for ${COMPANY.legalName} — inspections, bookings, pricing, Razorpay payments, and 5–15 year waterproofing warranties.`,
+  path: "/terms",
+});
 
 export default function TermsPage() {
+  const officeLocation = COMPANY.address
+    ? `${COMPANY.legalName}, ${COMPANY.address}`
+    : `${COMPANY.legalName}, India`;
+
   return (
     <LegalDocument
       title="Terms of Service"
-      updated="July 18, 2026"
-      intro="These Terms of Service govern your use of the Seepage Doctor website, booking platform, and the waterproofing, plumbing, and structural repair services we provide. By creating an account, making a booking, or using our site, you agree to these terms. If you do not agree, please do not use our services."
+      updated="December 7, 2026"
+      intro={`These Terms of Service govern your use of the ${COMPANY.brandName} website, booking platform, and the waterproofing, plumbing, and structural repair services provided by ${COMPANY.legalName}. By creating an account, making a booking, or using our site, you agree to these terms. If you do not agree, please do not use our services.`}
       sections={[
         {
           heading: "Services Description",
-          body: "We provide professional waterproofing, leakage detection and repair, plumbing, and structural repair engineering services for residential and commercial properties in and around Bhubaneswar, Odisha. Services typically begin with a site inspection, followed by a written quote and, on your approval, the repair work itself. The exact scope, materials, and techniques are determined by our engineers based on the conditions found at your property.",
+          body: "We provide professional waterproofing, leakage detection and repair, plumbing, and structural repair engineering services for residential, commercial, and industrial properties across serviceable locations in India. Services typically begin with a site inspection, followed by a written quote and, on your approval, the repair work itself. The exact scope, materials, and techniques are determined by our engineers based on the conditions found at your property.",
         },
         {
           heading: "Bookings and Scheduling",
@@ -21,7 +34,7 @@ export default function TermsPage() {
         },
         {
           heading: "Payment & Invoicing",
-          body: "Invoices are issued through your account and are payable on completion of work unless we agree otherwise in writing. Card payments are processed by a third-party payment provider; if you save a card, it is stored as a secure token with the processor — we never see or store your full card number, only the card brand, last four digits, and expiry for your reference. Applicable taxes (including GST) are shown on your invoice. Overdue invoices may delay future bookings or warranty service until settled.",
+          body: "Invoices are issued through your account and are payable on completion of work unless we agree otherwise in writing. Online payments are processed by Razorpay; if you save a payment method, it is stored as a secure token with the processor — we never see or store your full card number, only non-sensitive metadata for your reference. Applicable taxes (including GST) are shown on your invoice. Overdue invoices may delay future bookings or warranty service until settled.",
         },
         {
           heading: "Warranties",
@@ -41,7 +54,7 @@ export default function TermsPage() {
         },
         {
           heading: "Dispute Resolution & Governing Law",
-          body: "These terms are governed by the laws of India. If you have a complaint, please contact us first — most issues are resolved quickly through a site revisit or a conversation with our team. If we cannot resolve a dispute informally, it will be subject to the exclusive jurisdiction of the courts at Bhubaneswar, Odisha. Nothing in this section limits any rights you have under the Consumer Protection Act, 2019.",
+          body: "These terms are governed by the laws of India. If you have a complaint, please contact us first — most issues are resolved quickly through a site revisit or a conversation with our team. If we cannot resolve a dispute informally, it will be subject to the exclusive jurisdiction of the courts of competent jurisdiction in India. Nothing in this section limits any rights you have under the Consumer Protection Act, 2019.",
         },
         {
           heading: "Account Termination",
@@ -53,7 +66,7 @@ export default function TermsPage() {
         },
         {
           heading: "Contact Us",
-          body: "For questions about these terms, your booking, or a warranty claim, email us at solutions@aiasengineering.com or call +91 674 230 4500 during business hours. You can also visit or write to us at Seepage Doctor, Infocity Road, Patia, Bhubaneswar, Odisha 751024.",
+          body: `For questions about these terms, your booking, or a warranty claim, email us at ${COMPANY.email} or call/WhatsApp ${COMPANY.phoneDisplay} during business hours. You can also write to ${officeLocation}.`,
         },
       ]}
     />

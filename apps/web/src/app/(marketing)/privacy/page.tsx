@@ -1,11 +1,24 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@repo/seo";
 import { LegalDocument } from "@/components/legal/LegalDocument";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Privacy Policy | ${COMPANY.brandName}`,
+  description: `Privacy Policy for ${COMPANY.legalName} — how we collect, protect, and process personal data, analytics, and payment details.`,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
+  const officeLocation = COMPANY.address
+    ? `${COMPANY.legalName}, ${COMPANY.address}`
+    : `${COMPANY.legalName}, India`;
+
   return (
     <LegalDocument
       title="Privacy Policy"
-      updated="July 18, 2026"
-      intro='Seepage Doctor ("we", "us", "our") provides waterproofing, plumbing, and structural repair services across Bhubaneswar and surrounding areas in Odisha, India. This Privacy Policy explains what personal information we collect when you use our website and booking platform, why we collect it, and the choices you have. By creating an account or booking a service with us, you agree to the practices described here.'
+      updated="December 7, 2026"
+      intro={`${COMPANY.legalName} ("${COMPANY.brandName}", "we", "us", "our") provides waterproofing, plumbing, leak detection, and structural repair services across India. This Privacy Policy explains what personal information we collect when you use our website and booking platform, why we collect it, and the choices you have. By creating an account or booking a service with us, you agree to the practices described here.`}
       sections={[
         {
           heading: "Information We Collect",
@@ -13,7 +26,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "How We Use Your Information",
-          body: "We use your information to schedule and carry out inspections and repair work, dispatch technicians to the correct address, and keep you updated on the status of your booking. Your contact details are used to send transactional emails such as booking confirmations and status updates, and to reach you by phone if a visit needs coordination. Uploaded site photos help our engineers assess the problem before arriving. We also use your service history to honour warranties, manage maintenance schedules, and respond to support requests.",
+          body: "We use your information to schedule and carry out inspections and repair work, dispatch technicians to the correct address, and keep you updated on the status of your booking. Your contact details are used to send transactional emails such as booking confirmations and status updates, and to reach you by phone or WhatsApp if a visit needs coordination. Uploaded site photos help our engineers assess the problem before arriving. We also use your service history to honour warranties, manage maintenance schedules, and respond to support requests.",
         },
         {
           heading: "Legal Basis and Purpose for Processing",
@@ -21,7 +34,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "Third-Party Service Providers and Data Sharing",
-          body: "We use a small number of trusted providers to run our platform. Supabase hosts our database and handles secure account sign-in, which means your account and booking data is stored on Supabase's infrastructure. Card payments are handled by a payment processor: your full card number never touches our servers — the processor gives us a secure token, and we keep only the card brand, last four digits, and expiry so you can recognise your saved card. Transactional emails are delivered through a third-party email service. We share with these providers only what they need to do their job, and we do not sell your personal data to anyone.",
+          body: "We use trusted providers to run our platform. Supabase hosts our database and handles secure account sign-in. Online payments are processed by Razorpay: your full card or UPI details never touch our servers — Razorpay gives us a secure reference token, and we keep only non-sensitive payment metadata so you can recognise your saved method. Transactional emails are delivered through our configured email service. We share with these providers only what they need to do their job, and we do not sell your personal data to anyone.",
         },
         {
           heading: "Data Retention",
@@ -33,11 +46,11 @@ export default function PrivacyPage() {
         },
         {
           heading: "Your Rights and Choices",
-          body: "You can view and update your name, phone number, profile photo, properties, and saved payment methods at any time from your account. You may request a copy of the personal data we hold about you, ask us to correct inaccurate information, or request deletion of your account and data by contacting us at solutions@aiasengineering.com. We will respond within a reasonable time and explain if any data must be retained for legal or warranty reasons. You cannot opt out of essential transactional emails (like booking confirmations) while you have active bookings, as these are part of delivering the service.",
+          body: `You can view and update your name, phone number, profile photo, properties, and saved payment methods at any time from your account. You may request a copy of the personal data we hold about you, ask us to correct inaccurate information, or request deletion of your account and data by contacting us at ${COMPANY.email}. We will respond within a reasonable time and explain if any data must be retained for legal or warranty reasons. You cannot opt out of essential transactional emails (like booking confirmations) while you have active bookings, as these are part of delivering the service.`,
         },
         {
           heading: "Cookies and Tracking",
-          body: "We use session cookies to keep you signed in securely — without them, the booking platform cannot work. We may also use basic site analytics to understand which pages are visited and improve the website. We do not use advertising cookies, and we do not track you across other websites. You can clear or block cookies in your browser settings, but blocking session cookies will prevent you from signing in.",
+          body: "We use essential session cookies to keep you signed in securely — without them, the booking platform cannot work. Where enabled, we also use analytics and advertising measurement tags (such as Google Analytics, Google Tag Manager, or Meta Pixel) to measure site performance and campaign attribution. You can manage or block cookies in your browser settings, though blocking essential session cookies will prevent you from signing in.",
         },
         {
           heading: "Children's Privacy",
@@ -45,7 +58,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "International Data Transfers",
-          body: "We are based in Bhubaneswar, Odisha, India, and most of our operations happen here. However, some of our service providers — including Supabase, which hosts our database and authentication — may store or process data on servers located outside India. Where data is transferred abroad, it remains protected by our providers' security commitments and applicable data protection law.",
+          body: "We operate across India, and most of our operations happen domestically. However, some of our infrastructure providers — including Supabase and cloud hosting — may store or process data on servers located outside India. Where data is transferred abroad, it remains protected by our providers' security commitments and applicable data protection law.",
         },
         {
           heading: "Changes to This Policy",
@@ -53,7 +66,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "Contact Us",
-          body: "If you have any questions about this Privacy Policy or how we handle your data, please reach out. Email us at solutions@aiasengineering.com, call +91 674 230 4500, or write to Seepage Doctor, Infocity Road, Patia, Bhubaneswar, Odisha 751024. We aim to respond to all privacy enquiries promptly.",
+          body: `If you have any questions about this Privacy Policy or how we handle your data, please reach out. Email us at ${COMPANY.email}, call or WhatsApp ${COMPANY.phoneDisplay}, or write to ${officeLocation}. We aim to respond to all privacy enquiries promptly.`,
         },
       ]}
     />

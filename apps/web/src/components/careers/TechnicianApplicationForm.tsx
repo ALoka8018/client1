@@ -120,7 +120,7 @@ export function TechnicianApplicationForm() {
           </label>
           <input
             required
-            placeholder="e.g. Bhubaneswar"
+            placeholder="e.g. Bengaluru, Mumbai, Delhi, Bhubaneswar"
             className={fieldClasses}
             value={city}
             onChange={(e) => setCity(e.target.value)}

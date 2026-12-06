@@ -58,7 +58,7 @@ export function Testimonials() {
               </div>
             </div>
             <h2 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
-              Trusted by 5000+ Clients
+              What Property Owners Say
             </h2>
           </div>
           <p className="max-w-sm font-sans text-body-md text-on-surface-variant">

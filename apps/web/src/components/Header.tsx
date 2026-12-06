@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { buttonClasses, type ButtonVariant } from "@repo/ui/Button";
 import { cn } from "@repo/ui/cn";
 import { NotificationBell } from "@/components/NotificationBell";
+import { COMPANY } from "@/lib/company";
 import { createClient } from "@/lib/supabase/client";
 
 const DEFAULT_NAV_LINKS = [
@@ -81,9 +83,17 @@ export function Header({
           </button>
           <Link
             href={logoHref}
-            className="inline-flex min-h-[40px] min-w-0 items-center truncate font-display text-brand-sm text-primary sm:text-[18px] lg:text-headline-md"
+            className="inline-flex min-h-[40px] min-w-0 items-center gap-2.5 truncate font-display text-brand-sm text-primary sm:text-[18px] lg:text-headline-md"
           >
-            Seepage Doctor
+            <Image
+              src={COMPANY.logoIconPath}
+              alt={`${COMPANY.brandName} logo`}
+              width={34}
+              height={34}
+              className="h-8 w-8 shrink-0 rounded-lg object-cover sm:h-9 sm:w-9"
+              priority
+            />
+            <span className="truncate">{COMPANY.brandName}</span>
           </Link>
         </div>
 

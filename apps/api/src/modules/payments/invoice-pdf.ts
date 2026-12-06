@@ -79,7 +79,7 @@ function renderInvoiceHtml(invoice: InvoiceWithDetails): string {
   <div class="header">
     <div>
       <div class="brand">Seepage Doctor</div>
-      <div class="brand-sub">Bhubaneswar &middot; Cuttack &middot; Puri &middot; Rourkela</div>
+      <div class="brand-sub">Seepage Doctor Private Limited &middot; Pan-India Leak &amp; Waterproofing</div>
     </div>
     <div class="invoice-meta">
       <h1>Invoice</h1>

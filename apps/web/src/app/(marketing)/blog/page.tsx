@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { buildMetadata } from "@repo/seo";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Engineering Insights & Waterproofing Guides | ${COMPANY.brandName}`,
+  description:
+    "Technical guides on hidden water leakage signs, thermal imaging diagnostics, PU vs epoxy waterproofing, and structural dampness prevention.",
+  path: "/blog",
+});
 
 const POSTS = [
   {

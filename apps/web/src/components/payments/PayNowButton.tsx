@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button, type ButtonSize } from "@repo/ui/Button";
 import { createClient } from "@/lib/supabase/client";
 import { loadRazorpayScript } from "@/lib/razorpay";
+import { trackPurchaseCompleted } from "@/lib/tracking";
 
 interface PayNowButtonProps {
   invoiceId: string;
@@ -125,6 +126,11 @@ export function PayNowButton({
             }
 
             const updatedInvoice = await verifyRes.json();
+            trackPurchaseCompleted({
+              invoiceNumber: order.invoiceNumber,
+              amount: Number(amount),
+              email: session.user?.email ?? undefined,
+            });
             setPaid(true);
             onPaid?.(updatedInvoice);
           } catch {

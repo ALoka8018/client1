@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@repo/seo";
 import { Badge } from "@repo/ui/Badge";
 import { CtaBanner } from "@/components/services/CtaBanner";
+import { COMPANY } from "@/lib/company";
 
-export const metadata: Metadata = buildMetadata("https://example.com", {
-  title: "How It Works | Seepage Doctor",
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `How It Works | ${COMPANY.brandName}`,
   description:
     "The full flow of the Seepage Doctor platform — from first visit to a booked survey — plus what's live today and what's next.",
   path: "/docs/flow",

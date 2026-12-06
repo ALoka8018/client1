@@ -1,10 +1,13 @@
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export function WhatsAppWidget() {
   const href = getWhatsAppUrl();
 
   return (
-    <a
+    <TrackedLink
+      trackingKind="whatsapp"
+      trackingLocation="floating_widget"
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -17,6 +20,6 @@ export function WhatsAppWidget() {
       >
         chat
       </span>
-    </a>
+    </TrackedLink>
   );
 }

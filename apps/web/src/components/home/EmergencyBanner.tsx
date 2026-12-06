@@ -1,4 +1,6 @@
 import { buttonClasses } from "@repo/ui/Button";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { COMPANY } from "@/lib/company";
 
 export function EmergencyBanner() {
   return (
@@ -15,8 +17,10 @@ export function EmergencyBanner() {
               infrastructure leaks.
             </p>
           </div>
-          <a
-            href="tel:+916742304500"
+          <TrackedLink
+            trackingKind="phone"
+            trackingLocation="emergency_banner"
+            href={COMPANY.phoneHref}
             className={buttonClasses({
               variant: "primary",
               size: "lg",
@@ -26,7 +30,7 @@ export function EmergencyBanner() {
             })}
           >
             Call Emergency Hotline
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </section>

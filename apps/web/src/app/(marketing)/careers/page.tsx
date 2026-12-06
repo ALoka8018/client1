@@ -1,24 +1,33 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { buildMetadata } from "@repo/seo";
 import { buttonClasses } from "@repo/ui/Button";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Careers | ${COMPANY.brandName}`,
+  description: `Join ${COMPANY.legalName} — open roles for structural engineers, leak-detection field technicians, and waterproofing specialists across India.`,
+  path: "/careers",
+});
 
 const ROLES = [
   {
     title: "Senior Structural Engineer",
-    location: "Bhubaneswar, Odisha",
+    location: "Pan-India · Active Metro Hubs",
     type: "Full-time",
     description:
       "Lead structural integrity audits and sign off on engineering reports for commercial and industrial clients.",
   },
   {
     title: "Field Diagnostic Technician",
-    location: "Cuttack, Odisha",
+    location: "Pan-India · Regional Dispatch",
     type: "Full-time",
     description:
       "Operate thermal imaging and acoustic leak-detection equipment on residential and commercial sites.",
   },
   {
     title: "Waterproofing Applicator",
-    location: "Puri, Odisha",
+    location: "Pan-India · Field Operations",
     type: "Contract",
     description:
       "Apply polyurethane and epoxy membrane systems to rooftops and terraces under senior supervision.",

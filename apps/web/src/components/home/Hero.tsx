@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonClasses } from "@repo/ui/Button";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { COMPANY } from "@/lib/company";
 
 const scanSteps = [
   { n: "01", label: "Pipeline & wall scanning" },
@@ -73,13 +75,15 @@ export function Hero() {
                 calendar_today
               </span>
             </Link>
-            <a
-              href="tel:+916742304500"
+            <TrackedLink
+              trackingKind="phone"
+              trackingLocation="hero"
+              href={COMPANY.phoneHref}
               className={buttonClasses({ variant: "outline", size: "lg" })}
             >
               Call Now
               <span className="material-icon">call</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
 

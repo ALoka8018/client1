@@ -1,7 +1,7 @@
 const INDICATORS = [
-  { icon: "history", stat: "10+ Years", label: "Industry Presence" },
-  { icon: "check_circle", stat: "5000+ Repairs", label: "Successful Audits" },
-  { icon: "engineering", stat: "Expert Engineers", label: "Certified Professionals" },
+  { icon: "sensors", stat: "Non-Destructive", label: "Thermal & Acoustic Scans" },
+  { icon: "verified_user", stat: "5–15 Year Warranty", label: "Written Service Coverage" },
+  { icon: "engineering", stat: "Pan-India Dispatch", label: "Certified Field Engineers" },
 ];
 
 export function TrustIndicators() {

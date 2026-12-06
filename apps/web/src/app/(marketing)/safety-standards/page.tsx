@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@repo/seo";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Safety Standards & Quality Compliance | ${COMPANY.brandName}`,
+  description:
+    "Learn how Seepage Doctor enforces PPE, site safety protocols, technician certification, and independent diagnostic sign-offs.",
+  path: "/safety-standards",
+});
+
 const STANDARDS = [
   {
     icon: "verified",
-    title: "ISO 9001 Certified Process",
+    title: "Documented Quality Process",
     description:
-      "Every inspection and repair follows a documented quality-management process, audited annually.",
+      "Every inspection and repair follows a standardized diagnostic checklist and quality-control sign-off.",
   },
   {
     icon: "engineering",

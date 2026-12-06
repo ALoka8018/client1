@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Sonsie_One, Archivo } from "next/font/google";
-import { buildMetadata } from "@repo/seo";
+import { buildLocalBusinessJsonLd, buildMetadata } from "@repo/seo";
+import { TrackingScripts } from "@/components/analytics/TrackingScripts";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { COMPANY } from "@/lib/company";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -29,18 +32,43 @@ const archivo = Archivo({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = buildMetadata("https://example.com", {
-  title: "Seepage Doctor",
-  description:
-    "Advanced leak detection, structural diagnostics, and precision engineering solutions.",
+const baseMetadata = buildMetadata(COMPANY.siteUrl, {
+  title: `${COMPANY.brandName} | Waterproofing & Leak Detection India`,
+  description: COMPANY.tagline,
   path: "/",
 });
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: {
+    default: `${COMPANY.brandName} | Waterproofing & Leak Detection India`,
+    template: `%s`,
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationJsonLd = buildLocalBusinessJsonLd({
+    siteUrl: COMPANY.siteUrl,
+    name: COMPANY.brandName,
+    legalName: COMPANY.legalName,
+    description: COMPANY.tagline,
+    telephone: COMPANY.phoneDisplay,
+    email: COMPANY.email,
+    logoUrl: new URL(COMPANY.logoIconPath, COMPANY.siteUrl).toString(),
+    foundingDate: String(COMPANY.foundedYear),
+    address: COMPANY.address || undefined,
+  });
+
   return (
     <html
       lang="en"
@@ -60,6 +88,8 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-surface text-on-surface"
         suppressHydrationWarning
       >
+        <JsonLd data={organizationJsonLd} />
+        <TrackingScripts />
         {children}
       </body>
     </html>

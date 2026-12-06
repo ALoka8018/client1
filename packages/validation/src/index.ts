@@ -142,3 +142,16 @@ export const reviewTechnicianApplicationSchema = z.object({
 export type ReviewTechnicianApplicationInput = z.infer<
   typeof reviewTechnicianApplicationSchema
 >;
+
+export const createServiceAreaSchema = z.object({
+  city: z.string().trim().min(1),
+  area: z.string().trim().min(1).optional(),
+  pincode: z.string().trim().regex(/^[1-9][0-9]{5}$/, "Enter a valid 6-digit Indian pincode"),
+  active: z.boolean().optional(),
+});
+
+export type CreateServiceAreaInput = z.infer<typeof createServiceAreaSchema>;
+
+export const updateServiceAreaSchema = createServiceAreaSchema.partial();
+
+export type UpdateServiceAreaInput = z.infer<typeof updateServiceAreaSchema>;

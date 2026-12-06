@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Card } from "@repo/ui/Card";
 import { Button } from "@repo/ui/Button";
 import { Badge } from "@repo/ui/Badge";
+import { COMPANY } from "@/lib/company";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
@@ -72,11 +74,15 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-14 w-14 rounded-2xl bg-primary items-center justify-center text-white shadow-md mb-2">
-            <span className="material-icon text-3xl">shield</span>
-          </div>
+          <Image
+            src={COMPANY.logoIconPath}
+            alt={`${COMPANY.brandName} logo`}
+            width={56}
+            height={56}
+            className="mx-auto mb-2 h-14 w-14 rounded-2xl object-cover shadow-md"
+          />
           <h1 className="font-display text-headline-md text-primary tracking-tight">
-            Seepage Doctor
+            {COMPANY.brandName}
           </h1>
           <div className="flex items-center justify-center gap-2">
             <Badge variant="primary" className="py-0.5 px-3 normal-case text-xs">

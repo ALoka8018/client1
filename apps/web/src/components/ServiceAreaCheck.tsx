@@ -5,8 +5,16 @@ import Link from "next/link";
 import { cn } from "@repo/ui/cn";
 import { Badge } from "@repo/ui/Badge";
 import { buttonClasses } from "@repo/ui/Button";
+import { trackLeadCaptured, trackServiceAreaCheck } from "@/lib/tracking";
 
-type CheckResult = { available: boolean; city?: string; area?: string };
+type CheckResult = {
+  available: boolean;
+  panIndia?: boolean;
+  radiusKm?: number;
+  city?: string;
+  area?: string;
+  reason?: string;
+};
 
 export function ServiceAreaCheck({ className }: { className?: string }) {
   const [pincode, setPincode] = useState("");
@@ -28,9 +36,12 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/v1/service-areas/check?pincode=${encodeURIComponent(pincode)}`,
       );
-      setResult(res.ok ? await res.json() : { available: false });
+      const data: CheckResult = res.ok ? await res.json() : { available: false };
+      setResult(data);
+      trackServiceAreaCheck(pincode, Boolean(data.available));
     } catch {
       setResult({ available: false });
+      trackServiceAreaCheck(pincode, false);
     } finally {
       setChecking(false);
     }
@@ -54,6 +65,7 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       }
 
       setLeadSubmitted(true);
+      trackLeadCaptured("service_area_waitlist", leadPhone);
     } catch {
       setLeadError("Could not reach the server. Please try again.");
     }
@@ -70,7 +82,7 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
             Check service coverage in your area
           </h3>
           <p className="font-sans text-body-sm text-on-surface-variant">
-            Enter your pincode to check availability.
+            Enter your 6-digit Indian pincode to check dispatch availability.
           </p>
         </div>
       </div>
@@ -79,7 +91,9 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
         <input
           required
           inputMode="numeric"
-          placeholder="e.g. 751001"
+          maxLength={6}
+          pattern="[1-9][0-9]{5}"
+          placeholder="e.g. 560001"
           value={pincode}
           onChange={(e) => setPincode(e.target.value)}
           className="h-12 w-full min-w-0 rounded-2xl border-none bg-surface-container-low px-4 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 sm:h-14 sm:px-5"
@@ -100,9 +114,13 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       {result?.available && (
         <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary/5 p-4 sm:flex-row sm:items-center">
           <div>
-            <Badge variant="primary">We&apos;re active here</Badge>
+            <Badge variant="primary">
+              {result.panIndia ? "Pan-India Dispatch Active" : "We're active here"}
+            </Badge>
             <p className="mt-2 font-sans text-body-sm text-on-surface-variant">
-              Serving {result.area ?? result.city}.
+              Serving {result.area ?? result.city}
+              {result.city && result.area && !result.panIndia ? `, ${result.city}` : ""}
+              {result.radiusKm ? ` · ${result.radiusKm}km hub radius` : ""}.
             </p>
           </div>
           <Link href="/book" className={buttonClasses({ variant: "accent", size: "sm", className: "w-full sm:w-auto min-h-[44px]" })}>
@@ -113,10 +131,12 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
 
       {result && !result.available && (
         <div className="mt-5 rounded-2xl bg-error-container/40 p-4">
-          <Badge variant="error">Not yet in this area</Badge>
+          <Badge variant="error">
+            {result.reason ? "Invalid pincode" : "Not yet in this area"}
+          </Badge>
           <p className="mt-2 font-sans text-body-sm text-on-surface-variant">
-            We&apos;re expanding beyond our current service areas. Leave your details and
-            we&apos;ll reach out when we cover your area.
+            {result.reason ??
+              "We're expanding across India rapidly. Leave your details and we'll reach out when we launch in your pincode."}
           </p>
 
           {leadSubmitted ? (

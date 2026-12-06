@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@repo/seo";
 import { ContactDetails } from "@/components/book/ContactDetails";
 import { ServiceZoneMap } from "@/components/book/ServiceZoneMap";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Contact ${COMPANY.brandName} | Phone, WhatsApp & Service Zones`,
+  description: `Call or WhatsApp ${COMPANY.brandName} at ${COMPANY.phoneDisplay} for emergency leak detection, waterproofing quotes, and pan-India service availability.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

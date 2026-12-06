@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -271,14 +272,13 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="w-full max-w-md">
       <div className="mb-2.5 sm:mb-3 flex flex-col items-center motion-safe:animate-[fade-up-blur_0.6s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-        <div className="mb-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-primary-container shadow-level-1">
-          <span
-            className="material-icon text-2xl text-on-primary"
-            style={{ fontVariationSettings: "'FILL' 1" }}
-          >
-            sensors
-          </span>
-        </div>
+        <Image
+          src="/brand/logo-icon.png"
+          alt="Seepage Doctor logo"
+          width={44}
+          height={44}
+          className="mb-1.5 h-11 w-11 rounded-xl object-cover shadow-level-1"
+        />
         <span className="font-display text-headline-sm text-primary tracking-tight">
           Seepage Doctor
         </span>

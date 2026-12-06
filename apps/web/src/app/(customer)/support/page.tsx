@@ -1,4 +1,5 @@
 import { SupportTicketPanel } from "@/components/support/SupportTicketPanel";
+import { COMPANY } from "@/lib/company";
 
 const TOPICS = [
   {
@@ -56,15 +57,15 @@ export default function SupportPage() {
         </h3>
         <p className="mb-4 font-sans text-body-md text-on-surface-variant">
           Call our expert line at{" "}
-          <a href="tel:+916742304500" className="font-semibold text-primary">
-            +91 674 230 4500
+          <a href={COMPANY.phoneHref} className="font-semibold text-primary">
+            {COMPANY.phoneDisplay}
           </a>{" "}
           or email{" "}
           <a
-            href="mailto:solutions@aiasengineering.com"
+            href={`mailto:${COMPANY.email}`}
             className="break-all font-semibold text-primary"
           >
-            solutions@aiasengineering.com
+            {COMPANY.email}
           </a>
           .
         </p>

@@ -1,35 +1,43 @@
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { COMPANY } from "@/lib/company";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 const CONTACTS = [
   {
     icon: "call",
     label: "Call Expert",
-    value: "+91 674 230 4500",
-    href: "tel:+916742304500",
+    value: COMPANY.phoneDisplay,
+    href: COMPANY.phoneHref,
+    trackingKind: "phone" as const,
     accent: "primary" as const,
     valueClassName: "font-display text-headline-md text-on-surface",
   },
   {
     icon: "chat",
     label: "WhatsApp Support",
-    value: "+91 94370 00000",
+    value: COMPANY.phoneDisplay,
     href: getWhatsAppUrl(),
+    trackingKind: "whatsapp" as const,
     accent: "secondary" as const,
     valueClassName: "font-display text-headline-md text-on-surface",
   },
   {
     icon: "alternate_email",
     label: "Email Us",
-    value: "solutions@aiasengineering.com",
-    href: "mailto:solutions@aiasengineering.com",
+    value: COMPANY.email,
+    href: `mailto:${COMPANY.email}`,
+    trackingKind: undefined,
     accent: "primary" as const,
     valueClassName: "font-sans text-body-md sm:text-body-lg text-on-surface break-all",
   },
   {
     icon: "location_on",
-    label: "Headquarters",
-    value: "Infocity Road, Patia, Bhubaneswar, Odisha 751024",
+    label: COMPANY.address ? "Headquarters" : "Service Footprint",
+    value:
+      COMPANY.address ||
+      `${COMPANY.legalName} · Pan-India Operations (HQ Address Updating Soon)`,
     href: undefined,
+    trackingKind: undefined,
     accent: "primary" as const,
     valueClassName: "font-sans text-body-md text-on-surface",
   },
@@ -65,9 +73,23 @@ export function ContactDetails() {
             "group flex items-center gap-4 rounded-3xl border border-transparent bg-surface-container p-4 transition-all hover:border-primary/20 hover:bg-surface-container-high sm:gap-6 sm:p-6";
 
           return contact.href ? (
-            <a key={contact.label} href={contact.href} className={className}>
-              {content}
-            </a>
+            contact.trackingKind ? (
+              <TrackedLink
+                key={contact.label}
+                href={contact.href}
+                trackingKind={contact.trackingKind}
+                trackingLocation="contact_details"
+                target={contact.trackingKind === "whatsapp" ? "_blank" : undefined}
+                rel={contact.trackingKind === "whatsapp" ? "noopener noreferrer" : undefined}
+                className={className}
+              >
+                {content}
+              </TrackedLink>
+            ) : (
+              <a key={contact.label} href={contact.href} className={className}>
+                {content}
+              </a>
+            )
           ) : (
             <div key={contact.label} className={className}>
               {content}

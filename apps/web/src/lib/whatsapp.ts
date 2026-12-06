@@ -1,7 +1,8 @@
-const WHATSAPP_NUMBER = "919437000000";
+import { COMPANY } from "@/lib/company";
+
 const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi! I have a leakage/plumbing issue and would like some help.";
+  "Hi! I have a seepage/leakage or plumbing issue and would like to schedule an inspection.";
 
 export function getWhatsAppUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

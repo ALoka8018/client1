@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { buttonClasses } from "@repo/ui/Button";
+import { trackEstimateCalculated } from "@/lib/tracking";
 
 type Service = {
   id: string;
@@ -157,6 +158,11 @@ export function EstimateCalculator() {
           </div>
           <Link
             href="/book"
+            onClick={() => {
+              if (selectedService && low !== null && high !== null) {
+                trackEstimateCalculated(selectedService.title, low, high);
+              }
+            }}
             className={buttonClasses({ variant: "accent", className: "w-full shrink-0 md:w-auto" })}
           >
             Book an Inspection

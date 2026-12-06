@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@repo/seo";
 import { TechnicianApplicationForm } from "@/components/careers/TechnicianApplicationForm";
+import { COMPANY } from "@/lib/company";
+
+export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
+  title: `Become a Certified Technician | ${COMPANY.brandName}`,
+  description: `Apply to join the ${COMPANY.brandName} field engineering and waterproofing specialist network across India.`,
+  path: "/become-a-technician",
+});
 
 export default function BecomeATechnicianPage() {
   return (

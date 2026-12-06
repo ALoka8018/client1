@@ -5,6 +5,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { PayNowButton } from "@/components/payments/PayNowButton";
 import { SERVICE_AREA_CITIES } from "@/lib/serviceAreas";
+import { trackBookingSubmitted } from "@/lib/tracking";
 
 type Service = {
   id: string;
@@ -36,7 +37,8 @@ const PROPERTY_TYPE_LABELS: Record<(typeof PROPERTY_TYPES)[number], string> = {
   INDUSTRIAL: "Industrial",
   INFRASTRUCTURE: "Infrastructure",
 };
-const CITIES = [...SERVICE_AREA_CITIES, "Other"];
+const OTHER_CITY_OPTION = "__OTHER__";
+const FALLBACK_CITIES = SERVICE_AREA_CITIES.filter((c) => c !== "Pan-India Dispatch");
 
 const fieldClasses =
   "w-full rounded-2xl border-none bg-surface-container-low px-4 py-3.5 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none sm:px-6 sm:py-4";
@@ -49,7 +51,9 @@ export function BookingForm() {
   const [propertyType, setPropertyType] = useState<(typeof PROPERTY_TYPES)[number]>(
     PROPERTY_TYPES[0],
   );
-  const [city, setCity] = useState(CITIES[0]);
+  const [availableCities, setAvailableCities] = useState<string[]>(FALLBACK_CITIES);
+  const [city, setCity] = useState(FALLBACK_CITIES[0] ?? OTHER_CITY_OPTION);
+  const [customCity, setCustomCity] = useState("");
   const [date, setDate] = useState("");
   const [problemDescription, setProblemDescription] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -69,6 +73,18 @@ export function BookingForm() {
       })
       .catch(() => {
         if (!cancelled) setServices([]);
+      });
+
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/service-areas`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { cities?: string[] } | null) => {
+        if (cancelled || !data?.cities?.length) return;
+        const merged = Array.from(new Set([...data.cities, ...FALLBACK_CITIES]));
+        setAvailableCities(merged);
+        setCity((prev) => (merged.includes(prev) ? prev : merged[0]));
+      })
+      .catch(() => {
+        // Keep fallback cities
       });
 
     return () => {
@@ -96,6 +112,13 @@ export function BookingForm() {
       return;
     }
 
+    const resolvedCity = city === OTHER_CITY_OPTION ? customCity.trim() : city;
+    if (!resolvedCity) {
+      setError("Please enter your city name.");
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/bookings`, {
         method: "POST",
@@ -105,7 +128,7 @@ export function BookingForm() {
         },
         body: JSON.stringify({
           propertyType,
-          city,
+          city: resolvedCity,
           phone: phone || undefined,
           scheduledAt: new Date(date).toISOString(),
           problemDescription,
@@ -124,6 +147,12 @@ export function BookingForm() {
       if (data?.code) {
         setCreatedBookingCode(data.code);
       }
+      trackBookingSubmitted({
+        bookingCode: data?.code,
+        city: resolvedCity,
+        serviceId: selectedServiceId || undefined,
+        phone: phone || undefined,
+      });
       if (data?.invoice && data.invoice.status === "PENDING") {
         setPendingInvoice(data.invoice as Invoice);
       } else {
@@ -253,10 +282,22 @@ export function BookingForm() {
                 Service Location (City)
               </label>
               <select className={fieldClasses} value={city} onChange={(e) => setCity(e.target.value)}>
-                {CITIES.map((cityOption) => (
-                  <option key={cityOption}>{cityOption}</option>
+                {availableCities.map((cityOption) => (
+                  <option key={cityOption} value={cityOption}>
+                    {cityOption}
+                  </option>
                 ))}
+                <option value={OTHER_CITY_OPTION}>Other City (Anywhere in India)</option>
               </select>
+              {city === OTHER_CITY_OPTION && (
+                <input
+                  required
+                  placeholder="Enter your city / town & pincode"
+                  className={fieldClasses}
+                  value={customCity}
+                  onChange={(e) => setCustomCity(e.target.value)}
+                />
+              )}
             </div>
             <div className="space-y-2">
               <label className="px-1 font-sans text-label-md text-on-surface-variant">

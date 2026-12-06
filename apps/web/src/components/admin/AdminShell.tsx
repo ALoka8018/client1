@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { cn } from "@repo/ui/cn";
 import { Badge } from "@repo/ui/Badge";
 import { createClient } from "@/lib/supabase/client";
+import { COMPANY } from "@/lib/company";
 import { NotificationBell } from "@/components/NotificationBell";
 
 export type AdminUser = {
@@ -44,6 +46,11 @@ const NAV_ITEMS: NavItem[] = [
     href: "/admin/services",
     label: "Services Catalog",
     icon: "home_repair_service",
+  },
+  {
+    href: "/admin/service-areas",
+    label: "Service Areas",
+    icon: "pin_drop",
   },
   {
     href: "/admin/reviews",
@@ -127,12 +134,16 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
             className="flex items-center gap-3 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-              <span className="material-icon text-xl text-white">water_damage</span>
-            </div>
+            <Image
+              src={COMPANY.logoIconPath}
+              alt={`${COMPANY.brandName} logo`}
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105"
+            />
             <div>
               <span className="font-display text-headline-sm text-primary tracking-tight block">
-                Seepage Doctor
+                {COMPANY.brandName}
               </span>
               <span className="font-sans text-[11px] font-semibold text-secondary uppercase tracking-widest block">
                 Admin Console
