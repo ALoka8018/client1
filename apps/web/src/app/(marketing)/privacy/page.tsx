@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
   title: `Privacy Policy | ${COMPANY.brandName}`,
-  description: `Privacy Policy for ${COMPANY.legalName} — how we collect, protect, and process personal data, analytics, and payment details.`,
+  description: `Privacy Policy for ${COMPANY.legalName} — how we collect, protect, and process personal data and booking enquiries.`,
   path: "/privacy",
 });
 
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       sections={[
         {
           heading: "Information We Collect",
-          body: "When you create an account, we collect your name, email address, phone number, and an optional profile photo, along with your account role (for example, customer or staff). To deliver services, we collect details about your properties — a label you choose, the address, city, property type, and map coordinates so our technicians can locate the site. When you book a visit, we collect the service type, your contact phone, preferred date and time, a description of the problem, and any photos or files of the affected area you choose to upload. We also keep records of your invoices, maintenance history, support tickets, payment method details (card brand, last four digits, and expiry only), and any testimonials you submit.",
+          body: "When you create an account, we collect your name, email address, phone number, and an optional profile photo, along with your account role (for example, customer or staff). To deliver services, we collect details about your properties — a label you choose, the address, city, property type, and map coordinates so our technicians can locate the site. When you book a visit, we collect the service type, your contact phone, preferred date and time, a description of the problem, and any photos or files of the affected area you choose to upload. We also keep records of your booking history, maintenance history, support tickets, and any testimonials you submit.",
         },
         {
           heading: "How We Use Your Information",
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "Third-Party Service Providers and Data Sharing",
-          body: "We use trusted providers to run our platform. Supabase hosts our database and handles secure account sign-in. Online payments are processed by Razorpay: your full card or UPI details never touch our servers — Razorpay gives us a secure reference token, and we keep only non-sensitive payment metadata so you can recognise your saved method. Transactional emails are delivered through our configured email service. We share with these providers only what they need to do their job, and we do not sell your personal data to anyone.",
+          body: "We use trusted providers to run our platform. Supabase hosts our database and handles secure account sign-in. Transactional emails are delivered through our configured email service. Service payments are settled directly via cash or UPI after inspection/work completion, and we do not collect or store card details on our website. We share with these providers only what they need to do their job, and we do not sell your personal data to anyone.",
         },
         {
           heading: "Data Retention",

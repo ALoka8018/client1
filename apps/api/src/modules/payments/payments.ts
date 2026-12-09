@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { prisma, Prisma, InvoiceStatus, type Invoice, type User } from "@repo/database";
-import { razorpay } from "./razorpay.js";
+import { getRazorpay } from "./razorpay.js";
 import { generateAndStoreInvoicePdf } from "./invoice-pdf.js";
 import { notify, NotificationType } from "../notifications/notifications.js";
 import { logger } from "@repo/logger";
@@ -20,7 +20,7 @@ export async function createPaymentOrder(user: User, invoiceId: string) {
 
   const amountInPaise = Math.round(Number(invoice.amount) * 100);
 
-  const order = await razorpay.orders.create({
+  const order = await getRazorpay().orders.create({
     amount: amountInPaise,
     currency: "INR",
     receipt: invoice.number,

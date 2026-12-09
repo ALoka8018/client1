@@ -11,6 +11,13 @@ import { BOOKING_STATUS_META, type BookingStatus } from "@/lib/bookingStatus";
 const ACTIVE_STATUSES: BookingStatus[] = ["EN_ROUTE", "IN_PROGRESS"];
 const PENDING_STATUSES: BookingStatus[] = ["REQUESTED", "CONFIRMED", "ASSIGNED"];
 
+type JobAttachment = {
+  id: string;
+  fileName: string;
+  photoType: "BEFORE" | "AFTER" | null;
+  url: string;
+};
+
 type Job = {
   id: string;
   code: string;
@@ -20,6 +27,7 @@ type Job = {
   service: { title: string } | null;
   property: { addressLine: string; city: string };
   user: { name: string; phone: string | null };
+  _count?: { attachments: number };
 };
 
 type NextAction = { action: "en_route" | "arrived" | "completed"; label: string } | null;
@@ -90,6 +98,9 @@ export default function TechnicianPage() {
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const [uploadFiles, setUploadFiles] = useState<Record<string, File | null>>({});
   const [uploadPhotoType, setUploadPhotoType] = useState<Record<string, "BEFORE" | "AFTER">>({});
+  const [jobAttachments, setJobAttachments] = useState<Record<string, JobAttachment[]>>({});
+  const [loadingPhotosId, setLoadingPhotosId] = useState<string | null>(null);
+  const [uploadSuccessId, setUploadSuccessId] = useState<string | null>(null);
 
   const loadJobs = async () => {
     setJobsLoading(true);
@@ -195,10 +206,30 @@ export default function TechnicianPage() {
       }
 
       setUploadFiles((prev) => ({ ...prev, [job.id]: null }));
+      setUploadSuccessId(job.id);
+      await loadJobPhotos(job.id);
     } catch {
       setActionError("Could not reach the server. Please try again.");
     } finally {
       setUploadingId(null);
+    }
+  };
+
+  const loadJobPhotos = async (jobId: string) => {
+    setLoadingPhotosId(jobId);
+    try {
+      const headers = await getAuthHeader();
+      if (!headers) return;
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/v1/bookings/${jobId}/attachments`,
+        { headers },
+      );
+      if (res.ok) {
+        const data = (await res.json()) as JobAttachment[];
+        setJobAttachments((prev) => ({ ...prev, [jobId]: Array.isArray(data) ? data : [] }));
+      }
+    } finally {
+      setLoadingPhotosId((prev) => (prev === jobId ? null : prev));
     }
   };
 
@@ -341,6 +372,42 @@ export default function TechnicianPage() {
                     <span className="material-icon text-base">build</span>
                     {job.problemDescription}
                   </p>
+                  {(job._count?.attachments ?? 0) > 0 && (
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => void loadJobPhotos(job.id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold underline"
+                      >
+                        <span className="material-icon text-sm">photo_library</span>
+                        {loadingPhotosId === job.id
+                          ? "Loading site photos…"
+                          : jobAttachments[job.id]
+                            ? `Site Photos (${jobAttachments[job.id].length})`
+                            : `View Client Clarification Photos (${job._count?.attachments})`}
+                      </button>
+                      {jobAttachments[job.id] && jobAttachments[job.id].length > 0 && (
+                        <div className="mt-2 grid grid-cols-3 gap-2">
+                          {jobAttachments[job.id].map((att) => (
+                            <a
+                              key={att.id}
+                              href={att.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="aspect-square overflow-hidden rounded-xl bg-black/10"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={att.url}
+                                alt={att.fileName}
+                                className="h-full w-full object-cover"
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {next && (
@@ -429,6 +496,11 @@ export default function TechnicianPage() {
                   >
                     {uploadingId === job.id ? "Uploading…" : "Upload"}
                   </Button>
+                  {uploadSuccessId === job.id && (
+                    <p className={cn("text-xs font-semibold", isActive ? "text-secondary-container" : "text-emerald-700")}>
+                      Photo uploaded successfully.
+                    </p>
+                  )}
                 </div>
               </Card>
             );

@@ -13,14 +13,7 @@ type BookingItem = {
   problemDescription: string;
   service: { title: string } | null;
   property: { addressLine: string; city: string };
-  invoice: { id: string; number: string; status: string; amount: string } | null;
 };
-
-const currencyFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
 
 export function AccountOrdersSummary() {
   const [bookings, setBookings] = useState<BookingItem[]>([]);
@@ -73,10 +66,10 @@ export function AccountOrdersSummary() {
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h3 className="font-display text-headline-md text-primary-container">
-            My Orders & Service Requests
+            My Booking History
           </h3>
           <p className="font-sans text-body-sm text-on-surface-variant sm:text-body-md">
-            Track your inspections, active field jobs, and billing records.
+            Track your service enquiries, active field visits, and completed inspections.
           </p>
         </div>
         <Link
@@ -91,7 +84,7 @@ export function AccountOrdersSummary() {
       <div className="mb-6 grid grid-cols-3 gap-2.5 sm:gap-4">
         <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-3 text-center sm:p-4">
           <p className="font-display text-xl font-bold text-primary sm:text-2xl">{total}</p>
-          <p className="font-sans text-label-xs text-on-surface-variant sm:text-label-sm">Total Orders</p>
+          <p className="font-sans text-label-xs text-on-surface-variant sm:text-label-sm">Total Bookings</p>
         </div>
         <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-3 text-center sm:p-4">
           <p className="font-display text-xl font-bold text-secondary sm:text-2xl">{active}</p>
@@ -110,7 +103,7 @@ export function AccountOrdersSummary() {
       ) : bookings.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-outline-variant/50 p-8 text-center">
           <span className="material-icon mb-2 text-4xl text-outline">receipt_long</span>
-          <h4 className="font-display text-headline-sm text-primary">No Orders Placed Yet</h4>
+          <h4 className="font-display text-headline-sm text-primary">No Bookings Placed Yet</h4>
           <p className="mt-1 max-w-sm font-sans text-body-md text-on-surface-variant">
             You don&apos;t have any active or past service requests. Schedule an inspection to get your seepage diagnosed.
           </p>
@@ -156,11 +149,6 @@ export function AccountOrdersSummary() {
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  {b.invoice && (
-                    <span className="font-sans text-label-md font-semibold text-primary">
-                      {currencyFormatter.format(Number(b.invoice.amount))}
-                    </span>
-                  )}
                   <Link
                     href="/bookings"
                     className="font-sans text-label-sm font-semibold text-primary hover:underline"

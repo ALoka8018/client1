@@ -11,10 +11,16 @@ export type Pagination = z.infer<typeof paginationSchema>;
 
 export const createBookingSchema = z.object({
   propertyType: z.enum(["RESIDENTIAL", "COMMERCIAL", "INDUSTRIAL", "INFRASTRUCTURE"]),
-  city: z.string().min(1),
-  phone: z.string().min(1).optional(),
+  city: z.string().trim().min(1),
+  addressLine: z.string().trim().min(1).optional(),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^[1-9][0-9]{5}$/, "Enter a valid 6-digit Indian pincode")
+    .optional(),
+  phone: z.string().trim().min(1).optional(),
   scheduledAt: z.coerce.date(),
-  problemDescription: z.string().min(1),
+  problemDescription: z.string().trim().min(1),
   serviceId: z.string().min(1).optional(),
 });
 

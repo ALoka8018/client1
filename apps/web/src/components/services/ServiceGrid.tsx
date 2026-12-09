@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@repo/ui/cn";
 import { Card } from "@repo/ui/Card";
@@ -150,15 +151,15 @@ export function ServiceGrid() {
             <p className="mb-6 flex-grow font-sans text-body-md text-on-surface-variant sm:mb-8">
               {service.description}
             </p>
-            <button
-              type="button"
+            <Link
+              href="/book"
               className="flex min-h-[44px] items-center py-2 font-sans text-label-md font-bold text-secondary transition-all hover:gap-2"
             >
-              LEARN MORE
+              BOOK ENQUIRY
               <span className="material-icon ml-1">
                 chevron_right
               </span>
-            </button>
+            </Link>
           </Card>
         ))}
       </div>

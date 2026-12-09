@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { prisma, type BookingAttachment } from "@repo/database";
+import { prisma, type BookingAttachment, type User } from "@repo/database";
 import { createStorageDriver } from "@repo/storage";
 
 export interface UploadAttachmentInput {
@@ -58,6 +58,7 @@ export interface AdminBookingListItem {
   propertyAddress: string;
   propertyCity: string;
   technicianName: string | null;
+  attachmentCount: number;
 }
 
 export async function listAllBookingsForAdmin(): Promise<AdminBookingListItem[]> {
@@ -67,6 +68,7 @@ export async function listAllBookingsForAdmin(): Promise<AdminBookingListItem[]>
       service: { select: { title: true } },
       property: { select: { addressLine: true, city: true } },
       technician: { include: { user: { select: { name: true } } } },
+      _count: { select: { attachments: true } },
     },
     orderBy: { createdAt: "desc" },
     take: 100,
@@ -86,10 +88,19 @@ export async function listAllBookingsForAdmin(): Promise<AdminBookingListItem[]>
     propertyAddress: b.property.addressLine,
     propertyCity: b.property.city,
     technicianName: b.technician?.user?.name ?? null,
+    attachmentCount: b._count.attachments,
   }));
 }
 
-export async function listBookingAttachmentsForAdmin(bookingId: string) {
+export async function isBookingOwnedByUser(user: User, bookingId: string): Promise<boolean> {
+  const booking = await prisma.booking.findFirst({
+    where: { id: bookingId, userId: user.id },
+    select: { id: true },
+  });
+  return booking !== null;
+}
+
+export async function listBookingAttachments(bookingId: string) {
   const attachments = await prisma.bookingAttachment.findMany({
     where: { bookingId },
     orderBy: { createdAt: "desc" },
@@ -99,12 +110,18 @@ export async function listBookingAttachmentsForAdmin(bookingId: string) {
     attachments.map(async (a) => ({
       id: a.id,
       fileName: a.fileName,
+      mimeType: a.mimeType,
       photoType: a.photoType,
       featured: a.featured,
       consentedAt: a.consentedAt,
+      createdAt: a.createdAt,
       url: await createStorageDriver().getUrl(a.fileKey, { expiresInSeconds: 5 * 60 }),
     })),
   );
+}
+
+export async function listBookingAttachmentsForAdmin(bookingId: string) {
+  return listBookingAttachments(bookingId);
 }
 
 export interface GalleryPair {

@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+const IS_DEV_MODE = process.env.NODE_ENV !== "production";
+
 const fieldClasses =
   "w-full rounded-xl border-none bg-surface-container-low py-3 sm:py-2.5 pl-11 pr-4 font-sans text-base sm:text-body-sm text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 appearance-none";
 
@@ -128,8 +130,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     const supabase = createClient();
     const cleanOtp = otp.trim();
 
-    // Local / dummy OTP flow:
-    if (cleanOtp === "123456") {
+    // Local / dummy OTP flow (disabled in production):
+    if (IS_DEV_MODE && cleanOtp === "123456") {
       try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
         const res = await fetch(`${apiUrl}/v1/auth/dev-verify-otp`, {
@@ -183,7 +185,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setLoading(false);
     if (verifyError) {
       setError(
-        "Invalid verification code. For local testing without SMTP, please enter 123456.",
+        IS_DEV_MODE
+          ? "Invalid verification code. For local testing without SMTP, please enter 123456."
+          : "Invalid verification code. Please check your email and try again.",
       );
       return;
     }
@@ -200,9 +204,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         type: "signup",
         email,
       });
-      setResendMessage("Verification code resent. (Testing locally? Enter 123456)");
+      setResendMessage(
+        IS_DEV_MODE
+          ? "Verification code resent. (Testing locally? Enter 123456)"
+          : "Verification code resent. Please check your email.",
+      );
     } catch {
-      setResendMessage("Local test mode: Use dummy OTP 123456 to verify.");
+      setResendMessage(
+        IS_DEV_MODE
+          ? "Local test mode: Use dummy OTP 123456 to verify."
+          : "Could not resend verification code right now. Please try again shortly.",
+      );
     }
   };
 
@@ -223,15 +235,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           Enter it below to activate your account{isBookingIntent ? " and continue your booking" : ""}.
         </p>
 
-        <div className="mb-6 rounded-2xl border border-secondary/30 bg-secondary-container/20 p-3.5 text-center">
-          <p className="font-sans text-label-md text-on-secondary-container font-medium">
-            🧪 <strong>Local Dev Testing:</strong> No SMTP configured.<br />
-            Enter dummy OTP:{" "}
-            <span className="font-mono font-bold bg-white/90 px-2 py-0.5 rounded shadow-sm text-primary">
-              123456
-            </span>
-          </p>
-        </div>
+        {IS_DEV_MODE && (
+          <div className="mb-6 rounded-2xl border border-secondary/30 bg-secondary-container/20 p-3.5 text-center">
+            <p className="font-sans text-label-md text-on-secondary-container font-medium">
+              🧪 <strong>Local Dev Testing:</strong> No SMTP configured.<br />
+              Enter dummy OTP:{" "}
+              <span className="font-mono font-bold bg-white/90 px-2 py-0.5 rounded shadow-sm text-primary">
+                123456
+              </span>
+            </p>
+          </div>
+        )}
         <form className="space-y-4" onSubmit={handleVerifyOtp}>
           <input
             required

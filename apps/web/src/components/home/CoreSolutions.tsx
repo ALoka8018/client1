@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { buttonClasses } from "@repo/ui/Button";
 
 export function CoreSolutions() {
@@ -32,14 +33,15 @@ export function CoreSolutions() {
               Using sub-surface acoustic technology to pinpoint leaks without
               any drilling or wall demolition.
             </p>
-            <button
+            <Link
+              href="/services"
               className={buttonClasses({
                 variant: "accent",
                 className: "transition-all duration-300 group-hover:px-10",
               })}
             >
               Learn More
-            </button>
+            </Link>
           </div>
           </div>
 

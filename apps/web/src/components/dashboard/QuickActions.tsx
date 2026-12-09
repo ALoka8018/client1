@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const ACTIONS = [
-  { href: "/book", icon: "add_task", label: "Book New", accent: false },
-  { href: "/book", icon: "request_quote", label: "Request Quote", accent: false },
-  { href: "/bookings", icon: "receipt_long", label: "Pay Invoice", accent: true },
+  { href: "/book", icon: "add_task", label: "Book Enquiry", accent: false },
+  { href: "/services/explore", icon: "home_repair_service", label: "Explore Services", accent: false },
+  { href: "/bookings", icon: "history", label: "Booking History", accent: true },
 ];
 
 export function QuickActions() {

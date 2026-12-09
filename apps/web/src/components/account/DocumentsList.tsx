@@ -135,6 +135,7 @@ export function DocumentsList() {
 
   return (
     <div className="space-y-10">
+      {invoices.length > 0 && (
       <section>
         <h3 className="mb-4 font-display text-headline-sm text-primary-container">Invoices</h3>
         {downloadError && (
@@ -143,12 +144,7 @@ export function DocumentsList() {
           </p>
         )}
         <div className="overflow-x-auto no-scrollbar rounded-3xl border border-white/50 bg-surface-container-lowest shadow-level-1">
-          {invoices.length === 0 ? (
-            <p className="px-6 py-10 text-center font-sans text-body-md text-on-surface-variant">
-              No paid invoices yet — invoices appear here once payment is confirmed.
-            </p>
-          ) : (
-            <>
+          <>
               <div className="divide-y divide-outline-variant/30 md:hidden">
                 {invoices.map((invoice) => (
                   <div key={invoice.id} className="flex items-center justify-between gap-3 p-4">
@@ -215,10 +211,10 @@ export function DocumentsList() {
                 ))}
               </tbody>
             </table>
-            </>
-          )}
+          </>
         </div>
       </section>
+      )}
 
       <section>
         <h3 className="mb-4 font-display text-headline-sm text-primary-container">

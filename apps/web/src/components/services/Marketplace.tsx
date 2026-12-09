@@ -147,13 +147,13 @@ export function Marketplace() {
                 {item.ctaType === "dual" ? (
                   <div className="grid grid-cols-2 gap-3">
                     <Link
-                      href="/book"
+                      href={`/book?serviceId=${encodeURIComponent(item.id)}`}
                       className="rounded-xl bg-surface-container py-3 text-center font-sans text-label-md text-primary transition-colors hover:bg-primary/5"
                     >
                       Get Quote
                     </Link>
                     <Link
-                      href="/book"
+                      href={`/book?serviceId=${encodeURIComponent(item.id)}`}
                       className={buttonClasses({ className: "rounded-xl", variant: "accent" })}
                     >
                       Book Now
@@ -161,7 +161,7 @@ export function Marketplace() {
                   </div>
                 ) : (
                   <Link
-                    href="/book"
+                    href={`/book?serviceId=${encodeURIComponent(item.id)}`}
                     className={buttonClasses({ className: "w-full rounded-xl", variant: "primary" })}
                   >
                     Inquire Now

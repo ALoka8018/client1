@@ -12,7 +12,7 @@ import { rateLimit } from "../common/rateLimit.js";
 import { serviceReviewAggregates } from "../reviews/reviews.js";
 import { listServicesForAdmin, createService, updateService, deleteService } from "./services.js";
 import {
-  checkServiceAreaByPincode,
+  checkServiceArea,
   createLead,
   createServiceArea,
   deleteServiceArea,
@@ -29,13 +29,13 @@ servicesCatalogRoutes.get("/v1/service-areas", async (c) => {
 });
 
 servicesCatalogRoutes.get("/v1/service-areas/check", async (c) => {
-  const pincode = c.req.query("pincode");
+  const query = c.req.query("query") ?? c.req.query("city") ?? c.req.query("pincode");
 
-  if (!pincode) {
-    return c.json({ error: "pincode query param is required" }, 400);
+  if (!query) {
+    return c.json({ error: "city or pincode query param is required" }, 400);
   }
 
-  const result = await checkServiceAreaByPincode(pincode);
+  const result = await checkServiceArea(query);
   return c.json(result);
 });
 

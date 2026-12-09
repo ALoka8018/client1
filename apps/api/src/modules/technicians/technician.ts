@@ -27,6 +27,7 @@ export type TechnicianJob = Booking & {
   service: { title: string } | null;
   property: { addressLine: string; city: string };
   user: { name: string; phone: string | null };
+  _count: { attachments: number };
 };
 
 export async function listTechnicianJobs(user: User): Promise<TechnicianJob[]> {
@@ -38,6 +39,7 @@ export async function listTechnicianJobs(user: User): Promise<TechnicianJob[]> {
       service: { select: { title: true } },
       property: { select: { addressLine: true, city: true } },
       user: { select: { name: true, phone: true } },
+      _count: { select: { attachments: true } },
     },
     orderBy: { scheduledAt: "asc" },
   });

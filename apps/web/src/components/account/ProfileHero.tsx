@@ -101,7 +101,7 @@ export function ProfileHero() {
             className: "w-full shadow-lg md:w-auto",
           })}
         >
-          My Orders & Invoices
+          My Booking History
         </Link>
       </div>
     </section>

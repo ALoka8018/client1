@@ -24,6 +24,13 @@ type AdminBooking = {
   technicianName?: string | null;
 };
 
+type BookingAttachment = {
+  id: string;
+  fileName: string;
+  photoType: "BEFORE" | "AFTER" | null;
+  url: string;
+};
+
 type TechnicianOption = {
   id: string;
   name: string;
@@ -90,6 +97,8 @@ function AdminBookingsAndAssignContent() {
   const [assigning, setAssigning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [attachments, setAttachments] = useState<BookingAttachment[]>([]);
+  const [attachmentsLoading, setAttachmentsLoading] = useState(false);
 
   const loadData = async () => {
     try {
@@ -131,6 +140,38 @@ function AdminBookingsAndAssignContent() {
 
   const selectedBooking = bookings.find((b) => b.id === selectedBookingId) || bookings[0];
   const selectedTechnician = technicians.find((t) => t.id === selectedTechnicianId);
+
+  useEffect(() => {
+    const bookingId = selectedBooking?.id;
+    let cancelled = false;
+
+    async function loadSelectedAttachments() {
+      if (!bookingId) {
+        if (!cancelled) setAttachments([]);
+        return;
+      }
+      try {
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/v1/bookings/${bookingId}/attachments`,
+          { headers },
+        );
+        const data = res.ok ? ((await res.json()) as BookingAttachment[]) : [];
+        if (!cancelled) {
+          setAttachments(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (!cancelled) setAttachments([]);
+      } finally {
+        if (!cancelled) setAttachmentsLoading(false);
+      }
+    }
+
+    void loadSelectedAttachments();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedBooking?.id, headers]);
 
   const handleAssign = async () => {
     setError(null);
@@ -307,6 +348,7 @@ function AdminBookingsAndAssignContent() {
                     key={b.id}
                     onClick={() => {
                       setSelectedBookingId(b.id);
+                      setSelectedTechnicianId("");
                       setError(null);
                       setSuccess(null);
                     }}
@@ -392,13 +434,52 @@ function AdminBookingsAndAssignContent() {
                 <div className="space-y-2">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline flex items-center gap-1.5">
                     <span className="material-icon text-base text-amber-600">report_problem</span>
-                    Reported Problem & Leakage Symptoms
+                    Reported Problem &amp; Leakage Symptoms
                   </span>
                   <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-300/40 text-on-surface">
                     <p className="font-sans text-sm leading-relaxed whitespace-pre-wrap">
                       {selectedBooking.problemDescription || "No detailed notes submitted by customer."}
                     </p>
                   </div>
+                </div>
+
+                {/* CUSTOMER CLARIFICATION & JOB PHOTOS */}
+                <div className="space-y-2">
+                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-outline flex items-center gap-1.5">
+                    <span className="material-icon text-base text-primary">photo_library</span>
+                    Customer Clarification &amp; Site Photos ({attachments.length})
+                  </span>
+                  {attachmentsLoading ? (
+                    <p className="text-xs text-on-surface-variant">Loading attached photos…</p>
+                  ) : attachments.length === 0 ? (
+                    <p className="text-xs text-on-surface-variant">
+                      No site photos attached to this enquiry.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                      {attachments.map((att) => (
+                        <a
+                          key={att.id}
+                          href={att.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group relative aspect-square overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-low"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={att.url}
+                            alt={att.fileName}
+                            className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                          />
+                          {att.photoType && (
+                            <span className="absolute left-1.5 top-1.5 rounded-full bg-primary/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                              {att.photoType}
+                            </span>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Customer & Location Metadata Grid */}

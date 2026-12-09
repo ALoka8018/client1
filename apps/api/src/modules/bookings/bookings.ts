@@ -51,14 +51,23 @@ async function generateBookingCode(attempt = 0): Promise<string> {
   return `${prefix}${sequence}`;
 }
 
-function generateInvoiceNumber() {
-  const random = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `INV-${Date.now().toString(36).toUpperCase()}-${random}`;
+function buildAddressLine(input: CreateBookingInput): string {
+  const parts: string[] = [];
+  if (input.addressLine?.trim()) parts.push(input.addressLine.trim());
+  if (input.pincode?.trim()) parts.push(input.pincode.trim());
+  return parts.length > 0 ? parts.join(" - ") : input.city;
 }
 
 async function findOrCreateProperty(user: User, input: CreateBookingInput) {
+  const resolvedAddressLine = buildAddressLine(input);
+
   const existing = await prisma.property.findFirst({
-    where: { userId: user.id, city: input.city, propertyType: input.propertyType },
+    where: {
+      userId: user.id,
+      city: input.city,
+      propertyType: input.propertyType,
+      ...(input.addressLine || input.pincode ? { addressLine: resolvedAddressLine } : {}),
+    },
   });
 
   if (existing) return existing;
@@ -69,7 +78,7 @@ async function findOrCreateProperty(user: User, input: CreateBookingInput) {
     data: {
       userId: user.id,
       label: `${input.city} ${input.propertyType.charAt(0)}${input.propertyType.slice(1).toLowerCase()}`,
-      addressLine: input.city,
+      addressLine: resolvedAddressLine,
       city: input.city,
       propertyType: input.propertyType,
       isPrimary: propertyCount === 0,
@@ -142,23 +151,9 @@ export async function createBooking(
     data: { bookingId: booking.id, status: booking.status },
   });
 
-  let invoice: Invoice | null = null;
-
-  if (input.serviceId) {
-    const service = await prisma.service.findUnique({ where: { id: input.serviceId } });
-
-    if (service) {
-      invoice = await prisma.invoice.create({
-        data: {
-          number: generateInvoiceNumber(),
-          bookingId: booking.id,
-          userId: user.id,
-          amount: service.priceAmount,
-          status: InvoiceStatus.PENDING,
-        },
-      });
-    }
-  }
+  // Bookings are submitted as enquiries without upfront online billing; payment is
+  // settled directly on-site (Cash / UPI) after inspection and service completion.
+  const invoice: Invoice | null = null;
 
   try {
     await notify(
@@ -176,9 +171,11 @@ export async function createBooking(
 export type BookingListItem = Booking & {
   service: { title: string } | null;
   property: { addressLine: string; city: string };
+  technician: { user: { name: string; phone: string | null } } | null;
   invoice: { id: string; number: string; status: InvoiceStatus; amount: Prisma.Decimal } | null;
   review: { id: string; rating: number } | null;
   statusEvents: { status: BookingStatus; note: string | null; createdAt: Date }[];
+  _count: { attachments: number };
 };
 
 export async function listBookings(user: User): Promise<BookingListItem[]> {
@@ -187,12 +184,14 @@ export async function listBookings(user: User): Promise<BookingListItem[]> {
     include: {
       service: { select: { title: true } },
       property: { select: { addressLine: true, city: true } },
+      technician: { select: { user: { select: { name: true, phone: true } } } },
       invoice: { select: { id: true, number: true, status: true, amount: true } },
       review: { select: { id: true, rating: true } },
       statusEvents: {
         select: { status: true, note: true, createdAt: true },
         orderBy: { createdAt: "asc" },
       },
+      _count: { select: { attachments: true } },
     },
     orderBy: { createdAt: "desc" },
   });

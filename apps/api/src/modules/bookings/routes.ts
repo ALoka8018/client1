@@ -7,7 +7,9 @@ import { createBooking, listBookings, modifyBooking } from "./bookings.js";
 import {
   uploadBookingAttachment,
   listAllBookingsForAdmin,
+  listBookingAttachments,
   listBookingAttachmentsForAdmin,
+  isBookingOwnedByUser,
   getProjectGallery,
 } from "./attachments.js";
 import { isBookingAssignedToTechnician, assignTechnicianToBooking } from "../technicians/technician.js";
@@ -50,56 +52,93 @@ bookingsRoutes.patch("/v1/bookings/:id", requireAuth, async (c) => {
   }
 });
 
-bookingsRoutes.post(
-  "/v1/bookings/:id/attachments",
-  requireAuth,
-  requireRole(...ADMIN_ROLES, UserRole.TECHNICIAN),
-  async (c) => {
-    const user = c.get("user");
-    const bookingId = c.req.param("id")!;
+const ALLOWED_ATTACHMENT_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+]);
+const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 
+bookingsRoutes.get("/v1/bookings/:id/attachments", requireAuth, async (c) => {
+  const user = c.get("user");
+  const bookingId = c.req.param("id")!;
+
+  const isAdmin = isAdminRole(user.role);
+  const isOwner = await isBookingOwnedByUser(user, bookingId);
+  const isAssignedTech =
+    user.role === UserRole.TECHNICIAN
+      ? await isBookingAssignedToTechnician(user, bookingId)
+      : false;
+
+  if (!isAdmin && !isOwner && !isAssignedTech) {
+    return c.json({ error: "Forbidden" }, 403);
+  }
+
+  const attachments = await listBookingAttachments(bookingId);
+  return c.json(attachments);
+});
+
+bookingsRoutes.post("/v1/bookings/:id/attachments", requireAuth, async (c) => {
+  const user = c.get("user");
+  const bookingId = c.req.param("id")!;
+  const isAdmin = isAdminRole(user.role);
+
+  if (!isAdmin) {
     if (user.role === UserRole.TECHNICIAN) {
       const assigned = await isBookingAssignedToTechnician(user, bookingId);
-      if (!assigned) {
+      const owned = assigned ? true : await isBookingOwnedByUser(user, bookingId);
+      if (!owned) {
         return c.json({ error: "This job is not assigned to you" }, 403);
       }
+    } else {
+      const owned = await isBookingOwnedByUser(user, bookingId);
+      if (!owned) {
+        return c.json({ error: "You can only upload photos to your own bookings" }, 403);
+      }
     }
+  }
 
-    const body = await c.req.parseBody();
-    const file = body.file;
+  const body = await c.req.parseBody();
+  const file = body.file;
 
-    if (!(file instanceof File)) {
-      return c.json({ error: "A file is required" }, 400);
-    }
+  if (!(file instanceof File)) {
+    return c.json({ error: "A file is required" }, 400);
+  }
 
-    const photoType = typeof body.photoType === "string" ? body.photoType : undefined;
-    if (photoType && photoType !== "BEFORE" && photoType !== "AFTER") {
-      return c.json({ error: "photoType must be BEFORE or AFTER" }, 400);
-    }
+  const mimeType = file.type || "application/octet-stream";
+  if (!ALLOWED_ATTACHMENT_TYPES.has(mimeType)) {
+    return c.json({ error: "Only PNG, JPG, and WebP images are supported" }, 400);
+  }
 
-    // Technicians can document a job, but only staff can approve a photo for public featuring.
-    const isAdmin = isAdminRole(user.role);
+  if (file.size > MAX_ATTACHMENT_BYTES) {
+    return c.json({ error: "Image must be 10MB or smaller" }, 400);
+  }
 
-    try {
-      const buffer = Buffer.from(await file.arrayBuffer());
-      const attachment = await uploadBookingAttachment({
-        bookingId,
-        fileName: file.name,
-        mimeType: file.type || "application/octet-stream",
-        data: buffer,
-        photoType: photoType as "BEFORE" | "AFTER" | undefined,
-        featured: isAdmin && body.featured === "true",
-        consent: isAdmin && body.consent === "true",
-      });
-      return c.json(attachment, 201);
-    } catch (err) {
-      return c.json(
-        { error: err instanceof Error ? err.message : "Unable to upload attachment" },
-        400,
-      );
-    }
-  },
-);
+  const photoType = typeof body.photoType === "string" ? body.photoType : undefined;
+  if (photoType && photoType !== "BEFORE" && photoType !== "AFTER") {
+    return c.json({ error: "photoType must be BEFORE or AFTER" }, 400);
+  }
+
+  try {
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const attachment = await uploadBookingAttachment({
+      bookingId,
+      fileName: file.name,
+      mimeType,
+      data: buffer,
+      photoType: photoType as "BEFORE" | "AFTER" | undefined,
+      featured: isAdmin && body.featured === "true",
+      consent: isAdmin && body.consent === "true",
+    });
+    return c.json(attachment, 201);
+  } catch (err) {
+    return c.json(
+      { error: err instanceof Error ? err.message : "Unable to upload attachment" },
+      400,
+    );
+  }
+});
 
 bookingsRoutes.get("/v1/admin/bookings", requireAuth, requireRole(...ADMIN_ROLES), async (c) => {
   const bookings = await listAllBookingsForAdmin();

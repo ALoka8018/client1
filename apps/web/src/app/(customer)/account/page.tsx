@@ -2,7 +2,6 @@ import { ProfileHero } from "@/components/account/ProfileHero";
 import { PersonalDetails } from "@/components/account/PersonalDetails";
 import { AccountOrdersSummary } from "@/components/account/AccountOrdersSummary";
 import { SavedProperties } from "@/components/account/SavedProperties";
-import { PaymentMethods } from "@/components/account/PaymentMethods";
 import { SettingsSidebar } from "@/components/account/SettingsSidebar";
 
 export default function AccountPage() {
@@ -14,7 +13,6 @@ export default function AccountPage() {
           <PersonalDetails />
           <AccountOrdersSummary />
           <SavedProperties />
-          <PaymentMethods />
         </div>
         <div className="md:col-span-4">
           <SettingsSidebar />

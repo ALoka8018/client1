@@ -10,14 +10,8 @@ type CompletedBooking = {
   status: string;
   scheduledAt: string;
   service: { title: string } | null;
-  invoice: { amount: string } | null;
+  property?: { city: string } | null;
 };
-
-const currencyFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
 
 export function MaintenanceHistory() {
   const [completedJobs, setCompletedJobs] = useState<CompletedBooking[]>([]);
@@ -125,9 +119,7 @@ export function MaintenanceHistory() {
                       month: "short",
                       day: "numeric",
                     })}
-                    {row.invoice?.amount
-                      ? ` • ${currencyFormatter.format(Number(row.invoice.amount))}`
-                      : ""}
+                    {row.property?.city ? ` • ${row.property.city}` : ""}
                   </span>
                   <Link href="/bookings" className="font-sans text-label-md font-semibold text-primary hover:underline">
                     View Details
@@ -143,7 +135,7 @@ export function MaintenanceHistory() {
                 <tr>
                   <th className="px-6 py-4">Service</th>
                   <th className="px-6 py-4">Date</th>
-                  <th className="px-6 py-4">Amount</th>
+                  <th className="px-6 py-4">City</th>
                   <th className="px-6 py-4">Status</th>
                   <th className="px-6 py-4 text-right">Action</th>
                 </tr>
@@ -168,7 +160,7 @@ export function MaintenanceHistory() {
                       })}
                     </td>
                     <td className="px-6 py-4 font-semibold text-primary">
-                      {row.invoice?.amount ? currencyFormatter.format(Number(row.invoice.amount)) : "—"}
+                      {row.property?.city ?? "—"}
                     </td>
                     <td className="px-6 py-4">
                       <span className="rounded-full bg-primary/10 px-3 py-1 text-label-md font-semibold text-primary">

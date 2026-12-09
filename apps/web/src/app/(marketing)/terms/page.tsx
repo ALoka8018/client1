@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
   title: `Terms of Service | ${COMPANY.brandName}`,
-  description: `Terms of Service for ${COMPANY.legalName} — inspections, bookings, pricing, Razorpay payments, and 5–15 year waterproofing warranties.`,
+  description: `Terms of Service for ${COMPANY.legalName} — inspections, bookings, pricing, direct UPI/cash payments, and 5–15 year waterproofing warranties.`,
   path: "/terms",
 });
 
@@ -34,7 +34,7 @@ export default function TermsPage() {
         },
         {
           heading: "Payment & Invoicing",
-          body: "Invoices are issued through your account and are payable on completion of work unless we agree otherwise in writing. Online payments are processed by Razorpay; if you save a payment method, it is stored as a secure token with the processor — we never see or store your full card number, only non-sensitive metadata for your reference. Applicable taxes (including GST) are shown on your invoice. Overdue invoices may delay future bookings or warranty service until settled.",
+          body: "No advance online payment is required when submitting a booking enquiry on our website. Once our engineer visits your location, completes the inspection or repair, and resolves the issue, payment is settled directly in cash or via UPI. Applicable taxes (if any) are communicated clearly before work begins.",
         },
         {
           heading: "Warranties",

@@ -13,11 +13,12 @@ type CheckResult = {
   radiusKm?: number;
   city?: string;
   area?: string;
+  pincode?: string;
   reason?: string;
 };
 
 export function ServiceAreaCheck({ className }: { className?: string }) {
-  const [pincode, setPincode] = useState("");
+  const [query, setQuery] = useState("");
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<CheckResult | null>(null);
 
@@ -34,14 +35,14 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/v1/service-areas/check?pincode=${encodeURIComponent(pincode)}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/v1/service-areas/check?query=${encodeURIComponent(query.trim())}`,
       );
       const data: CheckResult = res.ok ? await res.json() : { available: false };
       setResult(data);
-      trackServiceAreaCheck(pincode, Boolean(data.available));
+      trackServiceAreaCheck(query.trim(), Boolean(data.available));
     } catch {
       setResult({ available: false });
-      trackServiceAreaCheck(pincode, false);
+      trackServiceAreaCheck(query.trim(), false);
     } finally {
       setChecking(false);
     }
@@ -55,7 +56,7 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: leadName, phone: leadPhone, area: pincode }),
+        body: JSON.stringify({ name: leadName, phone: leadPhone, area: query.trim() }),
       });
 
       if (!res.ok) {
@@ -71,6 +72,18 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
     }
   };
 
+  const bookHref = (() => {
+    const params = new URLSearchParams();
+    if (result?.city && result.city !== "Pan-India Dispatch") {
+      params.set("city", result.city);
+    }
+    if (result?.pincode) {
+      params.set("pincode", result.pincode);
+    }
+    const qs = params.toString();
+    return qs ? `/book?${qs}` : "/book";
+  })();
+
   return (
     <div className={cn("glass rounded-3xl border border-white/50 p-5 sm:p-6 md:p-8", className)}>
       <div className="mb-4 flex items-center gap-3">
@@ -79,10 +92,10 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
         </div>
         <div className="min-w-0">
           <h3 className="font-display text-headline-sm text-primary-container">
-            Check service coverage in your area
+            Check service availability in your city
           </h3>
           <p className="font-sans text-body-sm text-on-surface-variant">
-            Enter your 6-digit Indian pincode to check dispatch availability.
+            Enter your city name or 6-digit pincode to check engineer dispatch availability.
           </p>
         </div>
       </div>
@@ -90,12 +103,10 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       <form className="flex flex-col gap-3 sm:flex-row" onSubmit={handleCheck}>
         <input
           required
-          inputMode="numeric"
-          maxLength={6}
-          pattern="[1-9][0-9]{5}"
-          placeholder="e.g. 560001"
-          value={pincode}
-          onChange={(e) => setPincode(e.target.value)}
+          minLength={2}
+          placeholder="e.g. Bengaluru or 560001"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
           className="h-12 w-full min-w-0 rounded-2xl border-none bg-surface-container-low px-4 font-sans text-base text-on-surface outline-none transition-all focus:ring-2 focus:ring-primary/20 sm:h-14 sm:px-5"
         />
         <button
@@ -115,16 +126,19 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
         <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary/5 p-4 sm:flex-row sm:items-center">
           <div>
             <Badge variant="primary">
-              {result.panIndia ? "Pan-India Dispatch Active" : "We're active here"}
+              {result.panIndia ? "Service Available · Pan-India" : "Service Available in Your Area"}
             </Badge>
             <p className="mt-2 font-sans text-body-sm text-on-surface-variant">
               Serving {result.area ?? result.city}
               {result.city && result.area && !result.panIndia ? `, ${result.city}` : ""}
+              {result.city && result.panIndia && result.city !== "Pan-India Dispatch"
+                ? ` (${result.city})`
+                : ""}
               {result.radiusKm ? ` · ${result.radiusKm}km hub radius` : ""}.
             </p>
           </div>
-          <Link href="/book" className={buttonClasses({ variant: "accent", size: "sm", className: "w-full sm:w-auto min-h-[44px]" })}>
-            Book Now
+          <Link href={bookHref} className={buttonClasses({ variant: "accent", size: "sm", className: "w-full sm:w-auto min-h-[44px]" })}>
+            Book Enquiry
           </Link>
         </div>
       )}
@@ -132,11 +146,11 @@ export function ServiceAreaCheck({ className }: { className?: string }) {
       {result && !result.available && (
         <div className="mt-5 rounded-2xl bg-error-container/40 p-4">
           <Badge variant="error">
-            {result.reason ? "Invalid pincode" : "Not yet in this area"}
+            {result.reason ? "Invalid city or pincode" : "Not yet in this area"}
           </Badge>
           <p className="mt-2 font-sans text-body-sm text-on-surface-variant">
             {result.reason ??
-              "We're expanding across India rapidly. Leave your details and we'll reach out when we launch in your pincode."}
+              "We're expanding across India rapidly. Leave your details and we'll reach out when we launch in your city."}
           </p>
 
           {leadSubmitted ? (

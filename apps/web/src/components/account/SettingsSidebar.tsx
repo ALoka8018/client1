@@ -12,8 +12,8 @@ type SettingsLink = {
 };
 
 const SETTINGS_LINKS: SettingsLink[] = [
-  { href: "/bookings", icon: "receipt_long", label: "My Bookings & Invoices" },
-  { href: "/account/documents", icon: "folder_open", label: "Documents & Warranties" },
+  { href: "/bookings", icon: "history", label: "My Booking History" },
+  { href: "/account/documents", icon: "folder_open", label: "Inspection Photos & Reports" },
   { href: "/support", icon: "support_agent", label: "Support Center" },
   { href: "/privacy", icon: "security", label: "Privacy & Security" },
 ];
