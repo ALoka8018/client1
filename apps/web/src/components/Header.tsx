@@ -83,7 +83,7 @@ export function Header({
           </button>
           <Link
             href={logoHref}
-            className="inline-flex min-h-[40px] min-w-0 items-center gap-2.5 truncate font-display text-brand-sm text-primary sm:text-[18px] lg:text-headline-md"
+            className="inline-flex min-h-[40px] min-w-0 items-center gap-2 truncate font-display text-sm font-bold text-primary sm:text-base lg:text-[17px] xl:text-headline-sm"
           >
             <Image
               src={COMPANY.logoIconPath}
@@ -97,7 +97,7 @@ export function Header({
           </Link>
         </div>
 
-        <nav className="hidden items-center justify-center gap-8 lg:flex">
+        <nav className="hidden items-center justify-center gap-5 xl:gap-8 lg:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (

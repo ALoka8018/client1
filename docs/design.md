@@ -1,5 +1,5 @@
 ---
-name: Seepage Doctor
+name: Seepage Leakage All Solutions
 description: Color and typography system for the marketing/booking website
 typography:
   brand:

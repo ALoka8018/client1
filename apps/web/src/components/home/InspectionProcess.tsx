@@ -31,7 +31,7 @@ export function InspectionProcess() {
       <div className="container-max">
         <div className="mb-10 text-center md:mb-20">
           <h2 className="font-display text-headline-lg-mobile text-primary md:text-headline-lg">
-            The Seepage Doctor Inspection Process
+            The Seepage Leakage All Solutions Inspection Process
           </h2>
         </div>
 

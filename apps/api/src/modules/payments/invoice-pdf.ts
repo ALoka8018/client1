@@ -78,8 +78,8 @@ function renderInvoiceHtml(invoice: InvoiceWithDetails): string {
 <body>
   <div class="header">
     <div>
-      <div class="brand">Seepage Doctor</div>
-      <div class="brand-sub">Seepage Doctor Private Limited &middot; Pan-India Leak &amp; Waterproofing</div>
+      <div class="brand">Seepage Leakage All Solutions</div>
+      <div class="brand-sub">Seepage Leakage All Solutions Private Limited &middot; Pan-India Leak &amp; Waterproofing</div>
     </div>
     <div class="invoice-meta">
       <h1>Invoice</h1>
@@ -126,7 +126,7 @@ function renderInvoiceHtml(invoice: InvoiceWithDetails): string {
     </tbody>
   </table>
 
-  <div class="footer">Thank you for choosing Seepage Doctor.</div>
+  <div class="footer">Thank you for choosing Seepage Leakage All Solutions.</div>
 </body>
 </html>`;
 }

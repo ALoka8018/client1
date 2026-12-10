@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Console | Seepage Doctor",
+  title: "Admin Console | Seepage Leakage All Solutions",
   robots: {
     index: false,
     follow: false,

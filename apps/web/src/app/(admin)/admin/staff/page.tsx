@@ -281,7 +281,7 @@ function StaffManagement({ headers }: { headers: { Authorization: string } }) {
                   <input
                     type="email"
                     required
-                    placeholder="e.g. ramesh.tech@seepagedoctor.com"
+                    placeholder="e.g. ramesh.tech@seepageleakageallsolutions.com"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
                     className={fieldClasses}

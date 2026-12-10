@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, type ButtonSize } from "@repo/ui/Button";
+import { COMPANY } from "@/lib/company";
 import { createClient } from "@/lib/supabase/client";
 import { loadRazorpayScript } from "@/lib/razorpay";
 import { trackPurchaseCompleted } from "@/lib/tracking";
@@ -84,7 +85,7 @@ export function PayNowButton({
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "Seepage Doctor",
+        name: COMPANY.brandName,
         description: `Invoice ${order.invoiceNumber}`,
         order_id: order.orderId,
         prefill: {

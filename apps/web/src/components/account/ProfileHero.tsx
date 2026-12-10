@@ -75,7 +75,7 @@ export function ProfileHero() {
           </h1>
           <p className="mb-4 flex flex-wrap items-center justify-center gap-2 break-all font-sans text-body-md text-on-surface-variant sm:text-body-lg md:justify-start">
             <span className="material-icon shrink-0 text-lg text-primary">verified</span>
-            {user.email || "Verified Seepage Doctor Account"}
+            {user.email || "Verified Seepage Leakage All Solutions Account"}
           </p>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
             <span className="rounded-full bg-surface-container-high px-4 py-1 font-sans text-label-md text-on-surface-variant">

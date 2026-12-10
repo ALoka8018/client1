@@ -15,7 +15,7 @@ export function buildMetadata(siteUrl: string, seo: PageSeo) {
   const ogImage = seo.image
     ? new URL(seo.image, base).toString()
     : new URL("/opengraph-image", base).toString();
-  const siteName = seo.siteName ?? "Seepage Doctor";
+  const siteName = seo.siteName ?? "Seepage Leakage All Solutions";
 
   return {
     metadataBase: base,

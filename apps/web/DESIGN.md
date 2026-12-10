@@ -1,5 +1,5 @@
 ---
-name: Seepage Doctor
+name: Seepage Leakage All Solutions
 description: Diagnostic-first leak-detection and structural-inspection service platform
 colors:
   deep-violet: "#240046"
@@ -118,7 +118,7 @@ components:
     padding: "12px 16px"
 ---
 
-# Design System: Seepage Doctor
+# Design System: Seepage Leakage All Solutions
 
 ## 1. Overview
 

@@ -1,4 +1,4 @@
-# Seepage Doctor — Project Plan & Feature Roadmap
+# Seepage Leakage All Solutions — Project Plan & Feature Roadmap
 
 _Last updated: 2026-07-21_
 
@@ -16,7 +16,7 @@ what's actually been built.
 
 ## 1. What this project is
 
-Seepage Doctor is a plumbing / leak-detection / waterproofing / structural-inspection
+Seepage Leakage All Solutions is a plumbing / leak-detection / waterproofing / structural-inspection
 service company platform (India — Bhubaneswar, Cuttack, Puri, Rourkela). It has:
 
 - A **marketing site** to attract customers and explain services

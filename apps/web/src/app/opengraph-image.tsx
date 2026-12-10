@@ -33,13 +33,13 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: "16px",
-              fontSize: 28,
+              fontSize: 22,
               fontWeight: 700,
               letterSpacing: "0.04em",
               color: "#ff9e00",
             }}
           >
-            <span>SEEPAGE DOCTOR</span>
+            <span>{COMPANY.brandName.toUpperCase()}</span>
           </div>
           <div
             style={{

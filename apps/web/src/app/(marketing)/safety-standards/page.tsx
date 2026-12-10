@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/company";
 export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
   title: `Safety Standards & Quality Compliance | ${COMPANY.brandName}`,
   description:
-    "Learn how Seepage Doctor enforces PPE, site safety protocols, technician certification, and independent diagnostic sign-offs.",
+    "Learn how Seepage Leakage All Solutions enforces PPE, site safety protocols, technician certification, and independent diagnostic sign-offs.",
   path: "/safety-standards",
 });
 

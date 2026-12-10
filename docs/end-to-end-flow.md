@@ -1,4 +1,4 @@
-# End-to-End Flow — Seepage Doctor
+# End-to-End Flow — Seepage Leakage All Solutions
 
 Source of truth for how the platform actually works today (as built in code, not the aspirational `docs/flow` marketing page which is stale). Edit this file directly to redline what should change.
 

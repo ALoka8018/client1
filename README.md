@@ -1,4 +1,4 @@
-# 💧 Seepage Doctor (`plumbingAllSolution`)
+# 💧 Seepage Leakage All Solutions (`plumbingAllSolution`)
 
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D22.13-brightgreen.svg)](https://nodejs.org/)
 [![pnpm Version](https://img.shields.io/badge/pnpm-11.28.9-orange.svg)](https://pnpm.io/)
@@ -11,7 +11,7 @@
 [![Supabase](https://img.shields.io/badge/Supabase-Auth_%26_Postgres-3ECF8E.svg)](https://supabase.com/)
 [![Razorpay](https://img.shields.io/badge/Payments-Razorpay-02042B.svg)](https://razorpay.com/)
 
-**Seepage Doctor** is an enterprise-grade, full-stack home services platform engineered for modern plumbing, advanced acoustic/thermal leak detection, waterproofing, and structural property health inspections. Operating across Odisha (Bhubaneswar, Cuttack, Puri, Rourkela), the platform delivers a unified ecosystem connecting property owners, certified field technicians, and operations administrators.
+**Seepage Leakage All Solutions** is an enterprise-grade, full-stack home services platform engineered for modern plumbing, advanced acoustic/thermal leak detection, waterproofing, and structural property health inspections. Operating across Odisha (Bhubaneswar, Cuttack, Puri, Rourkela), the platform delivers a unified ecosystem connecting property owners, certified field technicians, and operations administrators.
 
 ---
 
@@ -298,12 +298,12 @@ pnpm --filter web dev    # Runs Next.js frontend on http://localhost:3000
 | `SMTP_PORT` | Outgoing SMTP server port | `587` | For emails |
 | `SMTP_USER` | Outgoing SMTP user account email | `notifications@example.com` | For emails |
 | `SMTP_PASS` | Outgoing SMTP password or app password | `your_app_password` | For emails |
-| `MAIL_FROM` | Sender name and email header | `Seepage Doctor <no-reply@seepagedoctor.com>` | For emails |
-| `SUPPORT_INBOX_EMAIL` | Inbox for support alerts and applications | `support@seepagedoctor.com` | No |
+| `MAIL_FROM` | Sender name and email header | `Seepage Leakage All Solutions <no-reply@seepageleakageallsolutions.com>` | For emails |
+| `SUPPORT_INBOX_EMAIL` | Inbox for support alerts and applications | `support@seepageleakageallsolutions.com` | No |
 | `GCS_PROJECT_ID` | Google Cloud project ID *(omitting activates local in-memory fallback)* | `seepage-doctor-gcp` | No |
 | `GCS_BUCKET_NAME` | Cloud storage bucket name for invoices and photos | `seepage-doctor-bucket` | No |
 | `GCS_CREDENTIALS_JSON` | Base64-encoded GCP service account JSON key | `eyJu...` | No |
-| `ADMIN_EMAIL` | Email used by `seed:admin` script | `admin@seepagedoctor.com` | No |
+| `ADMIN_EMAIL` | Email used by `seed:admin` script | `admin@seepageleakageallsolutions.com` | No |
 | `ADMIN_PASSWORD` | Password used by `seed:admin` script | `Admin@Password123!` | No |
 | `ADMIN_NAME` | Display name for the initial admin | `Super Admin` | No |
 | `ADMIN_ROLE` | Role assignment (`ADMIN` or `SUPER_ADMIN`) | `SUPER_ADMIN` | No |
@@ -422,4 +422,4 @@ gcloud run deploy seepage-doctor-api \
 
 ## 📄 License & Attribution
 
-This project is proprietary and maintained for **Seepage Doctor** (`plumbingAllSolution`). All rights reserved.
+This project is proprietary and maintained for **Seepage Leakage All Solutions** (`plumbingAllSolution`). All rights reserved.

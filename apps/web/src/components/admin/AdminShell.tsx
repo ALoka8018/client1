@@ -141,8 +141,8 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
               height={40}
               className="h-10 w-10 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105"
             />
-            <div>
-              <span className="font-display text-headline-sm text-primary tracking-tight block">
+            <div className="min-w-0">
+              <span className="font-display text-sm font-bold text-primary tracking-tight leading-tight block">
                 {COMPANY.brandName}
               </span>
               <span className="font-sans text-[11px] font-semibold text-secondary uppercase tracking-widest block">
@@ -212,7 +212,7 @@ export function AdminShell({ children, user, role }: AdminShellProps) {
                 {user?.name || "Admin"}
               </p>
               <p className="truncate font-sans text-xs text-on-surface-variant">
-                {user?.email || "admin@seepagedoctor.com"}
+                {user?.email || COMPANY.email}
               </p>
               <span className="inline-block mt-0.5 text-[10px] uppercase font-bold tracking-wider text-primary font-mono">
                 {role}

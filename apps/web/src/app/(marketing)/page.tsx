@@ -17,7 +17,7 @@ import { COMPANY } from "@/lib/company";
 export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
   title: `${COMPANY.brandName} | Non-Invasive Water Leak Detection & Waterproofing India`,
   description:
-    "Hidden water leakage? Seepage Doctor finds and seals leaks across India without breaking tiles or walls using thermal imaging, acoustic sensors, and moisture mapping.",
+    "Hidden water leakage? Seepage Leakage All Solutions finds and seals leaks across India without breaking tiles or walls using thermal imaging, acoustic sensors, and moisture mapping.",
   path: "/",
   keywords: [
     "water leak detection India",
@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
     "waterproofing services India",
     "bathroom leakage repair",
     "terrace waterproofing",
-    "Seepage Doctor",
+    "Seepage Leakage All Solutions",
   ],
 });
 

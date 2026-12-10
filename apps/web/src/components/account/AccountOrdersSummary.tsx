@@ -134,7 +134,7 @@ export function AccountOrdersSummary() {
                     </span>
                   </div>
                   <p className="font-sans text-body-md font-medium text-on-surface">
-                    {b.service?.title ?? "Seepage Doctor Service"}
+                    {b.service?.title ?? "Seepage Leakage All Solutions Service"}
                   </p>
                   <p className="text-label-sm text-on-surface-variant">
                     {new Date(b.scheduledAt).toLocaleDateString("en-IN", {

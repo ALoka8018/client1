@@ -5,7 +5,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Technician Portal | Seepage Doctor",
+  title: "Technician Portal | Seepage Leakage All Solutions",
   robots: {
     index: false,
     follow: false,
@@ -30,7 +30,7 @@ export default function TechnicianGroupLayout({
             className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-xs"
           />
           <div className="flex min-w-0 flex-col leading-tight sm:flex-row sm:items-baseline sm:gap-2">
-            <span className="truncate font-display text-brand-sm text-primary sm:text-headline-sm">
+            <span className="truncate font-display text-sm font-bold text-primary sm:text-base">
               {COMPANY.brandName}
             </span>
             <span className="font-sans text-label-xs font-bold text-secondary uppercase tracking-wider">

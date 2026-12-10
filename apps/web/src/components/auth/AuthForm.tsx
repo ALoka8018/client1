@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { COMPANY } from "@/lib/company";
 import { createClient } from "@/lib/supabase/client";
 
 const IS_DEV_MODE = process.env.NODE_ENV !== "production";
@@ -287,14 +288,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <div className="w-full max-w-md">
       <div className="mb-2.5 sm:mb-3 flex flex-col items-center motion-safe:animate-[fade-up-blur_0.6s_cubic-bezier(0.16,1,0.3,1)_forwards]">
         <Image
-          src="/brand/logo-icon.png"
-          alt="Seepage Doctor logo"
+          src={COMPANY.logoIconPath}
+          alt={`${COMPANY.brandName} logo`}
           width={44}
           height={44}
           className="mb-1.5 h-11 w-11 rounded-xl object-cover shadow-level-1"
         />
-        <span className="font-display text-headline-sm text-primary tracking-tight">
-          Seepage Doctor
+        <span className="font-display text-headline-sm text-primary tracking-tight text-center">
+          {COMPANY.brandName}
         </span>
       </div>
 

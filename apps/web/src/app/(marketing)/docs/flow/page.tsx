@@ -7,7 +7,7 @@ import { COMPANY } from "@/lib/company";
 export const metadata: Metadata = buildMetadata(COMPANY.siteUrl, {
   title: `How It Works | ${COMPANY.brandName}`,
   description:
-    "The full flow of the Seepage Doctor platform — from first visit to a booked survey — plus what's live today and what's next.",
+    "The full flow of the Seepage Leakage All Solutions platform — from first visit to a booked survey — plus what's live today and what's next.",
   path: "/docs/flow",
 });
 
